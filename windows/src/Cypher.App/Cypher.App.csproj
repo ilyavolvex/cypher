@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The glue between the speech engine and the dictation flow, and the app's object graph
+       (AppGraph, AppShell). Plain net10.0 so all of it, the real model included, runs and is
+       tested on the Mac; Cypher.Win only adds the Windows leaves and the windows. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Cypher.App</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cypher.Core\Cypher.Core.csproj" />
+    <ProjectReference Include="..\Cypher.Engine\Cypher.Engine.csproj" />
+    <ProjectReference Include="..\Cypher.Logic\Cypher.Logic.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Cypher.App.Tests" />
+  </ItemGroup>
+
+</Project>

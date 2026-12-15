@@ -1,0 +1,201 @@
+lang	intended	mac	tag	text
+en	name	name	PersonalName	Anna said she would come later.
+en	name	name	PersonalName	John fixed the server yesterday.
+en	name	name	PersonalName	Sarah will send the invoice.
+en	name	name	PersonalName	Michael wants the new version.
+en	name	name	PersonalName	David called about the contract.
+en	name	name	PersonalName	Emma thinks it looks great.
+en	name	name	PersonalName	Peter and I went to the office.
+en	name	name	PersonalName	Maria sent me the file.
+en	name	name	PersonalName	Alex has the keys.
+en	name	name	PersonalName	Tom is running late.
+en	name	name	PersonalName	James asked for a refund.
+en	name	name	PersonalName	Olivia will be there at noon.
+en	name	name	PersonalName	Daniel likes the darker version.
+en	name	name	PersonalName	Sophie booked the flight.
+en	name	name	PersonalName	Thomas wrote the first draft.
+en	name	name	PersonalName	Smith signed the papers.
+en	name	name	PersonalName	Johnson made the call.
+en	name	name	PersonalName	Elon posted about it again.
+en	name	name	PersonalName	Lisa needs the slides by Friday.
+en	name	name	PersonalName	Kevin broke the build.
+en	name	name	PlaceName	London was cold and rainy.
+en	name	name	PlaceName	Paris is lovely in spring.
+en	name	name	PlaceName	Berlin has the cheapest office.
+en	name	name	PlaceName	Helsinki is where the company is.
+en	name	name	PlaceName	Tokyo was the best trip.
+en	name	name	PlaceName	Germany is the biggest market.
+en	name	name	PlaceName	Finland gets dark in winter.
+en	name	name	PlaceName	California has the most customers.
+en	name	name	PlaceName	Texas is next on the list.
+en	name	name	PlaceName	Moscow is three hours away.
+en	name	name	PlaceName	Canada and the US both ship free.
+en	name	name	PlaceName	Spain is where we filmed it.
+en	name	name	PlaceName	Italy was too expensive.
+en	name	name	PlaceName	Chicago has a good team.
+en	name	name	PlaceName	Boston is the next stop.
+en	name	name	OrganizationName	Google changed the ranking again.
+en	name	name	OrganizationName	Microsoft bought another company.
+en	name	name	OrganizationName	Amazon delivered it a day late.
+en	name	word	OtherWord	Apple released the new laptop.
+en	name	name	PersonalName	Tesla dropped the price.
+en	name	name	OrganizationName	Netflix raised the price again.
+en	name	word	OtherWord	Spotify keeps playing the same song.
+en	name	name	OrganizationName	Nvidia stock went up.
+en	name	name	OrganizationName	Samsung makes the screen.
+en	name	name	OrganizationName	Hetzner had an outage.
+en	name	name	PersonalName	Stripe sent the payout.
+en	name	word	OtherWord	Anthropic released a new model.
+en	name	name	PlaceName	Europe is next.
+en	name	name	PlaceName	Africa is a huge market.
+en	name	name	PersonalName	Jessica is on vacation.
+en	word	word	OtherWord	Then we can ship it.
+en	word	word	OtherWord	Maybe tomorrow works better.
+en	word	word	OtherWord	Because the sound was bad.
+en	word	word	OtherWord	Which is why I called.
+en	word	word	OtherWord	So we moved it to Friday.
+en	word	word	OtherWord	And the build passed.
+en	word	word	OtherWord	But nobody answered.
+en	word	word	OtherWord	Also check the invoice.
+en	word	word	OtherWord	The numbers look right.
+en	word	word	OtherWord	Probably next week.
+en	word	word	OtherWord	Everything else is fine.
+en	word	word	OtherWord	Nothing changed after the update.
+en	word	word	OtherWord	Once the tests pass, ship it.
+en	word	word	OtherWord	Please send me the link.
+en	word	word	OtherWord	Actually that works.
+en	word	word	OtherWord	Basically it just crashed.
+en	word	word	OtherWord	Yesterday it was fine.
+en	word	word	OtherWord	Tomorrow we start early.
+en	word	word	OtherWord	Sometimes it freezes.
+en	word	word	OtherWord	Unless you have a better idea.
+en	word	word	OtherWord	Will you send it today?
+en	word	word	OtherWord	May I ask a question?
+en	word	name	PlaceName	Mark the important ones.
+en	word	name	PersonalName	Bill them for the extra hours.
+en	word	word	OtherWord	Grace periods are too short.
+en	word	word	OtherWord	Rose quickly and left.
+en	word	word	OtherWord	Hope you are well.
+en	word	name	PersonalName	Jack up the price a bit.
+en	word	word	OtherWord	Max out the volume.
+en	word	name	PersonalName	Frank feedback helps.
+en	word	word	OtherWord	Hunter green looks nice.
+en	word	word	OtherWord	Summer is almost over.
+en	word	word	OtherWord	Apple pie is my favourite.
+en	word	name	PersonalName	Amber lights mean wait.
+en	word	name	PersonalName	Bob your head to the beat.
+en	word	name	PersonalName	Sterling work as always.
+en	word	name	PersonalName	Dawn is the best time to film.
+en	word	word	OtherWord	Faith in the team matters.
+en	word	word	OtherWord	Joy is contagious.
+en	word	word	OtherWord	Ray tracing is slow.
+en	word	word	OtherWord	Sky looks clear tonight.
+en	word	word	OtherWord	Lily pads cover the pond.
+en	word	name	PersonalName	Dean of the faculty agreed.
+en	word	word	OtherWord	Earth tones work better.
+en	word	word	OtherWord	Nick the edge a little.
+en	word	name	PersonalName	Pat it dry first.
+en	word	name	PersonalName	Rob said nothing.
+en	word	word	OtherWord	Guy at the desk helped.
+en	word	word	OtherWord	Doctor appointments take forever.
+en	word	word	OtherWord	Kids love this one.
+ru	name	word	OtherWord	Анна сказала, что придёт позже.
+ru	name	word	Other	Дмитрий починил сервер вчера.
+ru	name	word	OtherWord	Иван отправит счёт.
+ru	name	word	Other	Мария прислала файл.
+ru	name	word	OtherWord	Сергей хочет новую версию.
+ru	name	name	PersonalName	Ольга позвонила насчёт договора.
+ru	name	name	PersonalName	Алексей забрал ключи.
+ru	name	name	PersonalName	Наталья считает, что так лучше.
+ru	name	word	OtherWord	Андрей опаздывает.
+ru	name	name	PersonalName	Екатерина забронировала билеты.
+ru	name	word	OtherWord	Михаил написал первый черновик.
+ru	name	name	PersonalName	Татьяна попросила возврат.
+ru	name	word	OtherWord	Павел подписал бумаги.
+ru	name	word	Other	Елена уже в отпуске.
+ru	name	name	PersonalName	Владимир сделал звонок.
+ru	name	word	OtherWord	Пушкин написал это давно.
+ru	name	word	OtherWord	Иванов прислал отчёт.
+ru	name	word	OtherWord	Петров ждёт ответа.
+ru	name	word	Other	Саша приедет завтра.
+ru	name	word	OtherWord	Маше нужно отправить ссылку.
+ru	name	word	OtherWord	Ивану я уже написал.
+ru	name	word	Other	Анне понравилась обложка.
+ru	name	word	OtherWord	Москва была холодной и дождливой.
+ru	name	word	OtherWord	Петербург красивый весной.
+ru	name	name	PlaceName	Берлин оказался дешевле.
+ru	name	name	PlaceName	Хельсинки находится рядом.
+ru	name	word	OtherWord	Токио был лучшей поездкой.
+ru	name	word	OtherWord	Германия самый большой рынок.
+ru	name	name	PlaceName	Финляндия зимой тёмная.
+ru	name	word	OtherWord	Казань следующая по списку.
+ru	name	name	PlaceName	Новосибирск далеко.
+ru	name	name	PlaceName	Россия и Казахстан доставляют бесплатно.
+ru	name	name	PlaceName	Испания, где мы снимали.
+ru	name	word	OtherWord	Италия была слишком дорогой.
+ru	name	word	OtherWord	Москве нужен новый офис.
+ru	name	word	OtherWord	Лондоне было холодно.
+ru	name	word	OtherWord	Европа следующая.
+ru	name	word	OtherWord	Сибирь огромная.
+ru	name	word	OtherWord	Яндекс опять поменял выдачу.
+ru	name	word	OtherWord	Сбербанк заблокировал карту.
+ru	name	word	OtherWord	Газпром поднял цены.
+ru	name	word	OtherWord	Тинькофф прислал уведомление.
+ru	name	word	OtherWord	Аэрофлот отменил рейс.
+ru	name	word	OtherWord	Озон привёз заказ на день позже.
+ru	name	word	OtherWord	Гугл опять поменял правила.
+ru	name	word	OtherWord	Самсунг делает экран.
+ru	name	name	PersonalName	Евгений сломал сборку.
+ru	name	word	OtherWord	Николай в отпуске.
+ru	name	word	OtherWord	Светлана нужны слайды к пятнице.
+ru	name	word	Other	Кремль ответил.
+ru	word	word	OtherWord	Потом мы это отправим.
+ru	word	word	OtherWord	Может быть, завтра лучше.
+ru	word	word	OtherWord	Потому что звук был плохой.
+ru	word	word	OtherWord	Поэтому я и позвонил.
+ru	word	word	OtherWord	Так что мы перенесли на пятницу.
+ru	word	word	OtherWord	И сборка прошла.
+ru	word	word	OtherWord	Но никто не ответил.
+ru	word	word	OtherWord	Ещё проверь счёт.
+ru	word	word	OtherWord	Цифры выглядят правильно.
+ru	word	word	OtherWord	Наверное, на следующей неделе.
+ru	word	word	OtherWord	Всё остальное нормально.
+ru	word	word	OtherWord	Ничего не поменялось после обновления.
+ru	word	word	OtherWord	Когда тесты пройдут, отправляй.
+ru	word	word	OtherWord	Пожалуйста, скинь мне ссылку.
+ru	word	word	OtherWord	Вообще-то это работает.
+ru	word	word	OtherWord	Короче, оно просто упало.
+ru	word	word	OtherWord	Вчера всё было нормально.
+ru	word	word	OtherWord	Завтра начинаем рано.
+ru	word	word	OtherWord	Иногда оно зависает.
+ru	word	word	OtherWord	Если у тебя нет идеи получше.
+ru	word	word	OtherWord	Вера в себя важнее всего.
+ru	word	word	Other	Надежда умирает последней.
+ru	word	word	OtherWord	Любовь не купишь.
+ru	word	word	OtherWord	Роман оказался скучным.
+ru	word	word	Other	Мир тесен.
+ru	word	word	OtherWord	Слава богу, всё работает.
+ru	word	word	Other	Лев спит в клетке.
+ru	word	word	Other	Роза завяла.
+ru	word	word	OtherWord	Лилия пахнет сильно.
+ru	word	word	OtherWord	Зима почти закончилась.
+ru	word	word	OtherWord	Весна в этом году ранняя.
+ru	word	word	OtherWord	Орёл сел на дерево.
+ru	word	word	Other	Победа будет за нами.
+ru	word	word	Other	Звезда упала.
+ru	word	word	OtherWord	Земля круглая.
+ru	word	word	Other	Солнце уже село.
+ru	word	word	OtherWord	Правда в том, что я устал.
+ru	word	word	Other	Сила в правде.
+ru	word	word	OtherWord	Радость заразительна.
+ru	word	word	OtherWord	Ладно, давай так.
+ru	word	word	OtherWord	Слушай, это круто.
+ru	word	word	Other	Короче, завтра созвонимся.
+ru	word	word	OtherWord	Кстати, счёт пришёл.
+ru	word	word	OtherWord	Сегодня не получится.
+ru	word	word	OtherWord	Например, вот это.
+ru	word	word	OtherWord	Вроде бы всё готово.
+ru	word	word	Other	Типа того.
+ru	word	word	Other	Значит, договорились.
+ru	word	word	OtherWord	Врачи долго принимают.
+ru	word	word	OtherWord	Дети это любят.

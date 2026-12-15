@@ -1,0 +1,263 @@
+<!-- General (GeneralPane.swift): the not-ready card, Dictation, Sound, System, the attribution. -->
+<UserControl x:Class="Cypher.Win.Views.GeneralPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:v="clr-namespace:Cypher.Win.Views"
+             xmlns:m="clr-namespace:Cypher.Logic.Views;assembly=Cypher.Logic"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=m:GeneralViewModel}">
+    <UserControl.Resources>
+        <ResourceDictionary Source="Theme.xaml" />
+    </UserControl.Resources>
+    <ScrollViewer v:InkScroll.IsScrolled="{Binding DataContext.Scrolled, RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWayToSource}">
+        <Border MaxWidth="{x:Static m:Grid.ColumnOuterMax}" Padding="{x:Static v:Res.ContentPadding}">
+            <StackPanel>
+                <!-- One place that says something is missing and leads to the window that fixes it. -->
+                <Border Style="{StaticResource Card}" Margin="{x:Static v:Res.SectionGapBelow}"
+                        Visibility="{Binding ShowsNotReady, Converter={x:Static v:VisibleWhen.True}}">
+                    <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                        <Button DockPanel.Dock="Right" Content="{Binding FinishSetupTitle}" Command="{Binding FinishSetup}" Margin="{x:Static v:Res.RowControlGap}"
+                                VerticalAlignment="Center" AutomationProperties.Name="{Binding FinishSetupTitle}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding NotReadyTitle}" Style="{x:Static v:Res.RowTitleText}" />
+                            <TextBlock Text="{Binding NotReadyDetail}" Style="{x:Static v:Res.RowDetailText}" Margin="{x:Static v:Res.RowTextGap}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Dictation -->
+                <TextBlock Text="{Binding DictationLabel, Converter={x:Static v:Upper.Instance}}" Style="{x:Static v:Res.SectionLabelText}"
+                           Margin="{x:Static v:Res.LabelGap}" AutomationProperties.Name="{Binding DictationLabel}" AutomationProperties.HeadingLevel="Level2" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                            <!-- The shortcut as keycaps; click it, then press a key (HotkeyRecorder.swift). -->
+                            <Button DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Command="{Binding Recorder.Toggle}" VerticalAlignment="Center"
+                                    Margin="{x:Static v:Res.RowControlGap}" FocusVisualStyle="{StaticResource InkFocus}"
+                                    AutomationProperties.Name="{Binding Recorder.AutomationName}" AutomationProperties.HelpText="{Binding Recorder.AutomationHelp}">
+                                <Border x:Name="Recorder" MinWidth="{x:Static m:RecorderMetrics.MinWidth}" MinHeight="{x:Static m:RecorderMetrics.MinHeight}"
+                                        Padding="{x:Static v:Res.RecorderPadding}" CornerRadius="{x:Static v:Res.ControlRadius}"
+                                        BorderThickness="{x:Static v:Res.Hairline1}" SnapsToDevicePixels="True">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{x:Static v:Res.RecorderSurface}" />
+                                            <Setter Property="BorderBrush" Value="{x:Static v:Res.Border}" />
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="{x:Static v:Res.RecorderSurfaceActive}" />
+                                                </Trigger>
+                                                <!-- Listening is a bright white edge, never a colour. -->
+                                                <DataTrigger Binding="{Binding Recorder.IsListening}" Value="True">
+                                                    <Setter Property="Background" Value="{x:Static v:Res.RecorderSurfaceActive}" />
+                                                    <Setter Property="BorderBrush" Value="{x:Static v:Res.RecorderEdgeActive}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <ItemsControl ItemsSource="{Binding Recorder.Keycaps}" ItemTemplate="{StaticResource KeycapTemplate}"
+                                                      ItemsPanel="{StaticResource Row}" Focusable="False"
+                                                      Visibility="{Binding Recorder.IsListening, Converter={x:Static v:VisibleWhen.False}}" />
+                                        <TextBlock Text="{Binding Recorder.Prompt}" Style="{x:Static v:Res.RecorderPromptText}"
+                                                   Visibility="{Binding Recorder.IsListening, Converter={x:Static v:VisibleWhen.True}}" />
+                                    </Grid>
+                                </Border>
+                            </Button>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ShortcutTitle}" Style="{x:Static v:Res.RowTitleText}" />
+                                <!-- The refusal takes the detail line's place, same size, brighter, so the row does not move. -->
+                                <TextBlock Text="{Binding ShortcutLine}" Margin="{x:Static v:Res.RowTextGap}" AutomationProperties.LiveSetting="Assertive">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{x:Static v:Res.RowDetailText}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ShortcutLineIsNotice}" Value="True">
+                                                    <Setter Property="Foreground" Value="{x:Static v:Res.Text}" />
+                                                    <Setter Property="FontWeight" Value="{x:Static v:Res.Medium}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+
+                        <!-- No Right Ctrl on this keyboard (the Mac's fn note). -->
+                        <StackPanel Visibility="{Binding ShowsKeyNote, Converter={x:Static v:VisibleWhen.True}}">
+                            <Border Style="{StaticResource RowDivider}" />
+                            <DockPanel Background="{x:Static v:Res.NoteSurface}">
+                                <Border DockPanel.Dock="Left" Padding="{x:Static v:Res.NoteLeading}" VerticalAlignment="Center">
+                                    <v:Glyph Data="{x:Static m:WindowGeometry.Info}" Ink="{x:Static v:Res.Tertiary}"
+                                             Width="{x:Static m:Controls.NoteGlyph}" Height="{x:Static m:Controls.NoteGlyph}" />
+                                </Border>
+                                <Button DockPanel.Dock="Right" Content="{Binding UseRightAltTitle}" Command="{Binding UseRightAlt}" VerticalAlignment="Center"
+                                        Margin="{x:Static v:Res.NoteTrailing}" AutomationProperties.Name="{Binding UseRightAltTitle}" />
+                                <TextBlock Text="{Binding KeyNote}" Style="{x:Static v:Res.NoteText}" Margin="{x:Static v:Res.NoteTextPadding}" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource RowDivider}" />
+                        <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                            <Grid DockPanel.Dock="Right" Margin="{x:Static v:Res.RowControlGap}" VerticalAlignment="Center">
+                                <Button x:Name="LanguagesFace" Style="{StaticResource PlainButton}" Command="{Binding OpenLanguages}"
+                                        FocusVisualStyle="{StaticResource InkFocus}" IsHitTestVisible="{Binding LanguagesClosed}"
+                                        AutomationProperties.Name="{Binding LanguagesTitle}" AutomationProperties.HelpText="{Binding LanguagesAutomationValue}">
+                                    <Border Style="{StaticResource PopupFace}" MaxWidth="{x:Static v:Res.PopupMaxWidth}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding LanguageSummary}" Style="{x:Static v:Res.PopupValueText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            <v:Glyph Data="{x:Static m:WindowGeometry.UpDown}" Ink="{x:Static v:Res.Tertiary}" Margin="{x:Static v:Res.PopupGap}"
+                                                     Width="{x:Static m:Controls.ChevronGlyph}" Height="{x:Static m:Controls.ChevronGlyph}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                </Button>
+                                <!-- Stays open while several are ticked; the keyboard stays in its search field (LanguagePicker.swift). -->
+                                <Popup x:Name="LanguagesPopup" IsOpen="{Binding LanguagesOpen}" StaysOpen="False" AllowsTransparency="True"
+                                       Placement="Bottom" PlacementTarget="{Binding ElementName=LanguagesFace}" PopupAnimation="None">
+                                    <Border Style="{StaticResource PopoverSurface}" Width="{x:Static m:LanguageListMetrics.Width}" DataContext="{Binding Languages}"
+                                            AutomationProperties.Name="{Binding AutomationName}">
+                                        <DockPanel>
+                                            <DockPanel DockPanel.Dock="Top" Height="{x:Static m:LanguageListMetrics.SearchHeight}" Margin="{x:Static v:Res.LanguageSearchPadding}">
+                                                <v:Glyph DockPanel.Dock="Left" Data="{x:Static m:WindowGeometry.Magnifier}" Ink="{x:Static v:Res.Tertiary}"
+                                                         Width="{x:Static m:Controls.IconGlyphSmall}" Height="{x:Static m:Controls.IconGlyphSmall}" VerticalAlignment="Center" />
+                                                <TextBox x:Name="LanguageSearch" Style="{StaticResource PlainField}" Margin="{x:Static v:Res.SearchGap}"
+                                                         Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" Tag="{Binding Placeholder}"
+                                                         AutomationProperties.Name="{Binding Placeholder}">
+                                                    <TextBox.InputBindings>
+                                                        <KeyBinding Key="Down" Command="{Binding StepDown}" />
+                                                        <KeyBinding Key="Up" Command="{Binding StepUp}" />
+                                                        <KeyBinding Key="Enter" Command="{Binding SubmitCommand}" />
+                                                    </TextBox.InputBindings>
+                                                </TextBox>
+                                            </DockPanel>
+                                            <Border DockPanel.Dock="Top" Height="{x:Static m:Grid.Hairline}" Background="{x:Static v:Res.Hairline}" />
+                                            <ScrollViewer x:Name="LanguageScroll" Height="{x:Static m:LanguageListMetrics.ListHeight}">
+                                                <StackPanel Margin="{x:Static v:Res.LanguageListPadding}">
+                                                    <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate DataType="{x:Type m:ListRow}">
+                                                                <Button Style="{StaticResource PlainButton}" IsTabStop="False" Margin="{x:Static v:Res.ListRowGap}"
+                                                                        Command="{Binding DataContext.ToggleRow, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                        CommandParameter="{Binding}" AutomationProperties.Name="{Binding Title}"
+                                                                        ContentTemplate="{StaticResource ListRowTemplate}" Content="{Binding}" />
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <Grid Height="{x:Static m:Controls.ListRowHeight}" Visibility="{Binding ShowsNothingFound, Converter={x:Static v:VisibleWhen.True}}">
+                                                        <TextBlock Text="{Binding NothingFound}" Style="{x:Static v:Res.LanguageEmptyText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Grid>
+                                                </StackPanel>
+                                            </ScrollViewer>
+                                        </DockPanel>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding LanguagesTitle}" Style="{x:Static v:Res.RowTitleText}" />
+                                <TextBlock Text="{Binding LanguageLine}" Style="{x:Static v:Res.RowDetailText}" Margin="{x:Static v:Res.RowTextGap}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Border Style="{StaticResource RowDivider}" />
+                        <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                            <ToggleButton DockPanel.Dock="Right" Style="{StaticResource InkToggle}" IsChecked="{Binding RemoveFillers}" VerticalAlignment="Center"
+                                          Margin="{x:Static v:Res.RowControlGap}" AutomationProperties.Name="{Binding FillersTitle}" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding FillersTitle}" Style="{x:Static v:Res.RowTitleText}" />
+                                <TextBlock Text="{Binding FillersDetail}" Style="{x:Static v:Res.RowDetailText}" Margin="{x:Static v:Res.RowTextGap}" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <!-- Live text (v1.1): the words of the take above the pill while speaking. -->
+                        <Border Style="{StaticResource RowDivider}" />
+                        <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                            <ToggleButton DockPanel.Dock="Right" Style="{StaticResource InkToggle}" IsChecked="{Binding LiveText}" VerticalAlignment="Center"
+                                          Margin="{x:Static v:Res.RowControlGap}" AutomationProperties.Name="{Binding LiveTextTitle}"
+                                          AutomationProperties.HelpText="{Binding LiveTextDetail}" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding LiveTextTitle}" Style="{x:Static v:Res.RowTitleText}" />
+                                <TextBlock Text="{Binding LiveTextDetail}" Style="{x:Static v:Res.RowDetailText}" Margin="{x:Static v:Res.RowTextGap}" />
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sound -->
+                <TextBlock Text="{Binding SoundLabel, Converter={x:Static v:Upper.Instance}}" Style="{x:Static v:Res.SectionLabelText}"
+                           Margin="{x:Static v:Res.LabelGapAfterSection}" AutomationProperties.Name="{Binding SoundLabel}" AutomationProperties.HeadingLevel="Level2" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                            <Grid DockPanel.Dock="Right" Margin="{x:Static v:Res.RowControlGap}" VerticalAlignment="Center">
+                                <Button x:Name="MicrophoneFace" Style="{StaticResource PlainButton}" Command="{Binding OpenMicrophones}"
+                                        FocusVisualStyle="{StaticResource InkFocus}" IsHitTestVisible="{Binding MicrophonesClosed}"
+                                        AutomationProperties.Name="{Binding MicrophoneTitle}" AutomationProperties.HelpText="{Binding MicrophoneValue}">
+                                    <Border Style="{StaticResource PopupFace}" MaxWidth="{x:Static v:Res.PopupMaxWidth}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding MicrophoneValue}" Style="{x:Static v:Res.PopupValueText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            <v:Glyph Data="{x:Static m:WindowGeometry.UpDown}" Ink="{x:Static v:Res.Tertiary}" Margin="{x:Static v:Res.PopupGap}"
+                                                     Width="{x:Static m:Controls.ChevronGlyph}" Height="{x:Static m:Controls.ChevronGlyph}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                </Button>
+                                <!-- The choices open in the same kind of list as the languages, never a system menu with its accent colour. -->
+                                <Popup x:Name="MicrophonesPopup" IsOpen="{Binding MicrophonesOpen}" StaysOpen="False" AllowsTransparency="True"
+                                       Placement="Bottom" PlacementTarget="{Binding ElementName=MicrophoneFace}" PopupAnimation="None">
+                                    <Border x:Name="MicrophoneList" Style="{StaticResource PopoverSurface}" DataContext="{Binding Microphones}"
+                                            MinWidth="{x:Static m:Controls.ListMinWidth}" Padding="{x:Static v:Res.ListPadding}" Focusable="True"
+                                            FocusVisualStyle="{x:Null}" AutomationProperties.Name="{Binding AutomationName}">
+                                        <Border.InputBindings>
+                                            <KeyBinding Key="Down" Command="{Binding StepDown}" />
+                                            <KeyBinding Key="Up" Command="{Binding StepUp}" />
+                                            <KeyBinding Key="Enter" Command="{Binding PickHighlightedCommand}" />
+                                            <KeyBinding Key="Space" Command="{Binding PickHighlightedCommand}" />
+                                        </Border.InputBindings>
+                                        <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type m:ListRow}">
+                                                    <Button Style="{StaticResource PlainButton}" IsTabStop="False" Margin="{x:Static v:Res.ListRowGap}"
+                                                            Command="{Binding DataContext.PickRow, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                            CommandParameter="{Binding}" AutomationProperties.Name="{Binding Title}"
+                                                            ContentTemplate="{StaticResource ListRowTemplate}" Content="{Binding}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding MicrophoneTitle}" Style="{x:Static v:Res.RowTitleText}" />
+                                <TextBlock Text="{Binding MicrophoneLine}" Style="{x:Static v:Res.RowDetailText}" Margin="{x:Static v:Res.RowTextGap}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <Border Style="{StaticResource RowDivider}" />
+                        <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                            <ToggleButton DockPanel.Dock="Right" Style="{StaticResource InkToggle}" IsChecked="{Binding PlaySounds}" VerticalAlignment="Center"
+                                          Margin="{x:Static v:Res.RowControlGap}" AutomationProperties.Name="{Binding PlaySoundsTitle}" />
+                            <TextBlock Text="{Binding PlaySoundsTitle}" Style="{x:Static v:Res.RowTitleText}" VerticalAlignment="Center" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- System -->
+                <TextBlock Text="{Binding SystemLabel, Converter={x:Static v:Upper.Instance}}" Style="{x:Static v:Res.SectionLabelText}"
+                           Margin="{x:Static v:Res.LabelGapAfterSection}" AutomationProperties.Name="{Binding SystemLabel}" AutomationProperties.HeadingLevel="Level2" />
+                <Border Style="{StaticResource Card}">
+                    <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                        <ToggleButton DockPanel.Dock="Right" Style="{StaticResource InkToggle}" IsChecked="{Binding StartAtLogin}" VerticalAlignment="Center"
+                                      Margin="{x:Static v:Res.RowControlGap}" AutomationProperties.Name="{Binding StartAtLoginTitle}"
+                                      AutomationProperties.HelpText="{Binding StartAtLoginDetail}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding StartAtLoginTitle}" Style="{x:Static v:Res.RowTitleText}" />
+                            <TextBlock Text="{Binding StartAtLoginDetail}" Style="{x:Static v:Res.RowDetailText}" Margin="{x:Static v:Res.RowTextGap}"
+                                       Visibility="{Binding StartAtLoginDetail, Converter={x:Static v:VisibleWhen.True}}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Attribution the model's CC BY 4.0 licence asks for. -->
+                <TextBlock Text="{Binding Attribution}" Style="{x:Static v:Res.FootnoteText}" Margin="{x:Static v:Res.FootnoteGap}" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

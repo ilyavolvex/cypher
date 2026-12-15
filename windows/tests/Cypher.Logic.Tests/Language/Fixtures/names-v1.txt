@@ -1,0 +1,203 @@
+# Dictations that continue a sentence, one per line: <lang><TAB><intended: name|word><TAB><text>
+# "intended" is what a careful human means; the Mac tagger's answer is recorded separately by
+# data/language/label_names.swift into names-v1-mac.tsv.
+en	name	Anna said she would come later.
+en	name	John fixed the server yesterday.
+en	name	Sarah will send the invoice.
+en	name	Michael wants the new version.
+en	name	David called about the contract.
+en	name	Emma thinks it looks great.
+en	name	Peter and I went to the office.
+en	name	Maria sent me the file.
+en	name	Alex has the keys.
+en	name	Tom is running late.
+en	name	James asked for a refund.
+en	name	Olivia will be there at noon.
+en	name	Daniel likes the darker version.
+en	name	Sophie booked the flight.
+en	name	Thomas wrote the first draft.
+en	name	Smith signed the papers.
+en	name	Johnson made the call.
+en	name	Elon posted about it again.
+en	name	Lisa needs the slides by Friday.
+en	name	Kevin broke the build.
+en	name	London was cold and rainy.
+en	name	Paris is lovely in spring.
+en	name	Berlin has the cheapest office.
+en	name	Helsinki is where the company is.
+en	name	Tokyo was the best trip.
+en	name	Germany is the biggest market.
+en	name	Finland gets dark in winter.
+en	name	California has the most customers.
+en	name	Texas is next on the list.
+en	name	Moscow is three hours away.
+en	name	Canada and the US both ship free.
+en	name	Spain is where we filmed it.
+en	name	Italy was too expensive.
+en	name	Chicago has a good team.
+en	name	Boston is the next stop.
+en	name	Google changed the ranking again.
+en	name	Microsoft bought another company.
+en	name	Amazon delivered it a day late.
+en	name	Apple released the new laptop.
+en	name	Tesla dropped the price.
+en	name	Netflix raised the price again.
+en	name	Spotify keeps playing the same song.
+en	name	Nvidia stock went up.
+en	name	Samsung makes the screen.
+en	name	Hetzner had an outage.
+en	name	Stripe sent the payout.
+en	name	Anthropic released a new model.
+en	name	Europe is next.
+en	name	Africa is a huge market.
+en	name	Jessica is on vacation.
+en	word	Then we can ship it.
+en	word	Maybe tomorrow works better.
+en	word	Because the sound was bad.
+en	word	Which is why I called.
+en	word	So we moved it to Friday.
+en	word	And the build passed.
+en	word	But nobody answered.
+en	word	Also check the invoice.
+en	word	The numbers look right.
+en	word	Probably next week.
+en	word	Everything else is fine.
+en	word	Nothing changed after the update.
+en	word	Once the tests pass, ship it.
+en	word	Please send me the link.
+en	word	Actually that works.
+en	word	Basically it just crashed.
+en	word	Yesterday it was fine.
+en	word	Tomorrow we start early.
+en	word	Sometimes it freezes.
+en	word	Unless you have a better idea.
+en	word	Will you send it today?
+en	word	May I ask a question?
+en	word	Mark the important ones.
+en	word	Bill them for the extra hours.
+en	word	Grace periods are too short.
+en	word	Rose quickly and left.
+en	word	Hope you are well.
+en	word	Jack up the price a bit.
+en	word	Max out the volume.
+en	word	Frank feedback helps.
+en	word	Hunter green looks nice.
+en	word	Summer is almost over.
+en	word	Apple pie is my favourite.
+en	word	Amber lights mean wait.
+en	word	Bob your head to the beat.
+en	word	Sterling work as always.
+en	word	Dawn is the best time to film.
+en	word	Faith in the team matters.
+en	word	Joy is contagious.
+en	word	Ray tracing is slow.
+en	word	Sky looks clear tonight.
+en	word	Lily pads cover the pond.
+en	word	Dean of the faculty agreed.
+en	word	Earth tones work better.
+en	word	Nick the edge a little.
+en	word	Pat it dry first.
+en	word	Rob said nothing.
+en	word	Guy at the desk helped.
+en	word	Doctor appointments take forever.
+en	word	Kids love this one.
+ru	name	Анна сказала, что придёт позже.
+ru	name	Дмитрий починил сервер вчера.
+ru	name	Иван отправит счёт.
+ru	name	Мария прислала файл.
+ru	name	Сергей хочет новую версию.
+ru	name	Ольга позвонила насчёт договора.
+ru	name	Алексей забрал ключи.
+ru	name	Наталья считает, что так лучше.
+ru	name	Андрей опаздывает.
+ru	name	Екатерина забронировала билеты.
+ru	name	Михаил написал первый черновик.
+ru	name	Татьяна попросила возврат.
+ru	name	Павел подписал бумаги.
+ru	name	Елена уже в отпуске.
+ru	name	Владимир сделал звонок.
+ru	name	Пушкин написал это давно.
+ru	name	Иванов прислал отчёт.
+ru	name	Петров ждёт ответа.
+ru	name	Саша приедет завтра.
+ru	name	Маше нужно отправить ссылку.
+ru	name	Ивану я уже написал.
+ru	name	Анне понравилась обложка.
+ru	name	Москва была холодной и дождливой.
+ru	name	Петербург красивый весной.
+ru	name	Берлин оказался дешевле.
+ru	name	Хельсинки находится рядом.
+ru	name	Токио был лучшей поездкой.
+ru	name	Германия самый большой рынок.
+ru	name	Финляндия зимой тёмная.
+ru	name	Казань следующая по списку.
+ru	name	Новосибирск далеко.
+ru	name	Россия и Казахстан доставляют бесплатно.
+ru	name	Испания, где мы снимали.
+ru	name	Италия была слишком дорогой.
+ru	name	Москве нужен новый офис.
+ru	name	Лондоне было холодно.
+ru	name	Европа следующая.
+ru	name	Сибирь огромная.
+ru	name	Яндекс опять поменял выдачу.
+ru	name	Сбербанк заблокировал карту.
+ru	name	Газпром поднял цены.
+ru	name	Тинькофф прислал уведомление.
+ru	name	Аэрофлот отменил рейс.
+ru	name	Озон привёз заказ на день позже.
+ru	name	Гугл опять поменял правила.
+ru	name	Самсунг делает экран.
+ru	name	Евгений сломал сборку.
+ru	name	Николай в отпуске.
+ru	name	Светлана нужны слайды к пятнице.
+ru	name	Кремль ответил.
+ru	word	Потом мы это отправим.
+ru	word	Может быть, завтра лучше.
+ru	word	Потому что звук был плохой.
+ru	word	Поэтому я и позвонил.
+ru	word	Так что мы перенесли на пятницу.
+ru	word	И сборка прошла.
+ru	word	Но никто не ответил.
+ru	word	Ещё проверь счёт.
+ru	word	Цифры выглядят правильно.
+ru	word	Наверное, на следующей неделе.
+ru	word	Всё остальное нормально.
+ru	word	Ничего не поменялось после обновления.
+ru	word	Когда тесты пройдут, отправляй.
+ru	word	Пожалуйста, скинь мне ссылку.
+ru	word	Вообще-то это работает.
+ru	word	Короче, оно просто упало.
+ru	word	Вчера всё было нормально.
+ru	word	Завтра начинаем рано.
+ru	word	Иногда оно зависает.
+ru	word	Если у тебя нет идеи получше.
+ru	word	Вера в себя важнее всего.
+ru	word	Надежда умирает последней.
+ru	word	Любовь не купишь.
+ru	word	Роман оказался скучным.
+ru	word	Мир тесен.
+ru	word	Слава богу, всё работает.
+ru	word	Лев спит в клетке.
+ru	word	Роза завяла.
+ru	word	Лилия пахнет сильно.
+ru	word	Зима почти закончилась.
+ru	word	Весна в этом году ранняя.
+ru	word	Орёл сел на дерево.
+ru	word	Победа будет за нами.
+ru	word	Звезда упала.
+ru	word	Земля круглая.
+ru	word	Солнце уже село.
+ru	word	Правда в том, что я устал.
+ru	word	Сила в правде.
+ru	word	Радость заразительна.
+ru	word	Ладно, давай так.
+ru	word	Слушай, это круто.
+ru	word	Короче, завтра созвонимся.
+ru	word	Кстати, счёт пришёл.
+ru	word	Сегодня не получится.
+ru	word	Например, вот это.
+ru	word	Вроде бы всё готово.
+ru	word	Типа того.
+ru	word	Значит, договорились.
+ru	word	Врачи долго принимают.
+ru	word	Дети это любят.

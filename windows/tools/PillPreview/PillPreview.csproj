@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Renders the pill from Cypher.Logic's PillScene to PNG on the Mac, the visual proof that the
+       Windows pill carries the Mac's geometry and motion. SkiaSharp: MIT (Skia itself: BSD-3-Clause). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="3.119.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Cypher.Logic\Cypher.Logic.csproj" />
+  </ItemGroup>
+
+</Project>

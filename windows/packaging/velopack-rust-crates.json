@@ -1,0 +1,1079 @@
+{
+ "velopack": "1.3.39-g8d2844f",
+ "crates": [
+  {
+   "name": "accesskit",
+   "version": "0.25.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/AccessKit/accesskit",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "accesskit_consumer",
+   "version": "0.39.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/AccessKit/accesskit",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "accesskit_windows",
+   "version": "0.35.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/AccessKit/accesskit",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "accesskit_winit",
+   "version": "0.34.1",
+   "license": "Apache-2.0",
+   "link": "https://github.com/AccessKit/accesskit",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "aho-corasick",
+   "version": "1.1.5",
+   "license": "Unlicense OR MIT",
+   "link": "https://github.com/BurntSushi/aho-corasick",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "anstream",
+   "version": "1.0.0",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-cli/anstyle.git",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "anstyle",
+   "version": "1.0.14",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-cli/anstyle.git",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "anyhow",
+   "version": "1.0.104",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/dtolnay/anyhow",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "base64",
+   "version": "0.23.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/marshallpierce/rust-base64",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "bumpalo",
+   "version": "3.20.3",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/fitzgen/bumpalo",
+   "in": [
+    "update_x64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "bytes",
+   "version": "1.12.1",
+   "license": "MIT",
+   "link": "https://github.com/tokio-rs/bytes",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "chacha20",
+   "version": "0.10.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/RustCrypto/stream-ciphers",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe"
+   ]
+  },
+  {
+   "name": "chrono",
+   "version": "0.4.45",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/chronotope/chrono",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "clap_builder",
+   "version": "4.6.7",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/clap-rs/clap",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "clap_lex",
+   "version": "1.1.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/clap-rs/clap",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "crc32fast",
+   "version": "1.5.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/srijs/rust-crc32fast",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "crossbeam-deque",
+   "version": "0.8.8",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/crossbeam-rs/crossbeam",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "crossbeam-epoch",
+   "version": "0.9.21",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/crossbeam-rs/crossbeam",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "dpi",
+   "version": "0.1.2",
+   "license": "Apache-2.0 AND MIT",
+   "link": "https://github.com/rust-windowing/winit",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "fast_image_resize",
+   "version": "6.1.0",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/cykooz/fast_image_resize",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  },
+  {
+   "name": "fdeflate",
+   "version": "0.3.7",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/image-rs/fdeflate",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "flate2",
+   "version": "1.1.10",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-lang/flate2-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "fluent-bundle",
+   "version": "0.16.0",
+   "license": "Apache-2.0 OR MIT",
+   "link": "https://github.com/projectfluent/fluent-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "fluent-langneg",
+   "version": "0.13.1",
+   "license": "Apache-2.0 OR MIT",
+   "link": "https://github.com/projectfluent/fluent-langneg-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "fluent-syntax",
+   "version": "0.12.0",
+   "license": "Apache-2.0 OR MIT",
+   "link": "https://github.com/projectfluent/fluent-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "fs_at",
+   "version": "0.2.1",
+   "license": "Apache-2.0",
+   "link": "https://github.com/rbtcollins/fs_at.git",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "gif",
+   "version": "0.14.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/image-rs/image-gif",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  },
+  {
+   "name": "glob",
+   "version": "0.3.4",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-lang/glob",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "hashbrown",
+   "version": "0.17.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-lang/hashbrown",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "http",
+   "version": "1.5.0",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/hyperium/http",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "httparse",
+   "version": "1.10.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/seanmonstar/httparse",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "icns",
+   "version": "0.5.0",
+   "license": "MIT",
+   "link": "https://github.com/mdsteele/rust-icns",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "ico",
+   "version": "0.5.0",
+   "license": "MIT",
+   "link": "https://github.com/mdsteele/rust-ico",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "icu_locid",
+   "version": "1.5.0",
+   "license": "Unicode-3.0",
+   "link": "https://github.com/unicode-org/icu4x",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "image",
+   "version": "0.25.10",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/image-rs/image",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  },
+  {
+   "name": "indexmap",
+   "version": "2.14.2",
+   "license": "Apache-2.0 OR MIT",
+   "link": "https://github.com/indexmap-rs/indexmap",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "intl-memoizer",
+   "version": "0.5.3",
+   "license": "Apache-2.0 OR MIT",
+   "link": "https://github.com/projectfluent/fluent-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "intl_pluralrules",
+   "version": "7.0.2",
+   "license": "Apache-2.0/MIT",
+   "link": "https://github.com/zbraniecki/pluralrules",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "itoa",
+   "version": "1.0.18",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/dtolnay/itoa",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "lazy_static",
+   "version": "1.5.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-lang-nursery/lazy-static.rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "log-panics",
+   "version": "2.1.0",
+   "license": "MIT/Apache-2.0",
+   "link": "https://github.com/sfackler/rust-log-panics",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "memchr",
+   "version": "2.8.3",
+   "license": "Unlicense OR MIT",
+   "link": "https://github.com/BurntSushi/memchr",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "memmap2",
+   "version": "0.9.11",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/RazrFalcon/memmap2-rs",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  },
+  {
+   "name": "normpath",
+   "version": "1.5.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/dylni/normpath",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "os_info",
+   "version": "3.15.0",
+   "license": "MIT",
+   "link": "https://github.com/stanislav-tkach/os_info",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  },
+  {
+   "name": "png",
+   "version": "0.17.16",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/image-rs/image-png",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "png",
+   "version": "0.18.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/image-rs/image-png",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "pretty-bytes-rust",
+   "version": "0.3.0",
+   "license": "Apache-2.0",
+   "link": "https://github.com/MrDesjardins/pretty-bytes",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  },
+  {
+   "name": "rand",
+   "version": "0.10.3",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-random/rand",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "rayon",
+   "version": "1.12.0",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rayon-rs/rayon",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "rayon-core",
+   "version": "1.13.0",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rayon-rs/rayon",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "regex",
+   "version": "1.13.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-lang/regex",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "regex-automata",
+   "version": "0.4.18",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-lang/regex",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "regex-syntax",
+   "version": "0.8.11",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-lang/regex",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "ring",
+   "version": "0.17.14",
+   "license": "Apache-2.0 AND ISC",
+   "link": "https://github.com/briansmith/ring",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "rustc-hash",
+   "version": "2.1.3",
+   "license": "Apache-2.0 OR MIT",
+   "link": "https://github.com/rust-lang/rustc-hash",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "rustls",
+   "version": "0.23.46",
+   "license": "Apache-2.0 OR ISC OR MIT",
+   "link": "https://github.com/rustls/rustls",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "rustls-pki-types",
+   "version": "1.15.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rustls/pki-types",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "rustls-webpki",
+   "version": "0.103.15",
+   "license": "ISC",
+   "link": "https://github.com/rustls/webpki",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "semver",
+   "version": "1.0.28",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/dtolnay/semver",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "simplelog",
+   "version": "0.12.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/drakulix/simplelog.rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "smallvec",
+   "version": "1.16.3",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/servo/rust-smallvec",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "smol_str",
+   "version": "0.2.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/rust-analyzer/smol_str",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "strsim",
+   "version": "0.11.1",
+   "license": "MIT",
+   "link": "https://github.com/rapidfuzz/strsim-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "termcolor",
+   "version": "1.4.1",
+   "license": "Unlicense OR MIT",
+   "link": "https://github.com/BurntSushi/termcolor",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "time",
+   "version": "0.3.55",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/time-rs/time",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "tinystr",
+   "version": "0.7.6",
+   "license": "Unicode-3.0",
+   "link": "https://github.com/unicode-org/icu4x",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "type-map",
+   "version": "0.5.1",
+   "license": "MIT/Apache-2.0",
+   "link": "https://github.com/kardeiz/type-map",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "typed-path",
+   "version": "0.12.3",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/chipsenkbeil/typed-path",
+   "in": [
+    "update_x64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "unicode-bidi",
+   "version": "0.3.18",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/servo/unicode-bidi",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "unicode-segmentation",
+   "version": "1.13.3",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/unicode-rs/unicode-segmentation",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "untrusted",
+   "version": "0.9.0",
+   "license": "ISC",
+   "link": "https://github.com/briansmith/untrusted",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "ureq",
+   "version": "3.4.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/algesten/ureq",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "ureq-proto",
+   "version": "0.6.4",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/algesten/ureq-proto",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "utf8-zero",
+   "version": "0.8.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/algesten/utf8-zero",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "walkdir",
+   "version": "2.5.0",
+   "license": "Unlicense/MIT",
+   "link": "https://github.com/BurntSushi/walkdir",
+   "in": [
+    "update_x64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "weezl",
+   "version": "0.1.12",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/image-rs/weezl",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  },
+  {
+   "name": "winapi-util",
+   "version": "0.1.11",
+   "license": "Unlicense OR MIT",
+   "link": "https://github.com/BurntSushi/winapi-util",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "windows",
+   "version": "0.62.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/microsoft/windows-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "windows-core",
+   "version": "0.62.2",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/microsoft/windows-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "windows-strings",
+   "version": "0.5.1",
+   "license": "MIT OR Apache-2.0",
+   "link": "https://github.com/microsoft/windows-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "winit",
+   "version": "0.30.13",
+   "license": "Apache-2.0",
+   "link": "https://github.com/rust-windowing/winit",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "winreg",
+   "version": "0.56.0",
+   "license": "MIT",
+   "link": "https://github.com/gentoo90/winreg-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "xdialog",
+   "version": "4.1.2",
+   "license": "MIT",
+   "link": "https://github.com/velopack/xdialog",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "xml",
+   "version": "1.4.0",
+   "license": "MIT",
+   "link": "https://github.com/kornelski/xml-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "zerovec",
+   "version": "0.10.4",
+   "license": "Unicode-3.0",
+   "link": "https://github.com/unicode-org/icu4x",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "zip",
+   "version": "9.0.4",
+   "license": "MIT",
+   "link": "https://github.com/zip-rs/zip2",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "zlib-rs",
+   "version": "0.6.8",
+   "license": "Zlib",
+   "link": "https://github.com/trifectatechfoundation/zlib-rs",
+   "in": [
+    "setup_x64.exe",
+    "update_x64.exe",
+    "setup_arm64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "zopfli",
+   "version": "0.8.4",
+   "license": "Apache-2.0",
+   "link": "https://github.com/zopfli-rs/zopfli",
+   "in": [
+    "update_x64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "zstd-safe",
+   "version": "8.1.0",
+   "license": "BSD-3-Clause",
+   "link": "https://github.com/gyscos/zstd-rs",
+   "in": [
+    "update_x64.exe",
+    "update_arm64.exe"
+   ]
+  },
+  {
+   "name": "zune-core",
+   "version": "0.5.3",
+   "license": "MIT OR Apache-2.0 OR Zlib",
+   "link": "https://github.com/etemesi254/zune-image",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  },
+  {
+   "name": "zune-jpeg",
+   "version": "0.5.15",
+   "license": "MIT OR Apache-2.0 OR Zlib",
+   "link": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+   "in": [
+    "setup_x64.exe",
+    "setup_arm64.exe"
+   ]
+  }
+ ]
+}

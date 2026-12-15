@@ -1,0 +1,31 @@
+<Project>
+
+  <!-- Build settings every project in this repository shares. Imported by MSBuild before each
+       project file, so a project can still override any of them. -->
+
+  <PropertyGroup>
+    <!-- Every restore writes or checks packages.lock.json next to the project. The release script
+         restores with RestorePackagesWithLockFile plus locked mode, so a release fails instead of
+         silently picking up a different transitive package. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- `dotnet publish -r win-x64` passes the RID to every referenced project, and a locked-mode
+       restore fails when a project's lock file was written for other RIDs. The shipped projects
+       under src/ therefore all name both Windows RIDs, so a plain restore and a publish restore
+       produce the same lock files. -->
+  <PropertyGroup Condition="$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').StartsWith('src'))">
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!-- Turns on DeterministicSourcePaths: the compiler maps every source root to /_/, so no
+         absolute path from the build machine (home folder, user name) lands in a binary. -->
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <!-- No symbols at all in Release: nothing to strip and nothing that could carry a path. -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+</Project>

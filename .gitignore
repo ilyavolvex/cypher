@@ -1,0 +1,57 @@
+# macOS app (mac/)
+mac/.build/
+mac/builds/
+mac/dist/
+mac/.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.mlmodelc/
+*.mlpackage/
+mac/handoff/
+
+# Windows app (windows/)
+bin/
+obj/
+artifacts/
+TestResults/
+*.binlog
+windows/publish/
+windows/dist/
+windows/.tools/
+windows/models/
+windows/engine-test/audio/
+windows/handoff/
+*.onnx
+*.onnx.data
+.vs/
+*.user
+*.suo
+
+# Signing material, never published
+*.p12
+*.pfx
+*.cer
+*.pem
+*.key
+*.snk
+*.mobileprovision
+*.provisionprofile
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editors and OS junk
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+*.log

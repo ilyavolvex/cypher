@@ -1,0 +1,77 @@
+GetForegroundWindow
+// Paste and Context slices (clipboard, SendInput, UI Automation, foreground process)
+OpenClipboard
+CloseClipboard
+EmptyClipboard
+SetClipboardData
+GetClipboardData
+EnumClipboardFormats
+RegisterClipboardFormat
+GetClipboardSequenceNumber
+GlobalAlloc
+GlobalLock
+GlobalUnlock
+GlobalSize
+GlobalFree
+SendInput
+GetAsyncKeyState
+MapVirtualKey
+CreateWindowEx
+DestroyWindow
+GetWindowThreadProcessId
+OpenProcess
+QueryFullProcessImageName
+CloseHandle
+SetForegroundWindow
+SetFocus
+CUIAutomation8
+IUIAutomation2
+IUIAutomationElement
+IUIAutomationTextPattern
+IUIAutomationTextPattern2
+IUIAutomationTextRange
+IUIAutomationTextRangeArray
+IUIAutomationValuePattern
+UIA_PATTERN_ID
+UIA_CONTROLTYPE_ID
+// Input slice (keyboard hook, hold poll, elevation check)
+SetWindowsHookEx
+UnhookWindowsHookEx
+CallNextHookEx
+GetMessage
+PeekMessage
+PostThreadMessage
+GetCurrentThreadId
+GetModuleHandle
+OpenProcessToken
+GetTokenInformation
+TOKEN_ELEVATION
+KBDLLHOOKSTRUCT
+WM_QUIT
+WM_APP
+// Audio and pill slice (no-activate topmost overlay, monitor placement, DPI report)
+GetWindowLong
+SetWindowLong
+SetWindowPos
+MonitorFromWindow
+MonitorFromPoint
+GetMonitorInfo
+GetDpiForMonitor
+EnumDisplayMonitors
+GetThreadDpiAwarenessContext
+GetAwarenessFromDpiAwarenessContext
+WINDOW_EX_STYLE
+// Shell slice (AppUserModelID for taskbar grouping and the self-test)
+SetCurrentProcessExplicitAppUserModelID
+GetCurrentProcessExplicitAppUserModelID
+CoTaskMemFree
+// Settings and first-run windows (dark DWM frame)
+DwmSetWindowAttribute
+DWMWINDOWATTRIBUTE
+// Composition root (activity watch for the paste memory, self-test, second launch focus)
+SetWinEventHook
+UnhookWinEvent
+MSLLHOOKSTRUCT
+IsWow64Process2
+AllowSetForegroundWindow
+AttachConsole

@@ -1,0 +1,101 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Plain net10.0-windows: a versioned TFM (net10.0-windows10.0.x) would also pull the WinRT
+         projection assembly (about 25 MB) into every publish. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>Cypher</AssemblyName>
+    <RootNamespace>Cypher.Win</RootNamespace>
+    <!-- Identity. Version is the single source: the release script reads it with
+         `dotnet msbuild src/Cypher.Win/Cypher.Win.csproj -getProperty:Version`. Title becomes the
+         exe's FileDescription, the name Task Manager shows. Icon built by tools/IconBuild. -->
+    <Version>1.1.1</Version>
+    <FileVersion>$(Version).0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Volvex AI Oy</Company>
+    <Product>Cypher</Product>
+    <AssemblyTitle>Cypher</AssemblyTitle>
+    <Description>Cypher</Description>
+    <Copyright>Copyright 2026 Volvex AI Oy</Copyright>
+    <ApplicationIcon>Assets\Icons\Cypher.ico</ApplicationIcon>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the tray icon (NotifyIcon); WPF has none of its own. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets the Mac build and publish the Windows target. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Every warning fails the build, CA1416 (platform compatibility, on by default) included:
+         an API newer than plain Windows 7 level needs an OperatingSystem.IsWindowsVersionAtLeast guard. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- WFO0003 wants DPI set through the WinForms startup API instead of the manifest. This is a
+         WPF app that uses WinForms only for NotifyIcon, never runs a WinForms startup, and the
+         manifest is the one place that sets PerMonitorV2 before any window exists. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <!-- CsWin32 emits unsafe code for some signatures. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- No InvariantGlobalization: WPF creates cultures (the en-US Language of every element, the
+         input language when a TextBox gets focus or the keyboard layout switches), and in invariant
+         mode creating a culture other than the invariant one throws. Windows supplies the culture
+         data (ICU or NLS), so this costs nothing in the download. Text rules in Core and Logic use
+         ordinal or invariant comparisons explicitly and do not depend on this switch. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Program.Main, not the Main WPF generates from App.xaml: Velopack's hooks must run first. -->
+    <StartupObject>Cypher.Win.Program</StartupObject>
+  </PropertyGroup>
+
+
+  <!-- Self-contained publish settings, used by scripts/publish.sh. Users need no .NET installed:
+       the runtime ships with the app. Native DLLs (WPF's, ONNX Runtime's, the Visual C++ runtime) stay next to the exe
+       instead of being unpacked to %TEMP% at start, which Smart App Control and antivirus dislike. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <!-- Keeps the referenced projects' .pdb files out of the zip; their code is inside the exe. -->
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <!-- ONNX Runtime's package carries .lib import libraries for C++ linking; nothing loads them at run time. -->
+  <Target Name="DropImportLibraries" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.lib'" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <!-- WASAPI capture for the microphone, WaveOut for the two clicks (in NAudio 3 WaveOut is the
+         event-callback player with its own thread, formerly WaveOutEvent). These two pull in
+         NAudio.Core and NAudio.Midi (a dependency of NAudio.WinMM), so the shipped set is the same
+         as the NAudio 3.3.0 meta package; naming the two says which parts Cypher uses. -->
+    <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
+    <PackageReference Include="NAudio.WinMM" Version="3.3.0" />
+    <!-- Installer hooks (Packaging/Installer.cs). Same version as the vpk tool in scripts/release.sh. -->
+    <PackageReference Include="Velopack" Version="1.3.39-g8d2844f" />
+  </ItemGroup>
+
+  <!-- Release contents beside the exe (word lists, licence, notices) and the RIDs the lock file covers. -->
+  <Import Project="Packaging\Packaging.targets" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cypher.Logic\Cypher.Logic.csproj" />
+    <ProjectReference Include="..\Cypher.Core\Cypher.Core.csproj" />
+    <ProjectReference Include="..\Cypher.Engine\Cypher.Engine.csproj" />
+    <ProjectReference Include="..\Cypher.App\Cypher.App.csproj" />
+  </ItemGroup>
+
+  <!-- The two key sounds, copied from the Mac app unchanged; Audio/WinSounds.cs loads them. -->
+  <ItemGroup>
+    <Content Include="Assets\start.wav;Assets\stop.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- The two spoken phrases the self-test transcribes (Cypher.App/ModelSelfTest.cs). -->
+    <Content Include="Assets\SelfTest\en.wav;Assets\SelfTest\ru.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

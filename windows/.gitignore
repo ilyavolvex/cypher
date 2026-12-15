@@ -1,0 +1,53 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+build/
+TestResults/
+*.binlog
+
+# Release output (scripts/release.sh); old releases move to dist/archive/, also ignored
+dist/
+
+# Pinned packaging tools installed by scripts/release.sh
+.tools/
+
+# Downloaded speech models and test audio (fetched at runtime or by the test scripts)
+models/
+*.onnx
+*.onnx.data
+
+# Design working files
+handoff/
+*.psd
+*.sketch
+*.fig
+
+# Signing material, never published
+*.pfx
+*.p12
+*.cer
+*.pem
+*.key
+*.snk
+
+# Python: the engine test virtual environment and caches
+engine-test/.venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

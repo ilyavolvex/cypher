@@ -1,0 +1,211 @@
+<!-- The first-run window (SetupView.swift): fixed size, two stages. The steps until every one is
+     done, then a field to try a dictation. No title bar: the background drags the window and a
+     single close button sits in the corner, as the Mac's sheet with a hidden title. -->
+<Window x:Class="Cypher.Win.Views.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:v="clr-namespace:Cypher.Win.Views"
+        xmlns:m="clr-namespace:Cypher.Logic.Views;assembly=Cypher.Logic"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=m:SetupViewModel}"
+        Title="{Binding WindowTitle}"
+        Width="{x:Static m:SetupMetrics.Width}" Height="{x:Static m:SetupMetrics.Height}"
+        Background="{x:Static v:Res.Window}" Foreground="{x:Static v:Res.Text}"
+        FontFamily="{x:Static v:Res.TextFont}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="{x:Static m:Grid.HeaderHeight}" GlassFrameThickness="{x:Static v:Chrome.Glass}"
+                      ResizeBorderThickness="{x:Static v:Chrome.NoResize}"
+                      CornerRadius="{x:Static v:Chrome.NoCorner}" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- One step: a numbered disc (a tick once done), the title and one line, the action on the right. -->
+            <DataTemplate x:Key="StepTemplate" DataType="{x:Type m:SetupStepRow}">
+                <StackPanel AutomationProperties.Name="{Binding AutomationName}">
+                    <Border Style="{StaticResource RowDivider}" Visibility="{Binding IsFirst, Converter={x:Static v:VisibleWhen.False}}" />
+                    <StackPanel Margin="{x:Static v:Res.StepPadding}" MinHeight="{x:Static v:Res.StepContentMinHeight}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" Width="{x:Static m:SetupMetrics.Indicator}" Height="{x:Static m:SetupMetrics.Indicator}"
+                                  Margin="{x:Static v:Res.StepIndicatorGap}" VerticalAlignment="Center">
+                                <Border CornerRadius="{x:Static v:Res.IndicatorRadius}" Background="{x:Static v:Res.IndicatorDone}"
+                                        Visibility="{Binding Done, Converter={x:Static v:VisibleWhen.True}}">
+                                    <v:Glyph Data="{x:Static m:WindowGeometry.Tick}" Ink="{x:Static v:Res.Window}"
+                                             Width="{x:Static m:SetupMetrics.CheckGlyph}" Height="{x:Static m:SetupMetrics.CheckGlyph}" />
+                                </Border>
+                                <Border CornerRadius="{x:Static v:Res.IndicatorRadius}" BorderBrush="{x:Static v:Res.IndicatorEdge}"
+                                        BorderThickness="{x:Static v:Res.Hairline1}"
+                                        Visibility="{Binding NotDone, Converter={x:Static v:VisibleWhen.True}}">
+                                    <TextBlock Text="{Binding NumberText}" Style="{x:Static v:Res.StepNumberText}" Typography.NumeralAlignment="Tabular"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="Title" Text="{Binding Title}" Style="{x:Static v:Res.StepTitleText}" Foreground="{x:Static v:Res.Text}" />
+                                <TextBlock x:Name="Detail" Text="{Binding Detail}" Style="{x:Static v:Res.StepDetailText}" Foreground="{x:Static v:Res.Secondary}"
+                                           Typography.NumeralAlignment="Tabular" Margin="{x:Static v:Res.StepTextGap}" />
+                            </StackPanel>
+                            <v:Spinner Grid.Column="2" Width="{x:Static m:SetupMetrics.Spinner}" Height="{x:Static m:SetupMetrics.Spinner}"
+                                       Margin="{x:Static v:Res.StepControlGap}" VerticalAlignment="Center"
+                                       Visibility="{Binding ShowsSpinner, Converter={x:Static v:VisibleWhen.True}}" />
+                            <Button x:Name="Act" Grid.Column="2" Style="{StaticResource StepButton}" Content="{Binding ActionTitle}" Command="{Binding Action}"
+                                    Margin="{x:Static v:Res.StepControlGap}" VerticalAlignment="Center" AutomationProperties.Name="{Binding ActionTitle}"
+                                    Visibility="{Binding ShowsAction, Converter={x:Static v:VisibleWhen.True}}" />
+                        </Grid>
+                        <!-- The download's progress, under the text across the row. -->
+                        <Grid x:Name="Track" Height="{x:Static m:ModelStatusMetrics.BarHeight}" Margin="{x:Static v:Res.StepBar}"
+                              Visibility="{Binding ShowsBar, Converter={x:Static v:VisibleWhen.True}}">
+                            <Border Background="{x:Static v:Res.BarTrack}" CornerRadius="{x:Static v:Res.BarRadius}" />
+                            <Border Background="{x:Static v:Res.BarFill}" CornerRadius="{x:Static v:Res.BarRadius}" HorizontalAlignment="Left">
+                                <Border.Width>
+                                    <MultiBinding Converter="{x:Static v:FractionWidth.Instance}">
+                                        <Binding Path="BarFraction" />
+                                        <Binding Path="ActualWidth" ElementName="Track" />
+                                    </MultiBinding>
+                                </Border.Width>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Done}" Value="True">
+                        <Setter TargetName="Title" Property="Foreground" Value="{x:Static v:Res.Secondary}" />
+                        <Setter TargetName="Detail" Property="Foreground" Value="{x:Static v:Res.Tertiary}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Prominent}" Value="True">
+                        <Setter TargetName="Act" Property="Style" Value="{StaticResource StepButtonProminent}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- The shortcut as a key the size of a real one. -->
+            <DataTemplate x:Key="LargeKeycapTemplate">
+                <Border CornerRadius="{x:Static v:Res.LargeKeycapRadius}" Background="{x:Static v:Res.LargeKeycapSurface}" BorderBrush="{x:Static v:Res.LargeKeycapEdge}"
+                        BorderThickness="{x:Static v:Res.Hairline1}" Padding="{x:Static v:Res.LargeKeycapPadding}" Margin="{x:Static v:Res.TryKeycapGap}"
+                        MinWidth="{x:Static m:SetupMetrics.LargeKeycapMinWidth}" MinHeight="{x:Static m:SetupMetrics.LargeKeycapMinHeight}" SnapsToDevicePixels="True">
+                    <TextBlock Text="{Binding}" Style="{x:Static v:Res.LargeKeycapText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid x:Name="Frame" Background="{x:Static v:Res.Window}">
+        <DockPanel Margin="{x:Static v:Res.SetupPadding}">
+            <!-- Mark and word mark where the main window's sidebar has them. -->
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="{x:Static m:Grid.HeaderRow}" Margin="{x:Static v:Res.SetupWordMark}"
+                        AutomationProperties.Name="{Binding AppName}">
+                <v:Glyph Data="{x:Static m:WindowGeometry.MarkData}" Canvas="{x:Static m:WindowGeometry.MarkCanvas}" Filled="True"
+                         Ink="{x:Static v:Res.White}" Width="{x:Static m:SidebarMetrics.MarkSize}" Height="{x:Static m:SidebarMetrics.MarkSize}"
+                         Margin="{x:Static v:Res.MarkGap}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding AppName}" Style="{x:Static v:Res.WordMarkText}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <Grid>
+                <!-- Stage 1, the steps. -->
+                <DockPanel x:Name="StepsStage" Visibility="{Binding IsComplete, Converter={x:Static v:VisibleWhen.False}}">
+                    <StackPanel DockPanel.Dock="Top" Margin="{x:Static v:Res.SetupHeading}">
+                        <TextBlock Text="{Binding StepsTitle}" Style="{x:Static v:Res.TitleText}" AutomationProperties.HeadingLevel="Level1" />
+                        <TextBlock Text="{Binding ProgressLine}" Style="{x:Static v:Res.SetupLineText}" Margin="{x:Static v:Res.SetupHeadingLine}" />
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Text="{Binding PrivacyLine}" Style="{x:Static v:Res.PrivacyText}" />
+                    <Border Style="{StaticResource Card}" VerticalAlignment="Top">
+                        <ItemsControl ItemsSource="{Binding Steps}" ItemTemplate="{StaticResource StepTemplate}" Focusable="False" />
+                    </Border>
+                </DockPanel>
+
+                <!-- Stage 2, try it. -->
+                <DockPanel x:Name="TryStage" Visibility="{Binding IsComplete, Converter={x:Static v:VisibleWhen.True}}">
+                    <!-- The key itself is the recorder (v1.1): click it, press another key. While it listens
+                         one keycap-sized box with a bright edge says so, the Settings recorder's language. -->
+                    <Button DockPanel.Dock="Top" Style="{StaticResource PlainButton}" Command="{Binding Recorder.Toggle}" HorizontalAlignment="Left"
+                            Margin="{x:Static v:Res.TryKeycaps}" Cursor="Hand" FocusVisualStyle="{StaticResource InkFocus}"
+                            AutomationProperties.Name="{Binding KeycapAutomationName}" AutomationProperties.HelpText="{Binding Recorder.AutomationHelp}">
+                        <Grid>
+                            <ItemsControl ItemsSource="{Binding Keycaps}" ItemTemplate="{StaticResource LargeKeycapTemplate}"
+                                          ItemsPanel="{StaticResource Row}" Focusable="False"
+                                          Visibility="{Binding Recorder.IsListening, Converter={x:Static v:VisibleWhen.False}}" />
+                            <Border CornerRadius="{x:Static v:Res.LargeKeycapRadius}" Background="{x:Static v:Res.LargeKeycapSurface}"
+                                    BorderBrush="{x:Static v:Res.RecorderEdgeActive}" BorderThickness="{x:Static v:Res.Hairline1}"
+                                    Padding="{x:Static v:Res.LargeKeycapPadding}" MinHeight="{x:Static m:SetupMetrics.LargeKeycapMinHeight}"
+                                    SnapsToDevicePixels="True" Visibility="{Binding Recorder.IsListening, Converter={x:Static v:VisibleWhen.True}}">
+                                <TextBlock Text="{Binding Recorder.Prompt}" Style="{x:Static v:Res.LargeKeycapText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                    </Button>
+                    <StackPanel DockPanel.Dock="Top" Margin="{x:Static v:Res.TryHeading}">
+                        <TextBlock Text="{Binding TryTitle}" Style="{x:Static v:Res.TitleText}" AutomationProperties.HeadingLevel="Level1" />
+                        <TextBlock Text="{Binding TryLine}" Style="{x:Static v:Res.SetupLineText}" Margin="{x:Static v:Res.SetupHeadingLine}" />
+                    </StackPanel>
+                    <Border DockPanel.Dock="Top" Height="{x:Static m:SetupMetrics.FieldHeight}" CornerRadius="{x:Static v:Res.CardRadius}"
+                            Background="{x:Static v:Res.TryFieldSurface}" BorderBrush="{x:Static v:Res.TryFieldEdge}" BorderThickness="{x:Static v:Res.Hairline1}"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <TextBox x:Name="TryField" Style="{StaticResource TryField}" Text="{Binding TryText, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{Binding Placeholder}" />
+                            <TextBlock Text="{Binding Placeholder}" Style="{x:Static v:Res.TryPlaceholderText}" Margin="{x:Static v:Res.TryPlaceholder}"
+                                       IsHitTestVisible="False"
+                                       Visibility="{Binding ShowsPlaceholder, Converter={x:Static v:VisibleWhen.True}}" />
+                        </Grid>
+                    </Border>
+                    <!-- The quiet line. When the key was never pressed, its end is a white underlined link
+                         that starts the recorder: the one thing on the screen that asks for a click. -->
+                    <TextBlock DockPanel.Dock="Top" MinHeight="{x:Static m:SetupMetrics.LineMinHeight}"
+                               Margin="{x:Static v:Res.TryLine}" AutomationProperties.LiveSetting="Polite">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{x:Static v:Res.TryLineText}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding FooterIsNotice}" Value="True">
+                                        <Setter Property="Foreground" Value="{x:Static v:Res.Text}" />
+                                        <Setter Property="FontWeight" Value="{x:Static v:Res.Medium}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                        <Run Text="{Binding Footer, Mode=OneWay}" /><Run Text=" " /><Hyperlink Command="{Binding Recorder.Toggle}" IsEnabled="{Binding ShowsKeyPrompt}" Foreground="{x:Static v:Res.Text}"
+                            FontWeight="{x:Static v:Res.Medium}" FocusVisualStyle="{x:Null}" Cursor="Hand"
+                            AutomationProperties.Name="{Binding FooterLink}"><Run Text="{Binding FooterLink, Mode=OneWay}" /></Hyperlink>
+                    </TextBlock>
+                    <Grid VerticalAlignment="Bottom">
+                        <!-- The quiet button's text starts on the column's edge. -->
+                        <!-- Brought forward (full white) while the key prompt shows. -->
+                        <Button Content="{Binding ChangeShortcutTitle}" Command="{Binding ChangeShortcut}"
+                                HorizontalAlignment="Left" Margin="{x:Static v:Res.QuietPullLeft}" AutomationProperties.Name="{Binding ChangeShortcutTitle}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource QuietButton}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ShowsKeyPrompt}" Value="True">
+                                            <Setter Property="Foreground" Value="{x:Static v:Res.Text}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Style="{StaticResource StepButtonProminent}" Content="{Binding DoneTitle}" Command="{Binding Done}" IsDefault="True"
+                                HorizontalAlignment="Right" MinWidth="{x:Static m:SetupMetrics.DoneMinWidth}" AutomationProperties.Name="{Binding DoneTitle}" />
+                    </Grid>
+                </DockPanel>
+            </Grid>
+        </DockPanel>
+
+        <!-- Windows has no traffic lights: one close button in the corner, the window's only caption button. -->
+        <Button Style="{StaticResource CaptionButton}" Click="OnClose" AutomationProperties.Name="Close" HorizontalAlignment="Right" VerticalAlignment="Top"
+                WindowChrome.IsHitTestVisibleInChrome="True">
+            <v:Glyph Data="{x:Static m:WindowGeometry.CaptionClose}" Width="{x:Static m:ChromeMetrics.CaptionGlyph}" Height="{x:Static m:ChromeMetrics.CaptionGlyph}"
+                     Ink="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+        </Button>
+    </Grid>
+</Window>

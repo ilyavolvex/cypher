@@ -1,0 +1,45 @@
+<Project>
+
+  <!-- Imported by Cypher.Win.csproj. Owned by the packaging step (scripts/release.sh). -->
+
+  <PropertyGroup>
+    <!-- The single-file analyzer makes the SDK add an implicit Microsoft.NET.ILLink.Tasks package
+         reference. Publishing single-file turns it on, but only when a RID is given, so a plain
+         restore and a publish restore would disagree about the lock file. On always, they agree,
+         and every build gets the single-file warnings the publish would give anyway. -->
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+  </PropertyGroup>
+
+  <!-- The Visual C++ runtime DLLs onnxruntime.dll imports (MSVCP140, MSVCP140_1, VCRUNTIME140 and,
+       on x64, VCRUNTIME140_1). Windows does not include them, so they ship app-local beside
+       Cypher.exe, where the loader finds them first. Source, version and SHA-256 of each file are
+       pinned in packaging/vcruntime.json; the script downloads them once into .tools/ and checks
+       the hashes on every publish. ExcludeFromSingleFile: native DLLs stay files next to the exe. -->
+  <Target Name="AddVcRuntime" AfterTargets="ComputeResolvedFilesToPublishList"
+          Condition="'$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'win-arm64'">
+    <Exec Command="python3 -I &quot;$(MSBuildThisFileDirectory)../../../scripts/fetch_vcruntime.py&quot; --rid $(RuntimeIdentifier) --print-dir"
+          ConsoleToMSBuild="true" StandardOutputImportance="low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="VcRuntimeDir" />
+    </Exec>
+    <ItemGroup>
+      <_VcRuntimeDll Include="$(VcRuntimeDir)/*.dll" />
+      <ResolvedFileToPublish Include="@(_VcRuntimeDll)" RelativePath="%(Filename)%(Extension)"
+                             CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+    <Error Condition="'@(_VcRuntimeDll)' == ''" Text="No Visual C++ runtime DLLs in '$(VcRuntimeDir)'; see scripts/fetch_vcruntime.py." />
+  </Target>
+
+  <ItemGroup>
+    <!-- The real-word lists the language choice reads, in Language\ beside Cypher.exe. The
+         composition root passes Path.Combine(AppContext.BaseDirectory, "Language") to RealWords. -->
+    <Content Include="..\Cypher.Logic\Language\Data\*.words.gz"
+             Link="Language\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- The app's own licence and every third-party notice travel with the binary, as on the Mac
+         (where the Makefile copies both into the bundle's Resources). -->
+    <Content Include="..\..\LICENSE;..\..\THIRD-PARTY-NOTICES.md"
+             Link="%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,2 @@
+import DictationApp
+DictationMain.run()

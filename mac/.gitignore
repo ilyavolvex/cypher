@@ -1,0 +1,32 @@
+# Build output
+.build/
+builds/
+dist/
+DerivedData/
+.swiftpm/
+
+# Xcode user data (if the package is ever opened in Xcode)
+xcuserdata/
+*.xcuserstate
+*.xcodeproj/
+*.xcworkspace/
+
+# Downloaded models (fetched at runtime, never part of the source)
+*.mlmodelc/
+*.mlpackage/
+Models/
+
+# Design handoff working files; the build uses Resources/ only, the README logo lives in docs/
+handoff/
+
+# Signing material, never published
+*.p12
+*.cer
+*.pem
+*.key
+
+# Python caches from design scripts
+__pycache__/
+
+# macOS
+.DS_Store

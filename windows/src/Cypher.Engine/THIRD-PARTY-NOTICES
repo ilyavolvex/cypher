@@ -1,0 +1,60 @@
+Cypher.Engine: third-party notices
+
+The engine code is our own. The parts below follow published behaviour of open libraries; no code was
+copied, but the constants and the step order come from them.
+
+ONNX Runtime (Microsoft.ML.OnnxRuntime 1.32.0 NuGet package), MIT License, Copyright (c) Microsoft
+Corporation. Linked as a library; ships native onnxruntime for osx-arm64, win-x64 and win-arm64.
+
+Parakeet TDT 0.6B v3 weights, NVIDIA, CC BY 4.0 (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3),
+in the ONNX export by the sherpa-onnx project (encoder/decoder/joiner int8). Attribution required
+wherever the model ships. Text to show with the model (app About box and the download's notice):
+
+  Speech recognition model: "parakeet-tdt-0.6b-v3" by NVIDIA
+  (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), licensed under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+  Converted to ONNX by the sherpa-onnx project (https://github.com/k2-fsa/sherpa-onnx, Apache-2.0):
+  https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3 and
+  https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.
+  Changes: none to the weights; the int8 files are sherpa-onnx's quantization of them.
+  NVIDIA does not endorse Cypher. No warranties are given; see the license for details.
+
+NeMo (NVIDIA, Apache License 2.0), nemo/collections/asr/parts/preprocessing/features.py
+(FilterbankFeatures, normalize_batch): the front end in MelFrontEnd.cs follows it at inference:
+  sample rate 16000, window 0.025 s = 400 samples, hop 0.01 s = 160, n_fft 512, Hann window
+  (torch.hann_window, periodic=False), centered STFT with zero padding of n_fft / 2, pre-emphasis 0.97
+  on the whole signal, power spectrum (mag_power 2), 128 mel bands, Slaney mel scale and Slaney
+  normalization from 0 to 8000 Hz (librosa.filters.mel), log with an additive guard of 2^-24,
+  per_feature normalization over the valid frames with unbiased variance and 1e-5 added to the
+  standard deviation, valid frames = n / 160, frames past that set to 0, dither only in training.
+  The mel band count and "per_feature" are also in the encoder's ONNX metadata (feat_dim 128,
+  normalize_type per_feature). The same settings appear in onnx-asr's NeMo preprocessor and its test
+  against NeMo (see below).
+
+onnx-asr (Ilya Stupakov, MIT License), preprocessors/nemo.py and tests/preprocessors/test_nemo.py:
+  cross-check of the settings above. Its exported nemo128.onnx (from
+  huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx, commit 8f23f0c) was used only as a measurement
+  reference in tools/EngineBench, not shipped.
+
+sherpa-onnx (Xiaomi Corporation, Apache License 2.0), v2.0.3,
+sherpa-onnx/csrc/offline-transducer-greedy-search-nemo-decoder.cc (DecodeOneTDT): the optional
+sherpa-onnx loop in ParakeetEngine (EngineOptions.SherpaLoop) follows it step for step (blank primes the prediction network, token
+and duration heads split from the joiner output, at most 5 tokens per frame, a blank with duration 0
+steps one frame, log softmax of the chosen token as its confidence), and the model input and output
+names are those of the sherpa-onnx export. tools/EngineBench/SherpaFrontEnd.cs re-implements the
+features sherpa-onnx computes through kaldi-native-fbank 1.23.1 (Apache License 2.0) for a
+measurement only.
+
+FluidAudio (FluidInference, Apache License 2.0), v0.18.5, Sources/FluidAudio/Shared/
+TokenLanguageFilter.swift and ASR/Parakeet/SlidingWindow/TDT/Decoder/TdtDecoderV3.swift, the engine
+behind the Mac app: the per-token alphabet rule (TokenTable.Fits), the Czech and Slovak letter lists,
+and the hold (replace a wrong-alphabet best token with the best allowed one among the 64 highest
+logits, scored with a softmax over those 64, keep the best token when none of the 64 is allowed);
+also the default TDT loop (a second token on one frame with duration 0 moves one frame on, 150
+tokens per window, the end-of-audio flush of up to 10 steps over the last frames until 5 blanks)
+and TdtConfig's defaults. ASR/Parakeet/SlidingWindow/TDT/ChunkProcessor.swift, AsrManager+Pipeline
+.swift and Shared/SequenceMatcher.swift: the long-take handling in LongTake.cs (window size, 2 s
+overlap, silence-aligned window starts, end-aligned final window with its suppressed prefix,
+interior pause flush, the contiguous / LCS / midpoint merge with word-boundary splice repair, seam
+timing, case-variant matching, monotonic frames, seam duplicate collapse) and the frame alignment.
+The padding in ParakeetEngine.Pad follows the Mac app's own Transcriber.padded.

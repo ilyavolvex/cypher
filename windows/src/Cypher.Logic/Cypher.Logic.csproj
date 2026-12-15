@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The dictation flow and every rule that needs no Windows API, so all of it runs and is
+       tested on the Mac. Windows reaches it only through the interfaces in Interfaces/. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Cypher.Logic</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- CA1416 is on by default; with this it stops any Windows-only call from creeping in here. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cypher.Core\Cypher.Core.csproj" />
+  </ItemGroup>
+
+</Project>

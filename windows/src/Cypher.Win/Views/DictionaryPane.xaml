@@ -1,0 +1,133 @@
+<!-- Dictionary (DictionaryPane.swift): the add bar, then the words newest first, or the empty state. -->
+<UserControl x:Class="Cypher.Win.Views.DictionaryPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:v="clr-namespace:Cypher.Win.Views"
+             xmlns:m="clr-namespace:Cypher.Logic.Views;assembly=Cypher.Logic"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=m:DictionaryViewModel}">
+    <UserControl.Resources>
+        <ResourceDictionary Source="Theme.xaml" />
+    </UserControl.Resources>
+    <DockPanel>
+        <!-- The add bar. Enter in either field adds; the bar gets a rule once the list scrolls under it. -->
+        <Grid DockPanel.Dock="Top">
+            <Grid MaxWidth="{x:Static m:Grid.ColumnMax}" Margin="{x:Static v:Res.DictionaryBar}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="Written" Grid.Column="0" Height="{x:Static m:DictionaryMetrics.FieldHeight}"
+                         Text="{Binding NewWritten, UpdateSourceTrigger=PropertyChanged}" Tag="{Binding WrittenPlaceholder}"
+                         AutomationProperties.Name="{Binding WrittenPlaceholder}">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding Add}" />
+                    </TextBox.InputBindings>
+                </TextBox>
+                <TextBox Grid.Column="1" Height="{x:Static m:DictionaryMetrics.FieldHeight}" Margin="{x:Static v:Res.DictionaryBarGap}"
+                         Text="{Binding NewHeard, UpdateSourceTrigger=PropertyChanged}" Tag="{Binding HeardPlaceholder}"
+                         AutomationProperties.Name="{Binding HeardPlaceholder}">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding Add}" />
+                    </TextBox.InputBindings>
+                </TextBox>
+                <Button Grid.Column="2" Content="{Binding AddTitle}" Command="{Binding Add}" Margin="{x:Static v:Res.DictionaryBarGap}"
+                        Height="{x:Static m:DictionaryMetrics.FieldHeight}" MinWidth="{x:Static m:DictionaryMetrics.AddMinWidth}"
+                        AutomationProperties.Name="{Binding AddTitle}" />
+            </Grid>
+            <Border VerticalAlignment="Bottom" Height="{x:Static m:Grid.Hairline}" Background="{x:Static v:Res.Hairline}"
+                    Visibility="{Binding ListScrolled, Converter={x:Static v:VisibleWhen.True}}" />
+        </Grid>
+
+        <Grid>
+            <!-- No words yet. -->
+            <StackPanel Margin="{x:Static v:Res.EmptyLift}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Visibility="{Binding IsEmpty, Converter={x:Static v:VisibleWhen.True}}">
+                <Border Style="{StaticResource EmptyBox}" HorizontalAlignment="Center">
+                    <v:Glyph Data="{x:Static m:WindowGeometry.Book}" Ink="{x:Static v:Res.Secondary}"
+                             Width="{x:Static m:Controls.EmptyGlyph}" Height="{x:Static m:Controls.EmptyGlyph}" />
+                </Border>
+                <TextBlock Text="{Binding EmptyTitle}" Style="{x:Static v:Res.EmptyTitleText}" Margin="{x:Static v:Res.EmptyTitleGap}" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding EmptyMessage}" Style="{x:Static v:Res.EmptyMessageText}" Margin="{x:Static v:Res.EmptyMessageGap}"
+                           MaxWidth="{x:Static m:Controls.EmptyMaxWidth}" TextAlignment="Center" />
+                <TextBlock Text="{Binding EmptyExample}" Style="{x:Static v:Res.EmptyExampleText}" Margin="{x:Static v:Res.EmptyExampleGap}"
+                           MaxWidth="{x:Static m:Controls.EmptyMaxWidth}" TextAlignment="Center" />
+            </StackPanel>
+
+            <ScrollViewer x:Name="List" Visibility="{Binding IsEmpty, Converter={x:Static v:VisibleWhen.False}}"
+                          v:InkScroll.IsScrolled="{Binding ListScrolled, Mode=OneWayToSource}">
+                <StackPanel MaxWidth="{x:Static m:Grid.ColumnMax}" Margin="{x:Static v:Res.DictionaryList}">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid Height="{x:Static m:DictionaryMetrics.HeaderHeight}" Margin="{x:Static v:Res.DictionaryRowPadding}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="{x:Static v:Res.IconColumn}" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding WrittenColumn, Converter={x:Static v:Upper.Instance}}" Style="{x:Static v:Res.SectionLabelText}"
+                                           VerticalAlignment="Center" Margin="{x:Static v:Res.DictionaryColumnGap}" AutomationProperties.Name="{Binding WrittenColumn}" />
+                                <TextBlock Grid.Column="1" Text="{Binding HeardColumn, Converter={x:Static v:Upper.Instance}}" Style="{x:Static v:Res.SectionLabelText}"
+                                           VerticalAlignment="Center" Margin="{x:Static v:Res.DictionaryColumnGap}" AutomationProperties.Name="{Binding HeardColumn}" />
+                            </Grid>
+                            <Border Height="{x:Static m:Grid.Hairline}" Background="{x:Static v:Res.Hairline}" />
+                            <ItemsControl x:Name="Rows" ItemsSource="{Binding Rows}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type m:DictionaryRow}">
+                                        <StackPanel>
+                                            <Border Style="{StaticResource RowDivider}" Visibility="{Binding IsFirst, Converter={x:Static v:VisibleWhen.False}}" />
+                                            <Grid x:Name="Row" Height="{x:Static m:DictionaryMetrics.RowHeight}" Background="{x:Static v:Res.Clear}">
+                                                <Grid.ContextMenu>
+                                                    <ContextMenu>
+                                                        <MenuItem Header="{Binding DeleteTitle}" Command="{Binding Delete}" AutomationProperties.Name="{Binding DeleteAutomationName}" />
+                                                    </ContextMenu>
+                                                </Grid.ContextMenu>
+                                                <Grid Margin="{x:Static v:Res.DictionaryRowPadding}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="{x:Static v:Res.IconColumn}" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBox Grid.Column="0" Style="{StaticResource PlainField}" Margin="{x:Static v:Res.DictionaryColumnGap}"
+                                                             Text="{Binding Written, UpdateSourceTrigger=PropertyChanged}" FontWeight="{x:Static v:Res.Medium}"
+                                                             VerticalAlignment="Center" v:Leave.Command="{Binding LeaveWrittenCommand}"
+                                                             AutomationProperties.Name="{Binding WrittenAutomationName}" />
+                                                    <TextBox Grid.Column="1" Style="{StaticResource PlainField}" Margin="{x:Static v:Res.DictionaryColumnGap}"
+                                                             Text="{Binding Heard, UpdateSourceTrigger=PropertyChanged}" Foreground="{x:Static v:Res.Secondary}"
+                                                             VerticalAlignment="Center" AutomationProperties.Name="{Binding HeardAutomationName}" />
+                                                    <!-- Shows under the pointer, or while the row has the keyboard so it can be reached with Tab. -->
+                                                    <Button x:Name="Bin" Grid.Column="2" Style="{StaticResource IconButton}" Command="{Binding Delete}" Opacity="0"
+                                                            ToolTip="{Binding DeleteTitle}" AutomationProperties.Name="{Binding DeleteAutomationName}">
+                                                        <v:Glyph Data="{x:Static m:WindowGeometry.Bin}" Width="{x:Static m:Controls.IconGlyph}" Height="{x:Static m:Controls.IconGlyph}"
+                                                                 Ink="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                                    </Button>
+                                                </Grid>
+                                            </Grid>
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Row" Property="Background" Value="{x:Static v:Res.DictionaryHot}" />
+                                                <Setter TargetName="Bin" Property="Opacity" Value="1" />
+                                            </Trigger>
+                                            <Trigger SourceName="Row" Property="IsKeyboardFocusWithin" Value="True">
+                                                <Setter TargetName="Bin" Property="Opacity" Value="1" />
+                                            </Trigger>
+                                            <DataTrigger Binding="{Binding Flashed}" Value="True">
+                                                <Setter TargetName="Row" Property="Background" Value="{x:Static v:Res.DictionaryFlash}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                    <!-- What the second column is for, said once under the table. -->
+                    <TextBlock Text="{Binding Note}" Style="{x:Static v:Res.DictionaryNoteText}" Margin="{x:Static v:Res.DictionaryNoteGap}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>
