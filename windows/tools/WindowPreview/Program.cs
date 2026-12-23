@@ -11,7 +11,7 @@ using WindowPreview;
 // Draws every screen of the Settings and first-run windows from the view models and
 // WindowMetrics, and measures the result against the Mac app's approved screenshots.
 //
-//   dotnet run -- <output folder> [<dictation-own/handoff folder>]
+//   dotnet run -- <output folder> [<folder with the Mac reference screenshots>]
 //
 // Writes one PNG per screen at 2x (the Mac references' scale), the General pane at its minimum
 // size and at 150 percent, a 500 row History, and prints the structural lines (card edges,

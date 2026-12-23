@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/JoinerTests.swift, case for case.
+// Ported from mac/Tests/DictationCoreTests/JoinerTests.swift, case for case.
 // Test list, written before the code (Mac):
 // Context known (text before the cursor or the selection):
 // - empty field, line start, after a space, after an opening bracket or quote: no space
@@ -142,6 +142,22 @@ public class JoinerTests
         Assert.True(Fallback(null).TrailingSpace);
         Assert.True(Fallback(Sentence).TrailingSpace);
         Assert.True(Decide(new Context.Known("We met"), "a", 0, null, Activity.None, ", and left").TrailingSpace);
+    }
+
+    /// <summary>A take that is only a spoken "new line" or "new paragraph" pastes the break alone.</summary>
+    [Fact]
+    public void LineBreakTakePastesExactly()
+    {
+        foreach (var text in new[] { "\n", "\n\n" })
+        {
+            foreach (var before in new[] { "Hello there.", "We met", "We met ", "" })
+            {
+                var d = Decide(new Context.Known(before), "a", 0, null, Activity.None, text);
+                Assert.True(Apply(d, text) == text, $"after {before}");
+            }
+            var fallback = Decide(new Context.Unknown(), "a", 10, new LastPaste("a", 5, "We met. "), Activity.None, text);
+            Assert.Equal(text, Apply(fallback, text));
+        }
     }
 
     [Fact]

@@ -119,6 +119,10 @@ public static class Joiner
         // Text that starts with closing punctuation attaches to what is before it.
         if (SwiftText.First(text) is { } first && AttachingPunctuation.Contains(first))
             return new Decision(false, false, "text starts with punctuation");
+        // A spoken "new line" or "new paragraph" at the start: the break itself separates, a
+        // space before it would be left dangling at the end of the line above.
+        if (SwiftText.First(text) is { } firstCharacter && SwiftText.IsNewline(firstCharacter))
+            return new Decision(false, false, "text starts with a line break");
         bool canLower = FirstWordCanBeLowercased(text, keepCapitals, names);
         switch (context)
         {

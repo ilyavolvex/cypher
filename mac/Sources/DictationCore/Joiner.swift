@@ -104,6 +104,11 @@ public enum Joiner {
         if let first = text.first, attachingPunctuation.contains(first) {
             return Decision(space: false, lowercaseFirst: false, reason: "text starts with punctuation")
         }
+        // A spoken "new line" or "new paragraph" at the start: the break itself separates, a
+        // space before it would be left dangling at the end of the line above.
+        if let first = text.first, first.isNewline {
+            return Decision(space: false, lowercaseFirst: false, reason: "text starts with a line break")
+        }
         let canLower = firstWordCanBeLowercased(text, keepCapitals: keepCapitals)
         switch context {
         case .known(let before):

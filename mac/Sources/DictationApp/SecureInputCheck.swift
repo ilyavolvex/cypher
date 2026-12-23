@@ -24,6 +24,12 @@ enum SecureInputCheck {
         /// The focused element's role, nil when it could not be read.
         let focusedRole: String?
 
+        /// What the paste is told about secure input: only a password context counts. A
+        /// background app holding the flag (Terminal's Secure Keyboard Entry, a browser tab, a
+        /// password manager), a stale flag or a focused plain field must not cost the user their
+        /// clipboard, so the paste restores it as usual then.
+        var keepsTranscriptOnClipboard: Bool { verdict.isPasswordContext }
+
         /// One timing log line for a take made with secure input on. The IORegistry copy of the
         /// holder is named only when it differs: on 2026-12-10 it still named a Chrome that had
         /// quit while the session dictionary named the front app, and the log should show which

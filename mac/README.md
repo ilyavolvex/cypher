@@ -179,12 +179,20 @@ tccutil reset All ai.volvex.cypher
   Cypher looks at the text around the cursor: it adds a space in front when one is missing, drops
   the capital letter when you continue a sentence, and leaves out the trailing space when a space
   or closing punctuation already follows. Joining touches nothing else.
-- **No "uh" and "um".** Hesitation sounds are left out. When German or Portuguese is among your
-  languages, "um" stays, because there it is a word. One switch turns this off.
+- **No "uh", "um" or accidental repeats.** Hesitation sounds are left out, and "I I think" becomes
+  "I think". Words people double on purpose, like "very very", stay. When German or Portuguese is
+  among your languages, "um" stays too, because there it is a word. One switch turns this off.
+- **Verbal fillers**, if you want them gone: turn on **Remove verbal fillers** in Settings and
+  phrases like "you know" and "I mean" are dropped where commas set them apart. English, Russian
+  and Finnish. Off by default.
+- **Spoken line breaks.** Pause, say "new line" or "new paragraph", pause again, and the text breaks
+  there. Inside a sentence ("add a new line of code") the words stay words. In Russian, say "новая
+  строка" or "новый абзац".
 - **25 European languages** with punctuation and capitals. Tick the ones you speak. When they use
   different alphabets, English and Russian for example, each dictation comes out in the one you
   used. Languages that share an alphabet are told apart by the model itself.
-- **Personal dictionary** for names and terms you want spelled your way.
+- **Personal dictionary** for names and terms you want spelled your way. When Cypher keeps writing a
+  word wrong, put the wrong spellings under **Heard as**, separated by commas.
 - **History** of everything you dictated (except into password fields), searchable, stored on
   your Mac.
 - **One settings window** with General, Dictionary and History.

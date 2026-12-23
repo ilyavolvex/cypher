@@ -44,6 +44,12 @@ public sealed class HotkeyMatcher(Shortcut shortcut, Func<int, bool>? physically
     private readonly HashSet<int> swallowed = [];
     private bool altGrCtrlDown;
     private bool held;
+    /// <summary>
+    /// The shortcut was released and no key went down since: the next other key is reported as
+    /// <see cref="HotkeyEvent.KeyBetween"/>. Mac: <c>releasedAt</c>. No gap timing here; the flow's
+    /// <c>DoubleTap</c> only cares while its own gap is open.
+    /// </summary>
+    private bool released;
     private bool capturing;
     /// <summary>Recorder: a modifier pressed with no other modifier down, waiting for its release.</summary>
     private int? pendingModifier;
@@ -130,6 +136,7 @@ public sealed class HotkeyMatcher(Shortcut shortcut, Func<int, bool>? physically
             if (held && key == Shortcut.Key)
             {
                 held = false;
+                released = true;
                 return new HotkeyMatch(HotkeyEvent.Up, swallowUp);
             }
             return new HotkeyMatch(Swallow: swallowUp);
@@ -159,25 +166,43 @@ public sealed class HotkeyMatcher(Shortcut shortcut, Func<int, bool>? physically
             {
                 if (repeat || held || OtherModifiersDown(key)) return default;
                 held = true;
+                released = false;
                 return new HotkeyMatch(HotkeyEvent.Down, MaskMenu: Vk.IsAlt(key));
             }
+            if (!held) return KeyBetween();
             // A held modifier repeats; only its first down is a key joining the hold.
-            if (held && !(repeat && Vk.IsModifier(key))) return new HotkeyMatch(HotkeyEvent.OtherKey);
+            if (!(repeat && Vk.IsModifier(key))) return new HotkeyMatch(HotkeyEvent.OtherKey);
             return default;
         }
 
         // A normal key shortcut. Modifiers pressed during its hold are part of it, not a chord (as on the Mac).
+        // Between taps they are not a key between either: the next press may need them.
         if (key != Shortcut.Key)
         {
-            return held && !Vk.IsModifier(key) ? new HotkeyMatch(HotkeyEvent.OtherKey) : default;
+            if (Vk.IsModifier(key)) return default;
+            return held ? new HotkeyMatch(HotkeyEvent.OtherKey) : KeyBetween();
         }
         if (held) return new HotkeyMatch(Swallow: true); // repeat
-        if (CurrentModifiers() != Shortcut.Modifiers) return default;
+        // The shortcut's key with other modifiers is another shortcut, so a key between too (as on the Mac).
+        if (CurrentModifiers() != Shortcut.Modifiers) return KeyBetween();
         // A repeat of a key still down from a hold the flow ended itself (the length cap): only a
         // fresh press starts a dictation, else the cap would start a new take at once.
         if (repeat) return new HotkeyMatch(Swallow: true);
         held = true;
+        released = false;
         return new HotkeyMatch(HotkeyEvent.Down, Swallow: true, MaskMenu: Shortcut.Modifiers.HasFlag(ShortcutModifiers.Alt));
+    }
+
+    /// <summary>
+    /// A key went down with the shortcut up: reported once after a release, so a key typed between
+    /// two taps keeps the second from locking a take. Only reported, never swallowed. A locked
+    /// take keeps the release pending, as on the Mac.
+    /// </summary>
+    private HotkeyMatch KeyBetween()
+    {
+        if (Locked || !released) return default;
+        released = false;
+        return new HotkeyMatch(HotkeyEvent.KeyBetween);
     }
 
     private HotkeyMatch HandleCaptureDown(int key, bool repeat)

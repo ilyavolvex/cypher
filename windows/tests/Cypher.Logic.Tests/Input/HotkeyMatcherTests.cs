@@ -23,6 +23,10 @@
 // - Alt as the shortcut asks for the menu mask key at hold start
 // - a repeat that passes to the app because the modifiers changed: its up passes too
 // - hook flags are parsed: extended, injected, up
+// - key between taps (1.2): after a release, the first other key down (letter, Escape, another
+//   modifier for a modifier-only shortcut) is reported once and never swallowed; nothing before
+//   any release, nothing while locked, nothing for a modifier between taps of a normal-key
+//   shortcut, but its key with other modifiers counts; a fresh press re-arms it
 
 using Cypher.Core;
 using Cypher.Logic.Input;
@@ -50,6 +54,47 @@ public class HotkeyMatcherTests
 
     private static List<HotkeyEvent> Events(HotkeyMatcher m, params KeyInput[] keys) =>
         keys.Select(m.Handle).Where(r => r.Event is not null).Select(r => r.Event!.Value).ToList();
+
+    [Fact]
+    public void KeyBetweenIsReportedOnceAfterARelease()
+    {
+        var m = new HotkeyMatcher(Shortcut.RightCtrl);
+        Assert.Empty(Events(m, Letter('A'), Letter('A', up: true)));
+        Events(m, RCtrl(), RCtrl(up: true));
+        var between = m.Handle(Letter('B'));
+        Assert.Equal(HotkeyEvent.KeyBetween, between.Event);
+        Assert.False(between.Swallow);
+        Assert.Empty(Events(m, Letter('B', up: true), Letter('C'), Letter('C', up: true)));
+        // The next release arms it again; Escape and another modifier count as keys.
+        Events(m, RCtrl(), RCtrl(up: true));
+        Assert.Equal([HotkeyEvent.KeyBetween], Events(m, Esc(), Esc(up: true)));
+        Events(m, RCtrl(), RCtrl(up: true));
+        Assert.Equal([HotkeyEvent.KeyBetween], Events(m, LShift(), LShift(up: true)));
+    }
+
+    [Fact]
+    public void KeyBetweenIsNotReportedWhileLocked()
+    {
+        var m = new HotkeyMatcher(Shortcut.RightCtrl);
+        Events(m, RCtrl(), RCtrl(up: true));
+        m.Locked = true;
+        Assert.False(m.Handle(Letter('A')).Event.HasValue);
+        m.Handle(Letter('A', up: true));
+        m.Locked = false;
+        Assert.Equal([HotkeyEvent.KeyBetween], Events(m, Letter('A'), Letter('A', up: true)));
+    }
+
+    [Fact]
+    public void KeyBetweenForANormalKeyShortcutSkipsModifiersButCountsItsKeyWithOtherOnes()
+    {
+        var m = new HotkeyMatcher(CtrlSpace);
+        Events(m, LCtrl(), Space(), Space(up: true), LCtrl(up: true));
+        // Ctrl again for the next press: not a key between.
+        Assert.Empty(Events(m, LCtrl(), LCtrl(up: true)));
+        // Shift+Space is another shortcut.
+        var shiftSpace = Events(m, LShift(), Space(), Space(up: true), LShift(up: true));
+        Assert.Equal([HotkeyEvent.KeyBetween], shiftSpace);
+    }
 
     [Fact]
     public void RightCtrlHoldReportsDownAndUp()

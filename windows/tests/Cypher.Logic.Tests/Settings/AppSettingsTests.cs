@@ -30,6 +30,7 @@ public sealed class AppSettingsTests : IDisposable
         Assert.Equal(Shortcut.RightCtrl, s.Hotkey);
         Assert.True(s.PlaySounds);
         Assert.True(s.RemoveFillers);
+        Assert.False(s.RemoveVerbalFillers);
         Assert.Null(s.MicrophoneId);
         Assert.False(s.TimingLog);
         Assert.False(s.RightCtrlSeen);
@@ -53,6 +54,7 @@ public sealed class AppSettingsTests : IDisposable
         s.Hotkey = new Shortcut(0x74);
         s.PlaySounds = false;
         s.RemoveFillers = false;
+        s.RemoveVerbalFillers = true;
         s.MicrophoneId = "{0.0.1.00000000}.{abc}";
         s.MicrophoneName = "USB Mic";
         s.RightCtrlSeen = true;
@@ -60,6 +62,7 @@ public sealed class AppSettingsTests : IDisposable
         Assert.Equal(new Shortcut(0x74), t.Hotkey);
         Assert.False(t.PlaySounds);
         Assert.False(t.RemoveFillers);
+        Assert.True(t.RemoveVerbalFillers);
         Assert.Equal("{0.0.1.00000000}.{abc}", t.MicrophoneId);
         Assert.Equal("USB Mic", t.MicrophoneName);
         Assert.True(t.RightCtrlSeen);

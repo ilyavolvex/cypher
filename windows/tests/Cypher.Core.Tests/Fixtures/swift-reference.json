@@ -27679,7 +27679,7 @@
       "lowerFirst" : "first line\r\n",
       "name" : false,
       "text" : "first line\r\n",
-      "tidy" : "First line",
+      "tidy" : "First line\n",
       "trailing" : false,
       "wordCount" : 2,
       "words" : [
@@ -27710,7 +27710,7 @@
       "lowerFirst" : "first line\r\nsecond",
       "name" : false,
       "text" : "first line\r\nsecond",
-      "tidy" : "First line second",
+      "tidy" : "First line\nSecond",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -28157,7 +28157,7 @@
     {
       "canLower" : false,
       "capitalize" : "E.g. this one. Mr. smith came. Dr. who? Yes! No",
-      "close" : "e.g. this one. mr. smith came. dr. who? yes! no.",
+      "close" : "e.g. this one. mr. smith came. dr. who? yes! no",
       "closeEn" : "e.g. this one. mr. smith came. dr. who? yes! no.",
       "closeFr" : "e.g. this one. mr. smith came. dr. who? yes! no.",
       "closeRu" : "e.g. this one. mr. smith came. dr. who? yes! no.",
@@ -28231,7 +28231,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "  Hello   world \n again ",
+      "capitalize" : "  Hello   world \n Again ",
       "close" : "  Hello   world \n again ",
       "closeEn" : "  Hello   world \n again ",
       "closeFr" : "  Hello   world \n again ",
@@ -28252,7 +28252,7 @@
       "lowerFirst" : "  Hello   world \n again ",
       "name" : false,
       "text" : "  Hello   world \n again ",
-      "tidy" : "Hello world again",
+      "tidy" : "Hello world\nAgain",
       "trailing" : false,
       "wordCount" : 3,
       "words" : [
@@ -29203,7 +29203,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "XⅠy",
+      "capitalize" : "xⅠy",
       "close" : "xⅠy",
       "closeEn" : "xⅠy",
       "closeFr" : "xⅠy",
@@ -29224,7 +29224,7 @@
       "lowerFirst" : "xⅠy",
       "name" : false,
       "text" : "xⅠy",
-      "tidy" : "XⅠy",
+      "tidy" : "xⅠy",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -29522,7 +29522,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "IPhone users.",
+      "capitalize" : "iPhone users.",
       "close" : "iPhone users.",
       "closeEn" : "iPhone users.",
       "closeFr" : "iPhone users.",
@@ -29543,7 +29543,7 @@
       "lowerFirst" : "iPhone users.",
       "name" : false,
       "text" : "iPhone users.",
-      "tidy" : "IPhone users.",
+      "tidy" : "iPhone users.",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -30059,7 +30059,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Uh𐐀 there",
+      "capitalize" : "uh𐐀 there",
       "close" : "uh𐐀 there",
       "closeEn" : "uh𐐀 there",
       "closeFr" : "uh𐐀 there",
@@ -30080,7 +30080,7 @@
       "lowerFirst" : "uh𐐀 there",
       "name" : false,
       "text" : "uh𐐀 there",
-      "tidy" : "Uh𐐀 there",
+      "tidy" : "uh𐐀 there",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -30143,7 +30143,7 @@
       "lowerFirst" : "uh, hi\n",
       "name" : true,
       "text" : "Uh, hi\n",
-      "tidy" : "Uh, hi",
+      "tidy" : "Uh, hi\n",
       "trailing" : false,
       "wordCount" : 2,
       "words" : [
@@ -30237,7 +30237,7 @@
       "lowerFirst" : "’UMMumuhmäı\t\n",
       "name" : false,
       "text" : "’UMMumuhmäı\t\n",
-      "tidy" : "’UMMumuhmäı",
+      "tidy" : "’UMMumuhmäı\n",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -30267,7 +30267,7 @@
       "lowerFirst" : "“ Um",
       "name" : false,
       "text" : "“ Um",
-      "tidy" : "“ Um",
+      "tidy" : "“Um",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -30500,7 +30500,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÖöЭ«ᾳhmm!Er)»soⅫand",
+      "capitalize" : "ööЭ«ᾳhmm!Er)»soⅫand",
       "close" : "ööЭ«ᾳhmm!Er)»soⅫand",
       "closeEn" : "ööЭ«ᾳhmm!Er)»soⅫand",
       "closeFr" : "ööЭ«ᾳhmm!Er)»soⅫand",
@@ -30509,19 +30509,19 @@
       "ending" : "midSentence",
       "fillers" : {
         "de" : "ööЭ«ᾳhmm!Er)»soⅫand",
-        "en" : "ÖöЭ«ᾳhmm!)»soⅫand",
+        "en" : "ööЭ«ᾳhmm!)»soⅫand",
         "en,de" : "ööЭ«ᾳhmm!Er)»soⅫand",
-        "en,ru" : "ÖöЭ«ᾳhmm!)»soⅫand",
-        "et,fi" : "ÖöЭ«ᾳhmm!)»soⅫand",
-        "fi" : "ÖöЭ«ᾳhmm!)»soⅫand",
-        "ru" : "ÖöЭ«ᾳhmm!)»soⅫand"
+        "en,ru" : "ööЭ«ᾳhmm!)»soⅫand",
+        "et,fi" : "ööЭ«ᾳhmm!)»soⅫand",
+        "fi" : "ööЭ«ᾳhmm!)»soⅫand",
+        "ru" : "ööЭ«ᾳhmm!)»soⅫand"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "ööЭ«ᾳhmm!Er)»soⅫand",
       "name" : false,
       "text" : "ööЭ«ᾳhmm!Er)»soⅫand",
-      "tidy" : "ÖöЭ«ᾳhmm!Er)»soⅫand",
+      "tidy" : "ööЭ«ᾳhmm! Er)»soⅫand",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -30555,7 +30555,7 @@
       "lowerFirst" : "mhmerretc.that\"thatß\r\n.",
       "name" : false,
       "text" : "mhmerretc.that\"thatß\r\n.",
-      "tidy" : "Mhmerretc.that\"thatß.",
+      "tidy" : "Mhmerretc.that\"thatß\n.",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -30566,7 +30566,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "AhhLondonumbrella’…",
+      "capitalize" : "ahhLondonumbrella’…",
       "close" : "ahhLondonumbrella’…",
       "closeEn" : "ahhLondonumbrella’…",
       "closeFr" : "ahhLondonumbrella’…",
@@ -30587,7 +30587,7 @@
       "lowerFirst" : "ahhLondonumbrella’…",
       "name" : false,
       "text" : "ahhLondonumbrella’…",
-      "tidy" : "AhhLondonumbrella’…",
+      "tidy" : "ahhLondonumbrella’…",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -30596,7 +30596,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "'ǄandвI'mer””ahh!",
+      "capitalize" : "'ǅandвI'mer””ahh!",
       "close" : "'ǅandвI'mer””ahh!",
       "closeEn" : "'ǅandвI'mer””ahh!",
       "closeFr" : "'ǅandвI'mer””ahh!",
@@ -30617,7 +30617,7 @@
       "lowerFirst" : "'ǅandвI'mer””ahh!",
       "name" : false,
       "text" : "'ǅandвI'mer””ahh!",
-      "tidy" : "'ǄandвI'mer””ahh!",
+      "tidy" : "'ǅandвI'mer””ahh!",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -30628,7 +30628,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÄhmiPhoneàer¡",
+      "capitalize" : "ähmiPhoneàer¡",
       "close" : "ähmiPhoneàer¡",
       "closeEn" : "ähmiPhoneàer¡",
       "closeFr" : "ähmiPhoneàer¡",
@@ -30649,7 +30649,7 @@
       "lowerFirst" : "ähmiPhoneàer¡",
       "name" : false,
       "text" : "ähmiPhoneàer¡",
-      "tidy" : "ÄhmiPhoneàer¡",
+      "tidy" : "ähmiPhoneàer¡",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -30869,7 +30869,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "TheßЭ! É«Londonwe1️⃣",
+      "capitalize" : "theßЭ! É«Londonwe1️⃣",
       "close" : "theßЭ! é«Londonwe1️⃣",
       "closeEn" : "theßЭ! é«Londonwe1️⃣",
       "closeFr" : "theßЭ! é«Londonwe1️⃣",
@@ -30890,7 +30890,7 @@
       "lowerFirst" : "theßЭ! é«Londonwe1️⃣",
       "name" : false,
       "text" : "theßЭ! é«Londonwe1️⃣",
-      "tidy" : "TheßЭ! É«Londonwe1️⃣",
+      "tidy" : "theßЭ! É«Londonwe1️⃣",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -30923,7 +30923,7 @@
       "lowerFirst" : "(\r\nНуé👍🏽andmäUh,иiPhone“",
       "name" : false,
       "text" : "(\r\nНуé👍🏽andmäUh,иiPhone“",
-      "tidy" : "( Нуé👍🏽andmäUh,иiPhone“",
+      "tidy" : "(\nНуé👍🏽andmäUh, иiPhone“",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -31026,7 +31026,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "WeAhэтоЭ1️⃣ähumдаﬁ um",
+      "capitalize" : "weAhэтоЭ1️⃣ähumдаﬁ um",
       "close" : "weAhэтоЭ1️⃣ähumдаﬁ um",
       "closeEn" : "weAhэтоЭ1️⃣ähumдаﬁ um",
       "closeFr" : "weAhэтоЭ1️⃣ähumдаﬁ um",
@@ -31035,19 +31035,19 @@
       "ending" : "midSentence",
       "fillers" : {
         "de" : "weAhэтоЭ1️⃣ähumдаﬁ um",
-        "en" : "WeAhэтоЭ1️⃣ähumдаﬁ",
+        "en" : "weAhэтоЭ1️⃣ähumдаﬁ",
         "en,de" : "weAhэтоЭ1️⃣ähumдаﬁ um",
-        "en,ru" : "WeAhэтоЭ1️⃣ähumдаﬁ",
-        "et,fi" : "WeAhэтоЭ1️⃣ähumдаﬁ",
-        "fi" : "WeAhэтоЭ1️⃣ähumдаﬁ",
-        "ru" : "WeAhэтоЭ1️⃣ähumдаﬁ"
+        "en,ru" : "weAhэтоЭ1️⃣ähumдаﬁ",
+        "et,fi" : "weAhэтоЭ1️⃣ähumдаﬁ",
+        "fi" : "weAhэтоЭ1️⃣ähumдаﬁ",
+        "ru" : "weAhэтоЭ1️⃣ähumдаﬁ"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "weAhэтоЭ1️⃣ähumдаﬁ um",
       "name" : false,
       "text" : "weAhэтоЭ1️⃣ähumдаﬁ um",
-      "tidy" : "WeAhэтоЭ1️⃣ähumдаﬁ um",
+      "tidy" : "weAhэтоЭ1️⃣ähumдаﬁ um",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -31172,7 +31172,7 @@
       "lowerFirst" : "erErⅫ?UMMэтоHmmmdr.м-мда…",
       "name" : false,
       "text" : "ErErⅫ?UMMэтоHmmmdr.м-мда…",
-      "tidy" : "ErErⅫ?UMMэтоHmmmdr.м-мда…",
+      "tidy" : "ErErⅫ? UMMэтоHmmmdr.м-мда…",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -31205,7 +31205,7 @@
       "lowerFirst" : "это5”;erÖöh",
       "name" : false,
       "text" : "это5”;erÖöh",
-      "tidy" : "Это5”;erÖöh",
+      "tidy" : "Это5”; erÖöh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -31432,7 +31432,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "MäAnnaUhß!ᾳЭ",
+      "capitalize" : "mäAnnaUhß!ᾳЭ",
       "close" : "mäAnnaUhß!ᾳЭ",
       "closeEn" : "mäAnnaUhß!ᾳЭ",
       "closeFr" : "mäAnnaUhß!ᾳЭ",
@@ -31453,7 +31453,7 @@
       "lowerFirst" : "mäAnnaUhß!ᾳЭ",
       "name" : false,
       "text" : "mäAnnaUhß!ᾳЭ",
-      "tidy" : "MäAnnaUhß!ᾳЭ",
+      "tidy" : "mäAnnaUhß! ᾳЭ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -31546,7 +31546,7 @@
       "lowerFirst" : ")\n2026Then«ähmähm AImhm",
       "name" : false,
       "text" : ")\n2026Then«ähmähm AImhm",
-      "tidy" : ") 2026Then«ähmähm AImhm",
+      "tidy" : ")\n2026Then«ähmähm AImhm",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -31587,7 +31587,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "LondonMr. МмistчтоiPhoneİermahh)‘",
+      "capitalize" : "LondonMr. ммistчтоiPhoneİermahh)‘",
       "close" : "LondonMr. ммistчтоiPhoneİermahh)‘",
       "closeEn" : "LondonMr. ммistчтоiPhoneİermahh)‘",
       "closeFr" : "LondonMr. ммistчтоiPhoneİermahh)‘",
@@ -31608,7 +31608,7 @@
       "lowerFirst" : "londonMr. ммistчтоiPhoneİermahh)‘",
       "name" : false,
       "text" : "LondonMr. ммistчтоiPhoneİermahh)‘",
-      "tidy" : "LondonMr. МмistчтоiPhoneİermahh)‘",
+      "tidy" : "LondonMr. ммistчтоiPhoneİermahh)‘",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -31648,7 +31648,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "DemmэмerⅫe.g.",
+      "capitalize" : "demmэмerⅫe.g.",
       "close" : "demmэмerⅫe.g.",
       "closeEn" : "demmэмerⅫe.g.",
       "closeFr" : "demmэмerⅫe.g.",
@@ -31669,7 +31669,7 @@
       "lowerFirst" : "demmэмerⅫe.g.",
       "name" : false,
       "text" : "demmэмerⅫe.g.",
-      "tidy" : "DemmэмerⅫe.g.",
+      "tidy" : "demmэмerⅫe.g.",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -31713,7 +31713,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ΑΙéUherⅫэ-эEre.g. ",
+      "capitalize" : "ᾳéUherⅫэ-эEre.g. ",
       "close" : "ᾳéUherⅫэ-эEre.g. ",
       "closeEn" : "ᾳéUherⅫэ-эEre.g. ",
       "closeFr" : "ᾳéUherⅫэ-эEre.g. ",
@@ -31734,7 +31734,7 @@
       "lowerFirst" : "ᾳéUherⅫэ-эEre.g. ",
       "name" : false,
       "text" : "ᾳéUherⅫэ-эEre.g. ",
-      "tidy" : "ΑΙéUherⅫэ-эEre.g.",
+      "tidy" : "ᾳéUherⅫэ-эEre.g.",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -31840,7 +31840,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Ahhİ ",
+      "capitalize" : "ahhİ ",
       "close" : "ahhİ ",
       "closeEn" : "ahhİ ",
       "closeFr" : "ahhİ ",
@@ -31861,7 +31861,7 @@
       "lowerFirst" : "ahhİ ",
       "name" : false,
       "text" : "ahhİ ",
-      "tidy" : "Ahhİ",
+      "tidy" : "ahhİ",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -31903,7 +31903,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "UmeruhuhΣ'²что  ¿goэто",
+      "capitalize" : "umeruhuhΣ'²что  ¿goэто",
       "close" : "umeruhuhΣ'²что  ¿goэто",
       "closeEn" : "umeruhuhΣ'²что  ¿goэто",
       "closeFr" : "umeruhuhΣ'²что  ¿goэто",
@@ -31924,7 +31924,7 @@
       "lowerFirst" : "umeruhuhΣ'²что  ¿goэто",
       "name" : false,
       "text" : "umeruhuhΣ'²что  ¿goэто",
-      "tidy" : "UmeruhuhΣ'²что ¿goэто",
+      "tidy" : "umeruhuhΣ'²что ¿goэто",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -32112,7 +32112,7 @@
       "lowerFirst" : " 👍🏽2026mm\t¿Ну\r\nmm1️⃣Ⓐи",
       "name" : false,
       "text" : " 👍🏽2026mm\t¿Ну\r\nmm1️⃣Ⓐи",
-      "tidy" : "👍🏽2026mm ¿Ну mm1️⃣Ⓐи",
+      "tidy" : "👍🏽2026mm ¿Ну\nmm1️⃣Ⓐи",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -32125,7 +32125,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ǄiPhone17:00-ahhahMr.’etc.в  ",
+      "capitalize" : "ǅiPhone17:00-ahhahMr.’etc.в  ",
       "close" : "ǅiPhone17:00-ahhahMr.’etc.в  ",
       "closeEn" : "ǅiPhone17:00-ahhahMr.’etc.в  ",
       "closeFr" : "ǅiPhone17:00-ahhahMr.’etc.в  ",
@@ -32146,7 +32146,7 @@
       "lowerFirst" : "ǆiPhone17:00-ahhahMr.’etc.в  ",
       "name" : false,
       "text" : "ǅiPhone17:00-ahhahMr.’etc.в  ",
-      "tidy" : "ǄiPhone17:00-ahhahMr.’etc.в",
+      "tidy" : "ǅiPhone17:00-ahhahMr.’etc.в",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -32270,7 +32270,7 @@
       "lowerFirst" : " ahh;mm ",
       "name" : false,
       "text" : " ahh;mm ",
-      "tidy" : "Ahh;mm",
+      "tidy" : "Ahh; mm",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -32342,7 +32342,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "“IuhErmä",
+      "capitalize" : "“ıuhErmä",
       "close" : "“ıuhErmä",
       "closeEn" : "“ıuhErmä",
       "closeFr" : "“ıuhErmä",
@@ -32363,7 +32363,7 @@
       "lowerFirst" : "“ıuhErmä",
       "name" : false,
       "text" : "“ıuhErmä",
-      "tidy" : "“IuhErmä",
+      "tidy" : "“ıuhErmä",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -32535,7 +32535,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "¡»DeÖöh'5",
+      "capitalize" : "¡»deÖöh'5",
       "close" : "¡»deÖöh'5",
       "closeEn" : "¡»deÖöh'5",
       "closeFr" : "¡»deÖöh'5",
@@ -32556,7 +32556,7 @@
       "lowerFirst" : "¡»deÖöh'5",
       "name" : false,
       "text" : "¡»deÖöh'5",
-      "tidy" : "¡»DeÖöh'5",
+      "tidy" : "¡»deÖöh'5",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -32659,7 +32659,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "DeAhэмthe“umЭ’]de(öö",
+      "capitalize" : "deAhэмthe“umЭ’]de(öö",
       "close" : "deAhэмthe“umЭ’]de(öö",
       "closeEn" : "deAhэмthe“umЭ’]de(öö",
       "closeFr" : "deAhэмthe“umЭ’]de(öö",
@@ -32672,7 +32672,7 @@
         "en,de" : "deAhэмthe“umЭ’]de(öö",
         "en,ru" : "deAhэмthe“umЭ’]de(öö",
         "et,fi" : "deAhэмthe“umЭ’]de(öö",
-        "fi" : "DeAhэмthe“umЭ’]de(",
+        "fi" : "deAhэмthe“umЭ’]de(",
         "ru" : "deAhэмthe“umЭ’]de(öö"
       },
       "greek" : false,
@@ -32680,7 +32680,7 @@
       "lowerFirst" : "deAhэмthe“umЭ’]de(öö",
       "name" : false,
       "text" : "deAhэмthe“umЭ’]de(öö",
-      "tidy" : "DeAhэмthe“umЭ’]de(öö",
+      "tidy" : "deAhэмthe“umЭ’]de(öö",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -32775,7 +32775,7 @@
       "lowerFirst" : "”\n»",
       "name" : false,
       "text" : "”\n»",
-      "tidy" : "” »",
+      "tidy" : "”\n»",
       "trailing" : true,
       "wordCount" : 0,
       "words" : [
@@ -33249,7 +33249,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "GoUMM\nͅ:öölaI'mдаahh\tetc.",
+      "capitalize" : "goUMM\nΙ:öölaI'mдаahh\tetc.",
       "close" : "goUMM\nͅ:öölaI'mдаahh\tetc.",
       "closeEn" : "goUMM\nͅ:öölaI'mдаahh\tetc.",
       "closeFr" : "goUMM\nͅ:öölaI'mдаahh\tetc.",
@@ -33270,7 +33270,7 @@
       "lowerFirst" : "goUMM\nͅ:öölaI'mдаahh\tetc.",
       "name" : false,
       "text" : "goUMM\nͅ:öölaI'mдаahh\tetc.",
-      "tidy" : "GoUMM ͅ:öölaI'mдаahh etc.",
+      "tidy" : "goUMM\nΙ:öölaI'mдаahh etc.",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -33304,7 +33304,7 @@
       "lowerFirst" : ",ı",
       "name" : false,
       "text" : ",ı",
-      "tidy" : ",I",
+      "tidy" : ", I",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -33334,7 +33334,7 @@
       "lowerFirst" : "!ähm五",
       "name" : false,
       "text" : "!ähm五",
-      "tidy" : "!Ähm五",
+      "tidy" : "! Ähm五",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -33382,19 +33382,19 @@
       "ending" : "midSentence",
       "fillers" : {
         "de" : "Er…ermuhUm,что",
-        "en" : "…ErmuhUm,что",
+        "en" : "…ermuhUm,что",
         "en,de" : "Er…ermuhUm,что",
-        "en,ru" : "…ErmuhUm,что",
-        "et,fi" : "…ErmuhUm,что",
-        "fi" : "…ErmuhUm,что",
-        "ru" : "…ErmuhUm,что"
+        "en,ru" : "…ermuhUm,что",
+        "et,fi" : "…ermuhUm,что",
+        "fi" : "…ermuhUm,что",
+        "ru" : "…ermuhUm,что"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "er…ermuhUm,что",
       "name" : false,
       "text" : "Er…ermuhUm,что",
-      "tidy" : "Er…ermuhUm,что",
+      "tidy" : "Er…ermuhUm, что",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -33426,7 +33426,7 @@
       "lowerFirst" : "weumbrella…‘ AItheMr.\n",
       "name" : false,
       "text" : "weumbrella…‘ AItheMr.\n",
-      "tidy" : "Weumbrella…‘ AItheMr.",
+      "tidy" : "Weumbrella…‘ AItheMr.\n",
       "trailing" : false,
       "wordCount" : 2,
       "words" : [
@@ -33436,7 +33436,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ErmиⒶ'и«ist¡'İsoMr.",
+      "capitalize" : "ermиⒶ'и«ist¡'İsoMr.",
       "close" : "ermиⒶ'и«ist¡'İsoMr.",
       "closeEn" : "ermиⒶ'и«ist¡'İsoMr.",
       "closeFr" : "ermиⒶ'и«ist¡'İsoMr.",
@@ -33457,7 +33457,7 @@
       "lowerFirst" : "ermиⒶ'и«ist¡'İsoMr.",
       "name" : false,
       "text" : "ermиⒶ'и«ist¡'İsoMr.",
-      "tidy" : "ErmиⒶ'и«ist¡'İsoMr.",
+      "tidy" : "ermиⒶ'и«ist¡'İsoMr.",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -33499,7 +33499,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "\nUhдаAnna…в iPhoneumbrella",
+      "capitalize" : "\nuhдаAnna…в iPhoneumbrella",
       "close" : "\nuhдаAnna…в iPhoneumbrella",
       "closeEn" : "\nuhдаAnna…в iPhoneumbrella",
       "closeFr" : "\nuhдаAnna…в iPhoneumbrella",
@@ -33520,7 +33520,7 @@
       "lowerFirst" : "\nuhдаAnna…в iPhoneumbrella",
       "name" : false,
       "text" : "\nuhдаAnna…в iPhoneumbrella",
-      "tidy" : "UhдаAnna…в iPhoneumbrella",
+      "tidy" : "\nuhдаAnna…в iPhoneumbrella",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -33531,7 +33531,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "HmmThenͅähﬁ…Annago2026",
+      "capitalize" : "hmmThenͅähﬁ…Annago2026",
       "close" : "hmmThenͅähﬁ…Annago2026",
       "closeEn" : "hmmThenͅähﬁ…Annago2026",
       "closeFr" : "hmmThenͅähﬁ…Annago2026",
@@ -33552,7 +33552,7 @@
       "lowerFirst" : "hmmThenͅähﬁ…Annago2026",
       "name" : false,
       "text" : "hmmThenͅähﬁ…Annago2026",
-      "tidy" : "HmmThenͅähﬁ…Annago2026",
+      "tidy" : "hmmThenͅähﬁ…Annago2026",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -33593,7 +33593,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : ";ΑΙHmmm",
+      "capitalize" : ";ᾳHmmm",
       "close" : ";ᾳHmmm",
       "closeEn" : ";ᾳHmmm",
       "closeFr" : ";ᾳHmmm",
@@ -33614,7 +33614,7 @@
       "lowerFirst" : ";ᾳHmmm",
       "name" : false,
       "text" : ";ᾳHmmm",
-      "tidy" : ";ΑΙHmmm",
+      "tidy" : "; ᾳHmmm",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -33717,7 +33717,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "FIǅmäНуⅫ!Thenahhthatähmà",
+      "capitalize" : "ﬁǅmäНуⅫ!Thenahhthatähmà",
       "close" : "ﬁǅmäНуⅫ!Thenahhthatähmà",
       "closeEn" : "ﬁǅmäНуⅫ!Thenahhthatähmà",
       "closeFr" : "ﬁǅmäНуⅫ!Thenahhthatähmà",
@@ -33738,7 +33738,7 @@
       "lowerFirst" : "ﬁǅmäНуⅫ!Thenahhthatähmà",
       "name" : false,
       "text" : "ﬁǅmäНуⅫ!Thenahhthatähmà",
-      "tidy" : "FIǅmäНуⅫ!Thenahhthatähmà",
+      "tidy" : "ﬁǅmäНуⅫ! Thenahhthatähmà",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -33830,7 +33830,7 @@
       "lowerFirst" : "👍🏽\r\nmm!ичто à'17:00Hmmm",
       "name" : false,
       "text" : "👍🏽\r\nmm!ичто à'17:00Hmmm",
-      "tidy" : "👍🏽 Mm!ичто à'17:00Hmmm",
+      "tidy" : "👍🏽\nMm! Ичто à'17:00Hmmm",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -33842,7 +33842,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "AhhI…в¿uh",
+      "capitalize" : "ahhI…в¿uh",
       "close" : "ahhI…в¿uh",
       "closeEn" : "ahhI…в¿uh",
       "closeFr" : "ahhI…в¿uh",
@@ -33850,20 +33850,20 @@
       "cyrillic" : false,
       "ending" : "midSentence",
       "fillers" : {
-        "de" : "AhhI…в¿",
-        "en" : "AhhI…в¿",
-        "en,de" : "AhhI…в¿",
-        "en,ru" : "AhhI…в¿",
-        "et,fi" : "AhhI…в¿",
-        "fi" : "AhhI…в¿",
-        "ru" : "AhhI…в¿"
+        "de" : "ahhI…в¿",
+        "en" : "ahhI…в¿",
+        "en,de" : "ahhI…в¿",
+        "en,ru" : "ahhI…в¿",
+        "et,fi" : "ahhI…в¿",
+        "fi" : "ahhI…в¿",
+        "ru" : "ahhI…в¿"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "ahhI…в¿uh",
       "name" : false,
       "text" : "ahhI…в¿uh",
-      "tidy" : "AhhI…в¿uh",
+      "tidy" : "ahhI…в¿uh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -33874,7 +33874,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ИНумм17:00  и(",
+      "capitalize" : "иНумм17:00  и(",
       "close" : "иНумм17:00  и(",
       "closeEn" : "иНумм17:00  и(",
       "closeFr" : "иНумм17:00  и(",
@@ -33895,7 +33895,7 @@
       "lowerFirst" : "иНумм17:00  и(",
       "name" : false,
       "text" : "иНумм17:00  и(",
-      "tidy" : "ИНумм17:00 и(",
+      "tidy" : "иНумм17:00 и(",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -34031,7 +34031,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ΙEr  umbrella",
+      "capitalize" : "ͅEr  umbrella",
       "close" : "ͅEr  umbrella",
       "closeEn" : "ͅEr  umbrella",
       "closeFr" : "ͅEr  umbrella",
@@ -34052,7 +34052,7 @@
       "lowerFirst" : "ͅEr  umbrella",
       "name" : false,
       "text" : "ͅEr  umbrella",
-      "tidy" : "ΙEr umbrella",
+      "tidy" : "ͅEr umbrella",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -34152,7 +34152,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "DetoⅫ",
+      "capitalize" : "detoⅫ",
       "close" : "detoⅫ",
       "closeEn" : "detoⅫ",
       "closeFr" : "detoⅫ",
@@ -34173,7 +34173,7 @@
       "lowerFirst" : "detoⅫ",
       "name" : false,
       "text" : "detoⅫ",
-      "tidy" : "DetoⅫ",
+      "tidy" : "detoⅫ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -34203,7 +34203,7 @@
       "lowerFirst" : "\t'»!é",
       "name" : false,
       "text" : "\t'»!é",
-      "tidy" : "'»!É",
+      "tidy" : "'»! É",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -34212,7 +34212,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "; ИahhⒶ”ͅ",
+      "capitalize" : "; иahhⒶ”ͅ",
       "close" : "; иahhⒶ”ͅ",
       "closeEn" : "; иahhⒶ”ͅ",
       "closeFr" : "; иahhⒶ”ͅ",
@@ -34233,7 +34233,7 @@
       "lowerFirst" : "; иahhⒶ”ͅ",
       "name" : false,
       "text" : "; иahhⒶ”ͅ",
-      "tidy" : "; ИahhⒶ”ͅ",
+      "tidy" : "; иahhⒶ”ͅ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -34264,7 +34264,7 @@
       "lowerFirst" : " İI'm»mmımäumbrella,andum[",
       "name" : false,
       "text" : " İI'm»mmımäumbrella,andum[",
-      "tidy" : "İI'm»mmımäumbrella,andum[",
+      "tidy" : "İI'm»mmımäumbrella, andum[",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -34358,7 +34358,7 @@
       "lowerFirst" : "anna²\"этоumbrella!er«wentla",
       "name" : false,
       "text" : "Anna²\"этоumbrella!er«wentla",
-      "tidy" : "Anna²\"этоumbrella!er«wentla",
+      "tidy" : "Anna²\"этоumbrella! Er«wentla",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -34391,7 +34391,7 @@
       "lowerFirst" : "\n'weàähэ-эso  laЭAh",
       "name" : false,
       "text" : "\n'weàähэ-эso  laЭAh",
-      "tidy" : "'Weàähэ-эso laЭAh",
+      "tidy" : "\n'Weàähэ-эso laЭAh",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -34548,7 +34548,7 @@
       "lowerFirst" : "umUMM2026émm;uhНу;öö",
       "name" : false,
       "text" : "UmUMM2026émm;uhНу;öö",
-      "tidy" : "UmUMM2026émm;uhНу;öö",
+      "tidy" : "UmUMM2026émm; uhНу; öö",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -34560,7 +34560,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "WentUhLondon5этоtheэмI'm",
+      "capitalize" : "wentUhLondon5этоtheэмI'm",
       "close" : "wentUhLondon5этоtheэмI'm",
       "closeEn" : "wentUhLondon5этоtheэмI'm",
       "closeFr" : "wentUhLondon5этоtheэмI'm",
@@ -34581,7 +34581,7 @@
       "lowerFirst" : "wentUhLondon5этоtheэмI'm",
       "name" : false,
       "text" : "wentUhLondon5этоtheэмI'm",
-      "tidy" : "WentUhLondon5этоtheэмI'm",
+      "tidy" : "wentUhLondon5этоtheэмI'm",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -34673,7 +34673,7 @@
       "lowerFirst" : "that\nweThenAnnaumbrellaЭ",
       "name" : false,
       "text" : "that\nweThenAnnaumbrellaЭ",
-      "tidy" : "That weThenAnnaumbrellaЭ",
+      "tidy" : "That\nweThenAnnaumbrellaЭ",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -34683,7 +34683,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "¿Hmmm…Mr.:mäweweﬁwe\ner",
+      "capitalize" : "¿Hmmm…Mr.:mäweweﬁwe\nEr",
       "close" : "¿Hmmm…Mr.:mäweweﬁwe\ner",
       "closeEn" : "¿Hmmm…Mr.:mäweweﬁwe\ner",
       "closeFr" : "¿Hmmm…Mr.:mäweweﬁwe\ner",
@@ -34691,9 +34691,9 @@
       "cyrillic" : false,
       "ending" : "midSentence",
       "fillers" : {
-        "de" : "¿…Mr.:mäweweﬁwe\ner",
+        "de" : "¿…Mr.:mäweweﬁwe\nEr",
         "en" : "¿…Mr.:mäweweﬁwe",
-        "en,de" : "¿…Mr.:mäweweﬁwe\ner",
+        "en,de" : "¿…Mr.:mäweweﬁwe\nEr",
         "en,ru" : "¿…Mr.:mäweweﬁwe",
         "et,fi" : "¿…Mr.:mäweweﬁwe",
         "fi" : "¿…Mr.:mäweweﬁwe",
@@ -34704,7 +34704,7 @@
       "lowerFirst" : "¿Hmmm…Mr.:mäweweﬁwe\ner",
       "name" : false,
       "text" : "¿Hmmm…Mr.:mäweweﬁwe\ner",
-      "tidy" : "¿Hmmm…Mr.:mäweweﬁwe er",
+      "tidy" : "¿Hmmm…Mr.:mäweweﬁwe\nEr",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -34777,7 +34777,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "AhEr…(?theerrНуǅHmmmв",
+      "capitalize" : "ahEr…(?theerrНуǅHmmmв",
       "close" : "ahEr…(?theerrНуǅHmmmв",
       "closeEn" : "ahEr…(?theerrНуǅHmmmв",
       "closeFr" : "ahEr…(?theerrНуǅHmmmв",
@@ -34798,7 +34798,7 @@
       "lowerFirst" : "ahEr…(?theerrНуǅHmmmв",
       "name" : false,
       "text" : "ahEr…(?theerrНуǅHmmmв",
-      "tidy" : "AhEr…(?theerrНуǅHmmmв",
+      "tidy" : "ahEr…(? theerrНуǅHmmmв",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -34849,19 +34849,19 @@
       "ending" : "midSentence",
       "fillers" : {
         "de" : "Er\nähmAIerдаﬁэ-э]",
-        "en" : "ÄhmAIerдаﬁэ-э]",
+        "en" : "ähmAIerдаﬁэ-э]",
         "en,de" : "Er\nähmAIerдаﬁэ-э]",
-        "en,ru" : "ÄhmAIerдаﬁэ-э]",
-        "et,fi" : "ÄhmAIerдаﬁэ-э]",
-        "fi" : "ÄhmAIerдаﬁэ-э]",
-        "ru" : "ÄhmAIerдаﬁэ-э]"
+        "en,ru" : "ähmAIerдаﬁэ-э]",
+        "et,fi" : "ähmAIerдаﬁэ-э]",
+        "fi" : "ähmAIerдаﬁэ-э]",
+        "ru" : "ähmAIerдаﬁэ-э]"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "er\nähmAIerдаﬁэ-э]",
       "name" : false,
       "text" : "Er\nähmAIerдаﬁэ-э]",
-      "tidy" : "Er ähmAIerдаﬁэ-э]",
+      "tidy" : "Er\nähmAIerдаﬁэ-э]",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -34924,7 +34924,7 @@
       "lowerFirst" : "¿AI ähm?ßЭIİ17:00Ⅻ",
       "name" : false,
       "text" : "¿AI ähm?ßЭIİ17:00Ⅻ",
-      "tidy" : "¿AI ähm?ßЭIİ17:00Ⅻ",
+      "tidy" : "¿AI ähm? ßЭIİ17:00Ⅻ",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -35079,7 +35079,7 @@
       "lowerFirst" : "ööh!wentetc.ÖöhэмэмıⒶe.g.iPhoneǅ",
       "name" : false,
       "text" : "Ööh!wentetc.ÖöhэмэмıⒶe.g.iPhoneǅ",
-      "tidy" : "Ööh!wentetc.ÖöhэмэмıⒶe.g.iPhoneǅ",
+      "tidy" : "Ööh! Wentetc.ÖöhэмэмıⒶe.g.iPhoneǅ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -35124,7 +35124,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "  To\nда",
+      "capitalize" : "  To\nДа",
       "close" : "  to\nда",
       "closeEn" : "  to\nда",
       "closeFr" : "  to\nда",
@@ -35145,7 +35145,7 @@
       "lowerFirst" : "  to\nда",
       "name" : false,
       "text" : "  to\nда",
-      "tidy" : "To да",
+      "tidy" : "To\nДа",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -35155,7 +35155,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "LaEr-   ist Uh",
+      "capitalize" : "laEr-   ist Uh",
       "close" : "laEr-   ist Uh",
       "closeEn" : "laEr-   ist Uh",
       "closeFr" : "laEr-   ist Uh",
@@ -35163,20 +35163,20 @@
       "cyrillic" : false,
       "ending" : "midSentence",
       "fillers" : {
-        "de" : "LaEr-  ist",
-        "en" : "LaEr-  ist",
-        "en,de" : "LaEr-  ist",
-        "en,ru" : "LaEr-  ist",
-        "et,fi" : "LaEr-  ist",
-        "fi" : "LaEr-  ist",
-        "ru" : "LaEr-  ist"
+        "de" : "laEr-  ist",
+        "en" : "laEr-  ist",
+        "en,de" : "laEr-  ist",
+        "en,ru" : "laEr-  ist",
+        "et,fi" : "laEr-  ist",
+        "fi" : "laEr-  ist",
+        "ru" : "laEr-  ist"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "laEr-   ist Uh",
       "name" : false,
       "text" : "laEr-   ist Uh",
-      "tidy" : "LaEr- ist Uh",
+      "tidy" : "laEr- ist Uh",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -35299,7 +35299,7 @@
       "lowerFirst" : "?ahh!Londonм-м👍🏽ᾳ¿",
       "name" : false,
       "text" : "?ahh!Londonм-м👍🏽ᾳ¿",
-      "tidy" : "?Ahh!Londonм-м👍🏽ᾳ¿",
+      "tidy" : "? Ahh! Londonм-м👍🏽ᾳ¿",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -35405,7 +35405,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ΙumMr.) 2026\"etc.,",
+      "capitalize" : "ͅumMr.) 2026\"etc.,",
       "close" : "ͅumMr.) 2026\"etc.,",
       "closeEn" : "ͅumMr.) 2026\"etc.,",
       "closeFr" : "ͅumMr.) 2026\"etc.,",
@@ -35426,7 +35426,7 @@
       "lowerFirst" : "ͅumMr.) 2026\"etc.,",
       "name" : false,
       "text" : "ͅumMr.) 2026\"etc.,",
-      "tidy" : "ΙumMr.) 2026\"etc.,",
+      "tidy" : "ͅumMr.) 2026\"etc.",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -35489,7 +35489,7 @@
       "lowerFirst" : "istdeэм-“  \te.g.Ⓐﬁ",
       "name" : false,
       "text" : "istdeэм-“  \te.g.Ⓐﬁ",
-      "tidy" : "Istdeэм-“ e.g.Ⓐﬁ",
+      "tidy" : "Istdeэм-“e.g.Ⓐﬁ",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -35531,7 +35531,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÄhI\tUmНуumıUMM;ermmm",
+      "capitalize" : "ähI\tUmНуumıUMM;ermmm",
       "close" : "ähI\tUmНуumıUMM;ermmm",
       "closeEn" : "ähI\tUmНуumıUMM;ermmm",
       "closeFr" : "ähI\tUmНуumıUMM;ermmm",
@@ -35539,20 +35539,20 @@
       "cyrillic" : false,
       "ending" : "midSentence",
       "fillers" : {
-        "de" : "ÄhI\tUmНуumıUMM;",
-        "en" : "ÄhI\tUmНуumıUMM;",
-        "en,de" : "ÄhI\tUmНуumıUMM;",
-        "en,ru" : "ÄhI\tUmНуumıUMM;",
-        "et,fi" : "ÄhI\tUmНуumıUMM;",
-        "fi" : "ÄhI\tUmНуumıUMM;",
-        "ru" : "ÄhI\tUmНуumıUMM;"
+        "de" : "ähI\tUmНуumıUMM;",
+        "en" : "ähI\tUmНуumıUMM;",
+        "en,de" : "ähI\tUmНуumıUMM;",
+        "en,ru" : "ähI\tUmНуumıUMM;",
+        "et,fi" : "ähI\tUmНуumıUMM;",
+        "fi" : "ähI\tUmНуumıUMM;",
+        "ru" : "ähI\tUmНуumıUMM;"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "ähI\tUmНуumıUMM;ermmm",
       "name" : false,
       "text" : "ähI\tUmНуumıUMM;ermmm",
-      "tidy" : "ÄhI UmНуumıUMM;ermmm",
+      "tidy" : "ähI UmНуumıUMM; ermmm",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -35563,7 +35563,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "SSÖöh]?iPhone",
+      "capitalize" : "ßÖöh]?iPhone",
       "close" : "ßÖöh]?iPhone",
       "closeEn" : "ßÖöh]?iPhone",
       "closeFr" : "ßÖöh]?iPhone",
@@ -35584,7 +35584,7 @@
       "lowerFirst" : "ßÖöh]?iPhone",
       "name" : false,
       "text" : "ßÖöh]?iPhone",
-      "tidy" : "SSÖöh]?iPhone",
+      "tidy" : "ßÖöh]? iPhone",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -35594,7 +35594,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Éİ”so",
+      "capitalize" : "éİ”so",
       "close" : "éİ”so",
       "closeEn" : "éİ”so",
       "closeFr" : "éİ”so",
@@ -35615,7 +35615,7 @@
       "lowerFirst" : "éİ”so",
       "name" : false,
       "text" : "éİ”so",
-      "tidy" : "Éİ”so",
+      "tidy" : "éİ”so",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -35716,7 +35716,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÖöööähmLondonммHmmmUh ",
+      "capitalize" : "ööööähmLondonммHmmmUh ",
       "close" : "ööööähmLondonммHmmmUh ",
       "closeEn" : "ööööähmLondonммHmmmUh ",
       "closeFr" : "ööööähmLondonммHmmmUh ",
@@ -35737,7 +35737,7 @@
       "lowerFirst" : "ööööähmLondonммHmmmUh ",
       "name" : false,
       "text" : "ööööähmLondonммHmmmUh ",
-      "tidy" : "ÖöööähmLondonммHmmmUh",
+      "tidy" : "ööööähmLondonммHmmmUh",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -35797,7 +35797,7 @@
       "lowerFirst" : ",äh²[",
       "name" : false,
       "text" : ",äh²[",
-      "tidy" : ",Äh²[",
+      "tidy" : ", Äh²[",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -35837,7 +35837,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "HmmÖöhist¡AI1️⃣ ",
+      "capitalize" : "hmmÖöhist¡AI1️⃣ ",
       "close" : "hmmÖöhist¡AI1️⃣ ",
       "closeEn" : "hmmÖöhist¡AI1️⃣ ",
       "closeFr" : "hmmÖöhist¡AI1️⃣ ",
@@ -35858,7 +35858,7 @@
       "lowerFirst" : "hmmÖöhist¡AI1️⃣ ",
       "name" : false,
       "text" : "hmmÖöhist¡AI1️⃣ ",
-      "tidy" : "HmmÖöhist¡AI1️⃣",
+      "tidy" : "hmmÖöhist¡AI1️⃣",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -35899,7 +35899,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "…ΑΙAh",
+      "capitalize" : "…ᾳAh",
       "close" : "…ᾳAh",
       "closeEn" : "…ᾳAh",
       "closeFr" : "…ᾳAh",
@@ -35920,7 +35920,7 @@
       "lowerFirst" : "…ᾳAh",
       "name" : false,
       "text" : "…ᾳAh",
-      "tidy" : "…ΑΙAh",
+      "tidy" : "…ᾳAh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -35929,7 +35929,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Uhe.g.ÖöhLondon²Hmmm\n‘\"the",
+      "capitalize" : "Uhe.g.ÖöhLondon²Hmmm\n‘\"The",
       "close" : "uhe.g.ÖöhLondon²Hmmm\n‘\"the",
       "closeEn" : "uhe.g.ÖöhLondon²Hmmm\n‘\"the",
       "closeFr" : "uhe.g.ÖöhLondon²Hmmm\n‘\"the",
@@ -35950,7 +35950,7 @@
       "lowerFirst" : "uhe.g.ÖöhLondon²Hmmm\n‘\"the",
       "name" : false,
       "text" : "uhe.g.ÖöhLondon²Hmmm\n‘\"the",
-      "tidy" : "Uhe.g.ÖöhLondon²Hmmm ‘\"the",
+      "tidy" : "Uhe.g.ÖöhLondon²Hmmm\n‘\"The",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -36053,7 +36053,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "‘)IThen)uh\t ",
+      "capitalize" : "‘)ıThen)uh\t ",
       "close" : "‘)ıThen)uh\t ",
       "closeEn" : "‘)ıThen)uh\t ",
       "closeFr" : "‘)ıThen)uh\t ",
@@ -36061,20 +36061,20 @@
       "cyrillic" : false,
       "ending" : "whitespace.midSentence",
       "fillers" : {
-        "de" : "‘)IThen)",
-        "en" : "‘)IThen)",
-        "en,de" : "‘)IThen)",
-        "en,ru" : "‘)IThen)",
-        "et,fi" : "‘)IThen)",
-        "fi" : "‘)IThen)",
-        "ru" : "‘)IThen)"
+        "de" : "‘)ıThen)",
+        "en" : "‘)ıThen)",
+        "en,de" : "‘)ıThen)",
+        "en,ru" : "‘)ıThen)",
+        "et,fi" : "‘)ıThen)",
+        "fi" : "‘)ıThen)",
+        "ru" : "‘)ıThen)"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "‘)ıThen)uh\t ",
       "name" : false,
       "text" : "‘)ıThen)uh\t ",
-      "tidy" : "‘)IThen)uh",
+      "tidy" : "‘)ıThen)uh",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -36084,7 +36084,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÄhmErmhmI)чтоıНу",
+      "capitalize" : "ähmErmhmI)чтоıНу",
       "close" : "ähmErmhmI)чтоıНу",
       "closeEn" : "ähmErmhmI)чтоıНу",
       "closeFr" : "ähmErmhmI)чтоıНу",
@@ -36105,7 +36105,7 @@
       "lowerFirst" : "ähmErmhmI)чтоıНу",
       "name" : false,
       "text" : "ähmErmhmI)чтоıНу",
-      "tidy" : "ÄhmErmhmI)чтоıНу",
+      "tidy" : "ähmErmhmI)чтоıНу",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -36240,7 +36240,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ErrⅫUmiPhoneAI\"the   ist",
+      "capitalize" : "errⅫUmiPhoneAI\"the   ist",
       "close" : "errⅫUmiPhoneAI\"the   ist",
       "closeEn" : "errⅫUmiPhoneAI\"the   ist",
       "closeFr" : "errⅫUmiPhoneAI\"the   ist",
@@ -36261,7 +36261,7 @@
       "lowerFirst" : "errⅫUmiPhoneAI\"the   ist",
       "name" : false,
       "text" : "errⅫUmiPhoneAI\"the   ist",
-      "tidy" : "ErrⅫUmiPhoneAI\"the ist",
+      "tidy" : "errⅫUmiPhoneAI\"the ist",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -36294,7 +36294,7 @@
       "lowerFirst" : "] Er\t;,mäммsoᾳ",
       "name" : false,
       "text" : "] Er\t;,mäммsoᾳ",
-      "tidy" : "] Er;,mäммsoᾳ",
+      "tidy" : "] Er ;, mäммsoᾳ",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -36325,7 +36325,7 @@
       "lowerFirst" : "¡,Annaerm ]",
       "name" : false,
       "text" : "¡,Annaerm ]",
-      "tidy" : "¡,Annaerm ]",
+      "tidy" : "¡, Annaerm]",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -36334,7 +36334,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "-Went\nso«mmдаwentahahhuhthe",
+      "capitalize" : "-Went\nSo«mmдаwentahahhuhthe",
       "close" : "-went\nso«mmдаwentahahhuhthe",
       "closeEn" : "-went\nso«mmдаwentahahhuhthe",
       "closeFr" : "-went\nso«mmдаwentahahhuhthe",
@@ -36355,7 +36355,7 @@
       "lowerFirst" : "-went\nso«mmдаwentahahhuhthe",
       "name" : false,
       "text" : "-went\nso«mmдаwentahahhuhthe",
-      "tidy" : "-Went so«mmдаwentahahhuhthe",
+      "tidy" : "-Went\nSo«mmдаwentahahhuhthe",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -36366,7 +36366,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "TheLondonÖöh五go?что",
+      "capitalize" : "theLondonÖöh五go?что",
       "close" : "theLondonÖöh五go?что",
       "closeEn" : "theLondonÖöh五go?что",
       "closeFr" : "theLondonÖöh五go?что",
@@ -36387,7 +36387,7 @@
       "lowerFirst" : "theLondonÖöh五go?что",
       "name" : false,
       "text" : "theLondonÖöh五go?что",
-      "tidy" : "TheLondonÖöh五go?что",
+      "tidy" : "theLondonÖöh五go? Что",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -36397,7 +36397,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "¡HmmⒶ(",
+      "capitalize" : "¡hmmⒶ(",
       "close" : "¡hmmⒶ(",
       "closeEn" : "¡hmmⒶ(",
       "closeFr" : "¡hmmⒶ(",
@@ -36418,7 +36418,7 @@
       "lowerFirst" : "¡hmmⒶ(",
       "name" : false,
       "text" : "¡hmmⒶ(",
-      "tidy" : "¡HmmⒶ(",
+      "tidy" : "¡hmmⒶ(",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -36427,7 +36427,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Goᾳİ",
+      "capitalize" : "goᾳİ",
       "close" : "goᾳİ",
       "closeEn" : "goᾳİ",
       "closeFr" : "goᾳİ",
@@ -36448,7 +36448,7 @@
       "lowerFirst" : "goᾳİ",
       "name" : false,
       "text" : "goᾳİ",
-      "tidy" : "Goᾳİ",
+      "tidy" : "goᾳİ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -36762,7 +36762,7 @@
       "lowerFirst" : "etc.à”2026andUh \r\nI'mUhда",
       "name" : false,
       "text" : "etc.à”2026andUh \r\nI'mUhда",
-      "tidy" : "Etc.à”2026andUh I'mUhда",
+      "tidy" : "Etc.à”2026andUh\nI'mUhда",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -36775,7 +36775,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "LaÖöh",
+      "capitalize" : "laÖöh",
       "close" : "laÖöh",
       "closeEn" : "laÖöh",
       "closeFr" : "laÖöh",
@@ -36796,7 +36796,7 @@
       "lowerFirst" : "laÖöh",
       "name" : false,
       "text" : "laÖöh",
-      "tidy" : "LaÖöh",
+      "tidy" : "laÖöh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -36856,7 +36856,7 @@
       "lowerFirst" : "errthe\"I'mͅ👍🏽!иuh",
       "name" : false,
       "text" : "errthe\"I'mͅ👍🏽!иuh",
-      "tidy" : "Errthe\"I'mͅ👍🏽!иuh",
+      "tidy" : "Errthe\"I'mͅ👍🏽! Иuh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -36889,7 +36889,7 @@
       "lowerFirst" : "mm  .İer  um",
       "name" : false,
       "text" : "mm  .İer  um",
-      "tidy" : "Mm.İer um",
+      "tidy" : "Mm .İer um",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -36930,7 +36930,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "IPhone",
+      "capitalize" : "iPhone",
       "close" : "iPhone",
       "closeEn" : "iPhone",
       "closeFr" : "iPhone",
@@ -36951,7 +36951,7 @@
       "lowerFirst" : "iPhone",
       "name" : false,
       "text" : "iPhone",
-      "tidy" : "IPhone",
+      "tidy" : "iPhone",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -37173,7 +37173,7 @@
       "lowerFirst" : "?umistда\" эмmhmErAhЭ",
       "name" : false,
       "text" : "?umistда\" эмmhmErAhЭ",
-      "tidy" : "?Umistда\" эмmhmErAhЭ",
+      "tidy" : "? Umistда\" эмmhmErAhЭ",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -37276,7 +37276,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÀßНу' :!ist",
+      "capitalize" : "àßНу' :!ist",
       "close" : "àßНу' :!ist",
       "closeEn" : "àßНу' :!ist",
       "closeFr" : "àßНу' :!ist",
@@ -37297,7 +37297,7 @@
       "lowerFirst" : "àßНу' :!ist",
       "name" : false,
       "text" : "àßНу' :!ist",
-      "tidy" : "ÀßНу':!ist",
+      "tidy" : "àßНу' :! Ist",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -37422,7 +37422,7 @@
       "lowerFirst" : "mr.Um)\n[mhmÖöh AI",
       "name" : false,
       "text" : "Mr.Um)\n[mhmÖöh AI",
-      "tidy" : "Mr.Um) [mhmÖöh AI",
+      "tidy" : "Mr.Um)\n[mhmÖöh AI",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -37434,7 +37434,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "AhHmmmiPhone",
+      "capitalize" : "ahHmmmiPhone",
       "close" : "ahHmmmiPhone",
       "closeEn" : "ahHmmmiPhone",
       "closeFr" : "ahHmmmiPhone",
@@ -37455,7 +37455,7 @@
       "lowerFirst" : "ahHmmmiPhone",
       "name" : false,
       "text" : "ahHmmmiPhone",
-      "tidy" : "AhHmmmiPhone",
+      "tidy" : "ahHmmmiPhone",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -37517,7 +37517,7 @@
       "lowerFirst" : "ⅻéı?\tdeİwent‘Σэ-э",
       "name" : false,
       "text" : "Ⅻéı?\tdeİwent‘Σэ-э",
-      "tidy" : "Ⅻéı? Deİwent‘Σэ-э",
+      "tidy" : "Ⅻéı? deİwent‘Σэ-э",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -37593,7 +37593,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "«”¡’HmmΣ\"thatⅫ",
+      "capitalize" : "«”¡’hmmΣ\"thatⅫ",
       "close" : "«”¡’hmmΣ\"thatⅫ",
       "closeEn" : "«”¡’hmmΣ\"thatⅫ",
       "closeFr" : "«”¡’hmmΣ\"thatⅫ",
@@ -37614,7 +37614,7 @@
       "lowerFirst" : "«”¡’hmmΣ\"thatⅫ",
       "name" : false,
       "text" : "«”¡’hmmΣ\"thatⅫ",
-      "tidy" : "«”¡’HmmΣ\"thatⅫ",
+      "tidy" : "«”¡’hmmΣ\"thatⅫ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -37645,7 +37645,7 @@
       "lowerFirst" : "hmmwentﬁ!soah;deUm”",
       "name" : false,
       "text" : "hmmwentﬁ!soah;deUm”",
-      "tidy" : "Hmmwentﬁ!soah;deUm”",
+      "tidy" : "Hmmwentﬁ! Soah; deUm”",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -37677,7 +37677,7 @@
       "lowerFirst" : "(Э,UhàUMM “e.g.",
       "name" : false,
       "text" : "(Э,UhàUMM “e.g.",
-      "tidy" : "(Э,UhàUMM “e.g.",
+      "tidy" : "(Э, UhàUMM “e.g.",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -37689,7 +37689,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "HmmweahЭand \r\nähm’ı",
+      "capitalize" : "hmmweahЭand \r\nähm’ı",
       "close" : "hmmweahЭand \r\nähm’ı",
       "closeEn" : "hmmweahЭand \r\nähm’ı",
       "closeFr" : "hmmweahЭand \r\nähm’ı",
@@ -37710,7 +37710,7 @@
       "lowerFirst" : "hmmweahЭand \r\nähm’ı",
       "name" : false,
       "text" : "hmmweahЭand \r\nähm’ı",
-      "tidy" : "HmmweahЭand ähm’ı",
+      "tidy" : "hmmweahЭand\nÄhm’ı",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -37867,7 +37867,7 @@
       "lowerFirst" : "à   ı,e.g.AnnaⅫ-  ",
       "name" : false,
       "text" : "à   ı,e.g.AnnaⅫ-  ",
-      "tidy" : "À ı,e.g.AnnaⅫ-",
+      "tidy" : "À ı, e.g.AnnaⅫ-",
       "trailing" : false,
       "wordCount" : 2,
       "words" : [
@@ -37941,7 +37941,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ЧтоßAh",
+      "capitalize" : "чтоßAh",
       "close" : "чтоßAh",
       "closeEn" : "чтоßAh",
       "closeFr" : "чтоßAh",
@@ -37962,7 +37962,7 @@
       "lowerFirst" : "чтоßAh",
       "name" : false,
       "text" : "чтоßAh",
-      "tidy" : "ЧтоßAh",
+      "tidy" : "чтоßAh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -38090,7 +38090,7 @@
       "lowerFirst" : "“ Thenmm…ErUMM ²",
       "name" : false,
       "text" : "“ Thenmm…ErUMM ²",
-      "tidy" : "“ Thenmm…ErUMM ²",
+      "tidy" : "“Thenmm…ErUMM ²",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -38273,7 +38273,7 @@
       "lowerFirst" : "\néerà5это",
       "name" : false,
       "text" : "\néerà5это",
-      "tidy" : "Éerà5это",
+      "tidy" : "\nÉerà5это",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -38531,7 +38531,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Istto2026I'mtoчтоthat",
+      "capitalize" : "istto2026I'mtoчтоthat",
       "close" : "istto2026I'mtoчтоthat",
       "closeEn" : "istto2026I'mtoчтоthat",
       "closeFr" : "istto2026I'mtoчтоthat",
@@ -38552,7 +38552,7 @@
       "lowerFirst" : "istto2026I'mtoчтоthat",
       "name" : false,
       "text" : "istto2026I'mtoчтоthat",
-      "tidy" : "Istto2026I'mtoчтоthat",
+      "tidy" : "istto2026I'mtoчтоthat",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -38596,7 +38596,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ErrLondon[ !ß 👍🏽",
+      "capitalize" : "errLondon[ !ß 👍🏽",
       "close" : "errLondon[ !ß 👍🏽",
       "closeEn" : "errLondon[ !ß 👍🏽",
       "closeFr" : "errLondon[ !ß 👍🏽",
@@ -38617,7 +38617,7 @@
       "lowerFirst" : "errLondon[ !ß 👍🏽",
       "name" : false,
       "text" : "errLondon[ !ß 👍🏽",
-      "tidy" : "ErrLondon[!ß 👍🏽",
+      "tidy" : "errLondon[! SS 👍🏽",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -38846,7 +38846,7 @@
       "lowerFirst" : "ну- !Ⓐ¡uhiPhone  Σ",
       "name" : false,
       "text" : "Ну- !Ⓐ¡uhiPhone  Σ",
-      "tidy" : "Ну-!Ⓐ¡uhiPhone Σ",
+      "tidy" : "Ну- !Ⓐ¡uhiPhone Σ",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -38917,7 +38917,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "’LaⅫⅫ,AIé",
+      "capitalize" : "’laⅫⅫ,AIé",
       "close" : "’laⅫⅫ,AIé",
       "closeEn" : "’laⅫⅫ,AIé",
       "closeFr" : "’laⅫⅫ,AIé",
@@ -38938,7 +38938,7 @@
       "lowerFirst" : "’laⅫⅫ,AIé",
       "name" : false,
       "text" : "’laⅫⅫ,AIé",
-      "tidy" : "’LaⅫⅫ,AIé",
+      "tidy" : "’laⅫⅫ, AIé",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -38948,7 +38948,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "MmThen",
+      "capitalize" : "mmThen",
       "close" : "mmThen",
       "closeEn" : "mmThen",
       "closeFr" : "mmThen",
@@ -38969,7 +38969,7 @@
       "lowerFirst" : "mmThen",
       "name" : false,
       "text" : "mmThen",
-      "tidy" : "MmThen",
+      "tidy" : "mmThen",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39008,7 +39008,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "AndUh¡»",
+      "capitalize" : "andUh¡»",
       "close" : "andUh¡»",
       "closeEn" : "andUh¡»",
       "closeFr" : "andUh¡»",
@@ -39029,7 +39029,7 @@
       "lowerFirst" : "andUh¡»",
       "name" : false,
       "text" : "andUh¡»",
-      "tidy" : "AndUh¡»",
+      "tidy" : "andUh¡»",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39129,7 +39129,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : ",ErmǅAhum“UhlaAhэто",
+      "capitalize" : ",ermǅAhum“UhlaAhэто",
       "close" : ",ermǅAhum“UhlaAhэто",
       "closeEn" : ",ermǅAhum“UhlaAhэто",
       "closeFr" : ",ermǅAhum“UhlaAhэто",
@@ -39150,7 +39150,7 @@
       "lowerFirst" : ",ermǅAhum“UhlaAhэто",
       "name" : false,
       "text" : ",ermǅAhum“UhlaAhэто",
-      "tidy" : ",ErmǅAhum“UhlaAhэто",
+      "tidy" : ", ermǅAhum“UhlaAhэто",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39160,7 +39160,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "IPhone](ah",
+      "capitalize" : "iPhone](ah",
       "close" : "iPhone](ah",
       "closeEn" : "iPhone](ah",
       "closeFr" : "iPhone](ah",
@@ -39181,7 +39181,7 @@
       "lowerFirst" : "iPhone](ah",
       "name" : false,
       "text" : "iPhone](ah",
-      "tidy" : "IPhone](ah",
+      "tidy" : "iPhone](ah",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39305,7 +39305,7 @@
       "lowerFirst" : "ermиso17:00?Эwe]ähmͅahhmhm",
       "name" : false,
       "text" : "ermиso17:00?Эwe]ähmͅahhmhm",
-      "tidy" : "Ermиso17:00?Эwe]ähmͅahhmhm",
+      "tidy" : "Ermиso17:00? Эwe]ähmͅahhmhm",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39493,7 +39493,7 @@
       "lowerFirst" : "!to\"!goà5Mr.э-эdr.iPhoneThen",
       "name" : false,
       "text" : "!to\"!goà5Mr.э-эdr.iPhoneThen",
-      "tidy" : "!To\"!goà5Mr.э-эdr.iPhoneThen",
+      "tidy" : "! To\"! goà5Mr.э-эdr.iPhoneThen",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39537,7 +39537,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "SSistdeÖöhandtheıǅé",
+      "capitalize" : "ßistdeÖöhandtheıǅé",
       "close" : "ßistdeÖöhandtheıǅé",
       "closeEn" : "ßistdeÖöhandtheıǅé",
       "closeFr" : "ßistdeÖöhandtheıǅé",
@@ -39558,7 +39558,7 @@
       "lowerFirst" : "ßistdeÖöhandtheıǅé",
       "name" : false,
       "text" : "ßistdeÖöhandtheıǅé",
-      "tidy" : "SSistdeÖöhandtheıǅé",
+      "tidy" : "ßistdeÖöhandtheıǅé",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39567,7 +39567,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "SoUhisterrͅ]Ну",
+      "capitalize" : "soUhisterrͅ]Ну",
       "close" : "soUhisterrͅ]Ну",
       "closeEn" : "soUhisterrͅ]Ну",
       "closeFr" : "soUhisterrͅ]Ну",
@@ -39588,7 +39588,7 @@
       "lowerFirst" : "soUhisterrͅ]Ну",
       "name" : false,
       "text" : "soUhisterrͅ]Ну",
-      "tidy" : "SoUhisterrͅ]Ну",
+      "tidy" : "soUhisterrͅ]Ну",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39628,7 +39628,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "TheНуwentla",
+      "capitalize" : "theНуwentla",
       "close" : "theНуwentla",
       "closeEn" : "theНуwentla",
       "closeFr" : "theНуwentla",
@@ -39649,7 +39649,7 @@
       "lowerFirst" : "theНуwentla",
       "name" : false,
       "text" : "theНуwentla",
-      "tidy" : "TheНуwentla",
+      "tidy" : "theНуwentla",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39752,7 +39752,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "SoUmэтоﬁUh'mhmer👍🏽",
+      "capitalize" : "soUmэтоﬁUh'mhmer👍🏽",
       "close" : "soUmэтоﬁUh'mhmer👍🏽",
       "closeEn" : "soUmэтоﬁUh'mhmer👍🏽",
       "closeFr" : "soUmэтоﬁUh'mhmer👍🏽",
@@ -39773,7 +39773,7 @@
       "lowerFirst" : "soUmэтоﬁUh'mhmer👍🏽",
       "name" : false,
       "text" : "soUmэтоﬁUh'mhmer👍🏽",
-      "tidy" : "SoUmэтоﬁUh'mhmer👍🏽",
+      "tidy" : "soUmэтоﬁUh'mhmer👍🏽",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39783,7 +39783,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : " ‘МмthelaMr.",
+      "capitalize" : " ‘ммthelaMr.",
       "close" : " ‘ммthelaMr.",
       "closeEn" : " ‘ммthelaMr.",
       "closeFr" : " ‘ммthelaMr.",
@@ -39804,7 +39804,7 @@
       "lowerFirst" : " ‘ммthelaMr.",
       "name" : false,
       "text" : " ‘ммthelaMr.",
-      "tidy" : "‘МмthelaMr.",
+      "tidy" : "‘ммthelaMr.",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39875,7 +39875,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "…ErmerΣ",
+      "capitalize" : "…ermerΣ",
       "close" : "…ermerΣ",
       "closeEn" : "…ermerΣ",
       "closeFr" : "…ermerΣ",
@@ -39896,7 +39896,7 @@
       "lowerFirst" : "…ermerΣ",
       "name" : false,
       "text" : "…ermerΣ",
-      "tidy" : "…ErmerΣ",
+      "tidy" : "…ermerΣ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -39939,7 +39939,7 @@
     },
     {
       "canLower" : true,
-      "capitalize" : "Ööh\nah[»'thatAhI²",
+      "capitalize" : "Ööh\nAh[»'thatAhI²",
       "close" : "Ööh\nah[»'thatAhI²",
       "closeEn" : "Ööh\nah[»'thatAhI²",
       "closeFr" : "Ööh\nah[»'thatAhI²",
@@ -39960,7 +39960,7 @@
       "lowerFirst" : "ööh\nah[»'thatAhI²",
       "name" : false,
       "text" : "Ööh\nah[»'thatAhI²",
-      "tidy" : "Ööh ah[»'thatAhI²",
+      "tidy" : "Ööh\nAh[»'thatAhI²",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -40022,7 +40022,7 @@
       "lowerFirst" : "²\nhmmэтоAnnaⒶ.ah",
       "name" : false,
       "text" : "²\nhmmэтоAnnaⒶ.ah",
-      "tidy" : "² hmmэтоAnnaⒶ.ah",
+      "tidy" : "²\nhmmэтоAnnaⒶ.ah",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -40053,7 +40053,7 @@
       "lowerFirst" : ".что!umbrellaﬁⒶ:",
       "name" : false,
       "text" : ".что!umbrellaﬁⒶ:",
-      "tidy" : ".Что!umbrellaﬁⒶ:",
+      "tidy" : ".Что! umbrellaﬁⒶ:",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -40063,7 +40063,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "¿\r\n:ͅЧтоⅫermIumbrella",
+      "capitalize" : "¿\r\n:ͅчтоⅫermIumbrella",
       "close" : "¿\r\n:ͅчтоⅫermIumbrella",
       "closeEn" : "¿\r\n:ͅчтоⅫermIumbrella",
       "closeFr" : "¿\r\n:ͅчтоⅫermIumbrella",
@@ -40084,7 +40084,7 @@
       "lowerFirst" : "¿\r\n:ͅчтоⅫermIumbrella",
       "name" : false,
       "text" : "¿\r\n:ͅчтоⅫermIumbrella",
-      "tidy" : "¿:ͅЧтоⅫermIumbrella",
+      "tidy" : "¿\n:ͅчтоⅫermIumbrella",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -40270,7 +40270,7 @@
       "lowerFirst" : "”НуAh;mhm“weUhЭ2026Σэм",
       "name" : false,
       "text" : "”НуAh;mhm“weUhЭ2026Σэм",
-      "tidy" : "”НуAh;mhm“weUhЭ2026Σэм",
+      "tidy" : "”НуAh; mhm“weUhЭ2026Σэм",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -40412,7 +40412,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ǄⒶ ",
+      "capitalize" : "ǅⒶ ",
       "close" : "ǅⒶ ",
       "closeEn" : "ǅⒶ ",
       "closeFr" : "ǅⒶ ",
@@ -40433,7 +40433,7 @@
       "lowerFirst" : "ǆⒶ ",
       "name" : false,
       "text" : "ǅⒶ ",
-      "tidy" : "ǄⒶ",
+      "tidy" : "ǅⒶ",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -40442,7 +40442,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ΙähmUMM👍🏽²",
+      "capitalize" : "ͅähmUMM👍🏽²",
       "close" : "ͅähmUMM👍🏽²",
       "closeEn" : "ͅähmUMM👍🏽²",
       "closeFr" : "ͅähmUMM👍🏽²",
@@ -40463,7 +40463,7 @@
       "lowerFirst" : "ͅähmUMM👍🏽²",
       "name" : false,
       "text" : "ͅähmUMM👍🏽²",
-      "tidy" : "ΙähmUMM👍🏽²",
+      "tidy" : "ͅähmUMM👍🏽²",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -40526,7 +40526,7 @@
       "lowerFirst" : ",五so 五что",
       "name" : false,
       "text" : ",五so 五что",
-      "tidy" : ",五so 五что",
+      "tidy" : ", 五so 五что",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -40589,7 +40589,7 @@
       "lowerFirst" : "ah \r\n¡ ﬁ,Uh",
       "name" : false,
       "text" : "ah \r\n¡ ﬁ,Uh",
-      "tidy" : "Ah ¡ ﬁ,Uh",
+      "tidy" : "Ah\n¡ FI, Uh",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -40621,7 +40621,7 @@
       "lowerFirst" : "umﬁ五umdr.and\n¡ ?-",
       "name" : false,
       "text" : "umﬁ五umdr.and\n¡ ?-",
-      "tidy" : "Umﬁ五umdr.and ¡?-",
+      "tidy" : "Umﬁ五umdr.and\n¡ ?-",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -40652,7 +40652,7 @@
       "lowerFirst" : "we»\"?Annaﬁ -",
       "name" : false,
       "text" : "we»\"?Annaﬁ -",
-      "tidy" : "We»\"?Annaﬁ -",
+      "tidy" : "We»\"? Annaﬁ -",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -40683,7 +40683,7 @@
       "lowerFirst" : "to?ErumumbrellaİİI »mmм-м",
       "name" : false,
       "text" : "to?ErumumbrellaİİI »mmм-м",
-      "tidy" : "To?ErumumbrellaİİI »mmм-м",
+      "tidy" : "To? ErumumbrellaİİI »mmм-м",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -40695,7 +40695,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "IUh2026à",
+      "capitalize" : "ıUh2026à",
       "close" : "ıUh2026à",
       "closeEn" : "ıUh2026à",
       "closeFr" : "ıUh2026à",
@@ -40716,7 +40716,7 @@
       "lowerFirst" : "ıUh2026à",
       "name" : false,
       "text" : "ıUh2026à",
-      "tidy" : "IUh2026à",
+      "tidy" : "ıUh2026à",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -40809,7 +40809,7 @@
       "lowerFirst" : ")\" um[¡…\nНу",
       "name" : false,
       "text" : ")\" um[¡…\nНу",
-      "tidy" : ")\" Um[¡… Ну",
+      "tidy" : ")\" Um[¡…\nНу",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -40904,7 +40904,7 @@
       "lowerFirst" : ",ᾳ)",
       "name" : false,
       "text" : ",ᾳ)",
-      "tidy" : ",ΑΙ)",
+      "tidy" : ", ΑΙ)",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -40934,7 +40934,7 @@
       "lowerFirst" : "э(\tI'm\t",
       "name" : false,
       "text" : "Э(\tI'm\t",
-      "tidy" : "Э( I'm",
+      "tidy" : "Э(I'm",
       "trailing" : false,
       "wordCount" : 2,
       "words" : [
@@ -40953,13 +40953,13 @@
       "cyrillic" : false,
       "ending" : "sentenceEnd",
       "fillers" : {
-        "de" : "Ah五UMM17:00 2026dr.1️⃣.",
-        "en" : "Ah五UMM17:00 2026dr.1️⃣ähm.",
-        "en,de" : "Ah五UMM17:00 2026dr.1️⃣.",
-        "en,ru" : "Ah五UMM17:00 2026dr.1️⃣ähm.",
-        "et,fi" : "Ah五UMM17:00 2026dr.1️⃣ähm.",
-        "fi" : "Ah五UMM17:00 2026dr.1️⃣ähm.",
-        "ru" : "Ah五UMM17:00 2026dr.1️⃣ähm."
+        "de" : "ah五UMM17:00 2026dr.1️⃣.",
+        "en" : "ah五UMM17:00 2026dr.1️⃣ähm.",
+        "en,de" : "ah五UMM17:00 2026dr.1️⃣.",
+        "en,ru" : "ah五UMM17:00 2026dr.1️⃣ähm.",
+        "et,fi" : "ah五UMM17:00 2026dr.1️⃣ähm.",
+        "fi" : "ah五UMM17:00 2026dr.1️⃣ähm.",
+        "ru" : "ah五UMM17:00 2026dr.1️⃣ähm."
       },
       "greek" : false,
       "latin" : false,
@@ -41031,7 +41031,7 @@
       "lowerFirst" : "umLondon\"это-äh…;etc.",
       "name" : false,
       "text" : "UmLondon\"это-äh…;etc.",
-      "tidy" : "UmLondon\"это-äh…;etc.",
+      "tidy" : "UmLondon\"это-äh…; etc.",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41043,7 +41043,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "-“Erm五Hmmm",
+      "capitalize" : "-“erm五Hmmm",
       "close" : "-“erm五Hmmm",
       "closeEn" : "-“erm五Hmmm",
       "closeFr" : "-“erm五Hmmm",
@@ -41064,7 +41064,7 @@
       "lowerFirst" : "-“erm五Hmmm",
       "name" : false,
       "text" : "-“erm五Hmmm",
-      "tidy" : "-“Erm五Hmmm",
+      "tidy" : "-“erm五Hmmm",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41124,7 +41124,7 @@
       "lowerFirst" : "];Ööh",
       "name" : false,
       "text" : "];Ööh",
-      "tidy" : "];Ööh",
+      "tidy" : "]; Ööh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41198,7 +41198,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "LaчтоLondon",
+      "capitalize" : "laчтоLondon",
       "close" : "laчтоLondon",
       "closeEn" : "laчтоLondon",
       "closeFr" : "laчтоLondon",
@@ -41219,7 +41219,7 @@
       "lowerFirst" : "laчтоLondon",
       "name" : false,
       "text" : "laчтоLondon",
-      "tidy" : "LaчтоLondon",
+      "tidy" : "laчтоLondon",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41258,7 +41258,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ΑΙAnnaм-мöö даHmmmMr.ı",
+      "capitalize" : "ᾳAnnaм-мöö даHmmmMr.ı",
       "close" : "ᾳAnnaм-мöö даHmmmMr.ı",
       "closeEn" : "ᾳAnnaм-мöö даHmmmMr.ı",
       "closeFr" : "ᾳAnnaм-мöö даHmmmMr.ı",
@@ -41279,7 +41279,7 @@
       "lowerFirst" : "ᾳAnnaм-мöö даHmmmMr.ı",
       "name" : false,
       "text" : "ᾳAnnaм-мöö даHmmmMr.ı",
-      "tidy" : "ΑΙAnnaм-мöö даHmmmMr.ı",
+      "tidy" : "ᾳAnnaм-мöö даHmmmMr.ı",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -41352,7 +41352,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "(ThatAh Aherrgo¡",
+      "capitalize" : "(thatAh Aherrgo¡",
       "close" : "(thatAh Aherrgo¡",
       "closeEn" : "(thatAh Aherrgo¡",
       "closeFr" : "(thatAh Aherrgo¡",
@@ -41373,7 +41373,7 @@
       "lowerFirst" : "(thatAh Aherrgo¡",
       "name" : false,
       "text" : "(thatAh Aherrgo¡",
-      "tidy" : "(ThatAh Aherrgo¡",
+      "tidy" : "(thatAh Aherrgo¡",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -41530,7 +41530,7 @@
       "lowerFirst" : "ah;uhah'эмistthe",
       "name" : false,
       "text" : "Ah;uhah'эмistthe",
-      "tidy" : "Ah;uhah'эмistthe",
+      "tidy" : "Ah; uhah'эмistthe",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41655,7 +41655,7 @@
       "lowerFirst" : "👍🏽öö!,и¡Erﬁthat",
       "name" : false,
       "text" : "👍🏽öö!,и¡Erﬁthat",
-      "tidy" : "👍🏽Öö!,и¡Erﬁthat",
+      "tidy" : "👍🏽Öö!, и¡Erﬁthat",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41687,7 +41687,7 @@
       "lowerFirst" : "²( Uh",
       "name" : false,
       "text" : "²( Uh",
-      "tidy" : "²( Uh",
+      "tidy" : "²(Uh",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -41696,7 +41696,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÖöEr5ıİ«17:00égoiPhoneэто",
+      "capitalize" : "ööEr5ıİ«17:00égoiPhoneэто",
       "close" : "ööEr5ıİ«17:00égoiPhoneэто",
       "closeEn" : "ööEr5ıİ«17:00égoiPhoneэто",
       "closeFr" : "ööEr5ıİ«17:00égoiPhoneэто",
@@ -41717,7 +41717,7 @@
       "lowerFirst" : "ööEr5ıİ«17:00égoiPhoneэто",
       "name" : false,
       "text" : "ööEr5ıİ«17:00égoiPhoneэто",
-      "tidy" : "ÖöEr5ıİ«17:00égoiPhoneэто",
+      "tidy" : "ööEr5ıİ«17:00égoiPhoneэто",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41811,7 +41811,7 @@
       "lowerFirst" : "² ]",
       "name" : false,
       "text" : "² ]",
-      "tidy" : "² ]",
+      "tidy" : "²]",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41820,7 +41820,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "TouhàAh",
+      "capitalize" : "touhàAh",
       "close" : "touhàAh",
       "closeEn" : "touhàAh",
       "closeFr" : "touhàAh",
@@ -41841,7 +41841,7 @@
       "lowerFirst" : "touhàAh",
       "name" : false,
       "text" : "touhàAh",
-      "tidy" : "TouhàAh",
+      "tidy" : "touhàAh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41850,7 +41850,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Éàtoéthatß²ΣᾳAh",
+      "capitalize" : "éàtoéthatß²ΣᾳAh",
       "close" : "éàtoéthatß²ΣᾳAh",
       "closeEn" : "éàtoéthatß²ΣᾳAh",
       "closeFr" : "éàtoéthatß²ΣᾳAh",
@@ -41871,7 +41871,7 @@
       "lowerFirst" : "éàtoéthatß²ΣᾳAh",
       "name" : false,
       "text" : "éàtoéthatß²ΣᾳAh",
-      "tidy" : "Éàtoéthatß²ΣᾳAh",
+      "tidy" : "éàtoéthatß²ΣᾳAh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -41935,7 +41935,7 @@
       "lowerFirst" : "erahh\r\n AIummmsomhm-",
       "name" : false,
       "text" : "erahh\r\n AIummmsomhm-",
-      "tidy" : "Erahh AIummmsomhm-",
+      "tidy" : "Erahh\nAIummmsomhm-",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -41977,7 +41977,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "¡TheЭв‘ßЭAhahdr.",
+      "capitalize" : "¡theЭв‘ßЭAhahdr.",
       "close" : "¡theЭв‘ßЭAhahdr.",
       "closeEn" : "¡theЭв‘ßЭAhahdr.",
       "closeFr" : "¡theЭв‘ßЭAhahdr.",
@@ -41998,7 +41998,7 @@
       "lowerFirst" : "¡theЭв‘ßЭAhahdr.",
       "name" : false,
       "text" : "¡theЭв‘ßЭAhahdr.",
-      "tidy" : "¡TheЭв‘ßЭAhahdr.",
+      "tidy" : "¡theЭв‘ßЭAhahdr.",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42008,7 +42008,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "IPhone Σᾳ“м-м",
+      "capitalize" : "iPhone Σᾳ“м-м",
       "close" : "iPhone Σᾳ“м-м",
       "closeEn" : "iPhone Σᾳ“м-м",
       "closeFr" : "iPhone Σᾳ“м-м",
@@ -42029,7 +42029,7 @@
       "lowerFirst" : "iPhone Σᾳ“м-м",
       "name" : false,
       "text" : "iPhone Σᾳ“м-м",
-      "tidy" : "IPhone Σᾳ“м-м",
+      "tidy" : "iPhone Σᾳ“м-м",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -42071,7 +42071,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ǄistwentumbrellaEr\";Mr.deI",
+      "capitalize" : "ǅistwentumbrellaEr\";Mr.deI",
       "close" : "ǅistwentumbrellaEr\";Mr.deI",
       "closeEn" : "ǅistwentumbrellaEr\";Mr.deI",
       "closeFr" : "ǅistwentumbrellaEr\";Mr.deI",
@@ -42092,7 +42092,7 @@
       "lowerFirst" : "ǆistwentumbrellaEr\";Mr.deI",
       "name" : false,
       "text" : "ǅistwentumbrellaEr\";Mr.deI",
-      "tidy" : "ǄistwentumbrellaEr\";Mr.deI",
+      "tidy" : "ǅistwentumbrellaEr\"; Mr.deI",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42103,7 +42103,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Uh’ǅähmmhm’Σ;'",
+      "capitalize" : "uh’ǅähmmhm’Σ;'",
       "close" : "uh’ǅähmmhm’Σ;'",
       "closeEn" : "uh’ǅähmmhm’Σ;'",
       "closeFr" : "uh’ǅähmmhm’Σ;'",
@@ -42124,7 +42124,7 @@
       "lowerFirst" : "uh’ǅähmmhm’Σ;'",
       "name" : false,
       "text" : "uh’ǅähmmhm’Σ;'",
-      "tidy" : "Uh’ǅähmmhm’Σ;'",
+      "tidy" : "uh’ǅähmmhm’Σ;'",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42186,7 +42186,7 @@
       "lowerFirst" : "э-э AI\r\n]чтоUMM",
       "name" : false,
       "text" : "э-э AI\r\n]чтоUMM",
-      "tidy" : "Э-э AI ]чтоUMM",
+      "tidy" : "Э-э AI\n]чтоUMM",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -42198,7 +42198,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "TheàmäwentAnna",
+      "capitalize" : "theàmäwentAnna",
       "close" : "theàmäwentAnna",
       "closeEn" : "theàmäwentAnna",
       "closeFr" : "theàmäwentAnna",
@@ -42219,7 +42219,7 @@
       "lowerFirst" : "theàmäwentAnna",
       "name" : false,
       "text" : "theàmäwentAnna",
-      "tidy" : "TheàmäwentAnna",
+      "tidy" : "theàmäwentAnna",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42228,7 +42228,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Go5Idr.иthe1️⃣",
+      "capitalize" : "go5Idr.иthe1️⃣",
       "close" : "go5Idr.иthe1️⃣",
       "closeEn" : "go5Idr.иthe1️⃣",
       "closeFr" : "go5Idr.иthe1️⃣",
@@ -42249,7 +42249,7 @@
       "lowerFirst" : "go5Idr.иthe1️⃣",
       "name" : false,
       "text" : "go5Idr.иthe1️⃣",
-      "tidy" : "Go5Idr.иthe1️⃣",
+      "tidy" : "go5Idr.иthe1️⃣",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42292,7 +42292,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ЭтоΣНуﬁ",
+      "capitalize" : "этоΣНуﬁ",
       "close" : "этоΣНуﬁ",
       "closeEn" : "этоΣНуﬁ",
       "closeFr" : "этоΣНуﬁ",
@@ -42313,7 +42313,7 @@
       "lowerFirst" : "этоΣНуﬁ",
       "name" : false,
       "text" : "этоΣНуﬁ",
-      "tidy" : "ЭтоΣНуﬁ",
+      "tidy" : "этоΣНуﬁ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42343,7 +42343,7 @@
       "lowerFirst" : "мм”mhm;да",
       "name" : false,
       "text" : "мм”mhm;да",
-      "tidy" : "Мм”mhm;да",
+      "tidy" : "Мм”mhm; да",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42354,7 +42354,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : " UmtheUmum1️⃣э-эͅàиUm",
+      "capitalize" : " umtheUmum1️⃣э-эͅàиUm",
       "close" : " umtheUmum1️⃣э-эͅàиUm",
       "closeEn" : " umtheUmum1️⃣э-эͅàиUm",
       "closeFr" : " umtheUmum1️⃣э-эͅàиUm",
@@ -42375,7 +42375,7 @@
       "lowerFirst" : " umtheUmum1️⃣э-эͅàиUm",
       "name" : false,
       "text" : " umtheUmum1️⃣э-эͅàиUm",
-      "tidy" : "UmtheUmum1️⃣э-эͅàиUm",
+      "tidy" : "umtheUmum1️⃣э-эͅàиUm",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42417,7 +42417,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "\r\nErrΣUmв",
+      "capitalize" : "\r\nerrΣUmв",
       "close" : "\r\nerrΣUmв",
       "closeEn" : "\r\nerrΣUmв",
       "closeFr" : "\r\nerrΣUmв",
@@ -42438,7 +42438,7 @@
       "lowerFirst" : "\r\nerrΣUmв",
       "name" : false,
       "text" : "\r\nerrΣUmв",
-      "tidy" : "ErrΣUmв",
+      "tidy" : "\nerrΣUmв",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42447,7 +42447,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ErmΣ",
+      "capitalize" : "ermΣ",
       "close" : "ermΣ",
       "closeEn" : "ermΣ",
       "closeFr" : "ermΣ",
@@ -42468,7 +42468,7 @@
       "lowerFirst" : "ermΣ",
       "name" : false,
       "text" : "ermΣ",
-      "tidy" : "ErmΣ",
+      "tidy" : "ermΣ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42511,7 +42511,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "SoööMr.to,ﬁммэто",
+      "capitalize" : "soööMr.to,ﬁммэто",
       "close" : "soööMr.to,ﬁммэто",
       "closeEn" : "soööMr.to,ﬁммэто",
       "closeFr" : "soööMr.to,ﬁммэто",
@@ -42532,7 +42532,7 @@
       "lowerFirst" : "soööMr.to,ﬁммэто",
       "name" : false,
       "text" : "soööMr.to,ﬁммэто",
-      "tidy" : "SoööMr.to,ﬁммэто",
+      "tidy" : "soööMr.to, ﬁммэто",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42596,7 +42596,7 @@
       "lowerFirst" : "даähmetc.что.\r\n\r\nß五чтоﬁist",
       "name" : false,
       "text" : "даähmetc.что.\r\n\r\nß五чтоﬁist",
-      "tidy" : "Даähmetc.что. SS五чтоﬁist",
+      "tidy" : "Даähmetc.что.\n\nSS五чтоﬁist",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -42658,7 +42658,7 @@
       "lowerFirst" : "umistmm;!lawentmhm.e.g.ı",
       "name" : false,
       "text" : "umistmm;!lawentmhm.e.g.ı",
-      "tidy" : "Umistmm;!lawentmhm.e.g.ı",
+      "tidy" : "Umistmm;! Lawentmhm.e.g.ı",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42671,7 +42671,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "IstähmⒶHmmmUMMEr",
+      "capitalize" : "istähmⒶHmmmUMMEr",
       "close" : "istähmⒶHmmmUMMEr",
       "closeEn" : "istähmⒶHmmmUMMEr",
       "closeFr" : "istähmⒶHmmmUMMEr",
@@ -42692,7 +42692,7 @@
       "lowerFirst" : "istähmⒶHmmmUMMEr",
       "name" : false,
       "text" : "istähmⒶHmmmUMMEr",
-      "tidy" : "IstähmⒶHmmmUMMEr",
+      "tidy" : "istähmⒶHmmmUMMEr",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42797,7 +42797,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "\nВEr17:00 wehmmumͅ",
+      "capitalize" : "\nвEr17:00 wehmmumͅ",
       "close" : "\nвEr17:00 wehmmumͅ",
       "closeEn" : "\nвEr17:00 wehmmumͅ",
       "closeFr" : "\nвEr17:00 wehmmumͅ",
@@ -42818,7 +42818,7 @@
       "lowerFirst" : "\nвEr17:00 wehmmumͅ",
       "name" : false,
       "text" : "\nвEr17:00 wehmmumͅ",
-      "tidy" : "ВEr17:00 wehmmumͅ",
+      "tidy" : "\nвEr17:00 wehmmumͅ",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -42828,7 +42828,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Ist'I'm?,",
+      "capitalize" : "ist'I'm?,",
       "close" : "ist'I'm?,",
       "closeEn" : "ist'I'm?,",
       "closeFr" : "ist'I'm?,",
@@ -42849,7 +42849,7 @@
       "lowerFirst" : "ist'I'm?,",
       "name" : false,
       "text" : "ist'I'm?,",
-      "tidy" : "Ist'I'm?,",
+      "tidy" : "ist'I'm?,",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42894,7 +42894,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "WeUm!wedr.чтоumumEr?I'mⅫ",
+      "capitalize" : "weUm!wedr.чтоumumEr?I'mⅫ",
       "close" : "weUm!wedr.чтоumumEr?I'mⅫ",
       "closeEn" : "weUm!wedr.чтоumumEr?I'mⅫ",
       "closeFr" : "weUm!wedr.чтоumumEr?I'mⅫ",
@@ -42915,7 +42915,7 @@
       "lowerFirst" : "weUm!wedr.чтоumumEr?I'mⅫ",
       "name" : false,
       "text" : "weUm!wedr.чтоumumEr?I'mⅫ",
-      "tidy" : "WeUm!wedr.чтоumumEr?I'mⅫ",
+      "tidy" : "weUm! Wedr.чтоumumEr? I'mⅫ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -42928,7 +42928,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ǄtheUMMerm2026ist”deэтоЭ",
+      "capitalize" : "ǅtheUMMerm2026ist”deэтоЭ",
       "close" : "ǅtheUMMerm2026ist”deэтоЭ",
       "closeEn" : "ǅtheUMMerm2026ist”deэтоЭ",
       "closeFr" : "ǅtheUMMerm2026ist”deэтоЭ",
@@ -42949,7 +42949,7 @@
       "lowerFirst" : "ǆtheUMMerm2026ist”deэтоЭ",
       "name" : false,
       "text" : "ǅtheUMMerm2026ist”deэтоЭ",
-      "tidy" : "ǄtheUMMerm2026ist”deэтоЭ",
+      "tidy" : "ǅtheUMMerm2026ist”deэтоЭ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43011,7 +43011,7 @@
       "lowerFirst" : "чтоhmm[,London«ààмм",
       "name" : false,
       "text" : "чтоhmm[,London«ààмм",
-      "tidy" : "Чтоhmm[,London«ààмм",
+      "tidy" : "Чтоhmm[, London«ààмм",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43204,7 +43204,7 @@
       "lowerFirst" : "!mhmэто“",
       "name" : false,
       "text" : "!mhmэто“",
-      "tidy" : "!Mhmэто“",
+      "tidy" : "! Mhmэто“",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43213,7 +43213,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "SSdeUMM\n”mäand:",
+      "capitalize" : "ßdeUMM\n”Mäand:",
       "close" : "ßdeUMM\n”mäand:",
       "closeEn" : "ßdeUMM\n”mäand:",
       "closeFr" : "ßdeUMM\n”mäand:",
@@ -43234,7 +43234,7 @@
       "lowerFirst" : "ßdeUMM\n”mäand:",
       "name" : false,
       "text" : "ßdeUMM\n”mäand:",
-      "tidy" : "SSdeUMM ”mäand:",
+      "tidy" : "ßdeUMM\n”Mäand:",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -43265,7 +43265,7 @@
       "lowerFirst" : "м-мàıͅ…ﬁ!五  и;err",
       "name" : false,
       "text" : "м-мàıͅ…ﬁ!五  и;err",
-      "tidy" : "М-мàıͅ…ﬁ!五 и;err",
+      "tidy" : "М-мàıͅ…ﬁ! 五 и; err",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -43300,7 +43300,7 @@
       "lowerFirst" : "2026ß\r\nmhmÖöhм-м",
       "name" : false,
       "text" : "2026ß\r\nmhmÖöhм-м",
-      "tidy" : "2026ß mhmÖöhм-м",
+      "tidy" : "2026ß\nmhmÖöhм-м",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -43319,13 +43319,13 @@
       "cyrillic" : false,
       "ending" : "sentenceEnd",
       "fillers" : {
-        "de" : "ВI um五ume.g.",
-        "en" : "ВI um五ume.g.",
-        "en,de" : "ВI um五ume.g.",
-        "en,ru" : "ВI um五ume.g.",
-        "et,fi" : "ВI um五ume.g.",
-        "fi" : "ВI um五ume.g.",
-        "ru" : "ВI um五ume.g."
+        "de" : "вI um五ume.g.",
+        "en" : "вI um五ume.g.",
+        "en,de" : "вI um五ume.g.",
+        "en,ru" : "вI um五ume.g.",
+        "et,fi" : "вI um五ume.g.",
+        "fi" : "вI um五ume.g.",
+        "ru" : "вI um五ume.g."
       },
       "greek" : false,
       "latin" : false,
@@ -43344,7 +43344,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ЧтоÖöhde",
+      "capitalize" : "чтоÖöhde",
       "close" : "чтоÖöhde",
       "closeEn" : "чтоÖöhde",
       "closeFr" : "чтоÖöhde",
@@ -43365,7 +43365,7 @@
       "lowerFirst" : "чтоÖöhde",
       "name" : false,
       "text" : "чтоÖöhde",
-      "tidy" : "ЧтоÖöhde",
+      "tidy" : "чтоÖöhde",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43406,7 +43406,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "FIHmmmmmчтоé¡um",
+      "capitalize" : "ﬁHmmmmmчтоé¡um",
       "close" : "ﬁHmmmmmчтоé¡um",
       "closeEn" : "ﬁHmmmmmчтоé¡um",
       "closeFr" : "ﬁHmmmmmчтоé¡um",
@@ -43415,19 +43415,19 @@
       "ending" : "midSentence",
       "fillers" : {
         "de" : "ﬁHmmmmmчтоé¡um",
-        "en" : "FIHmmmmmчтоé¡",
+        "en" : "ﬁHmmmmmчтоé¡",
         "en,de" : "ﬁHmmmmmчтоé¡um",
-        "en,ru" : "FIHmmmmmчтоé¡",
-        "et,fi" : "FIHmmmmmчтоé¡",
-        "fi" : "FIHmmmmmчтоé¡",
-        "ru" : "FIHmmmmmчтоé¡"
+        "en,ru" : "ﬁHmmmmmчтоé¡",
+        "et,fi" : "ﬁHmmmmmчтоé¡",
+        "fi" : "ﬁHmmmmmчтоé¡",
+        "ru" : "ﬁHmmmmmчтоé¡"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "ﬁHmmmmmчтоé¡um",
       "name" : false,
       "text" : "ﬁHmmmmmчтоé¡um",
-      "tidy" : "FIHmmmmmчтоé¡um",
+      "tidy" : "ﬁHmmmmmчтоé¡um",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43502,7 +43502,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "GoAhHmmmⒶdeͅ",
+      "capitalize" : "goAhHmmmⒶdeͅ",
       "close" : "goAhHmmmⒶdeͅ",
       "closeEn" : "goAhHmmmⒶdeͅ",
       "closeFr" : "goAhHmmmⒶdeͅ",
@@ -43523,7 +43523,7 @@
       "lowerFirst" : "goAhHmmmⒶdeͅ",
       "name" : false,
       "text" : "goAhHmmmⒶdeͅ",
-      "tidy" : "GoAhHmmmⒶdeͅ",
+      "tidy" : "goAhHmmmⒶdeͅ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43566,7 +43566,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ИhmmhmmthatчтоIммэто👍🏽",
+      "capitalize" : "иhmmhmmthatчтоIммэто👍🏽",
       "close" : "иhmmhmmthatчтоIммэто👍🏽",
       "closeEn" : "иhmmhmmthatчтоIммэто👍🏽",
       "closeFr" : "иhmmhmmthatчтоIммэто👍🏽",
@@ -43587,7 +43587,7 @@
       "lowerFirst" : "иhmmhmmthatчтоIммэто👍🏽",
       "name" : false,
       "text" : "иhmmhmmthatчтоIммэто👍🏽",
-      "tidy" : "ИhmmhmmthatчтоIммэто👍🏽",
+      "tidy" : "иhmmhmmthatчтоIммэто👍🏽",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43596,7 +43596,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "-)The5Erà",
+      "capitalize" : "-)the5Erà",
       "close" : "-)the5Erà",
       "closeEn" : "-)the5Erà",
       "closeFr" : "-)the5Erà",
@@ -43617,7 +43617,7 @@
       "lowerFirst" : "-)the5Erà",
       "name" : false,
       "text" : "-)the5Erà",
-      "tidy" : "-)The5Erà",
+      "tidy" : "-)the5Erà",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43648,7 +43648,7 @@
       "lowerFirst" : "that¡\tıм-м Ahahв\r\n",
       "name" : false,
       "text" : "that¡\tıм-м Ahahв\r\n",
-      "tidy" : "That¡ ıм-м Ahahв",
+      "tidy" : "That¡ ıм-м Ahahв\n",
       "trailing" : false,
       "wordCount" : 3,
       "words" : [
@@ -43713,7 +43713,7 @@
       "lowerFirst" : "«  Ah2026Uh?это",
       "name" : false,
       "text" : "«  Ah2026Uh?это",
-      "tidy" : "« Ah2026Uh?это",
+      "tidy" : "« Ah2026Uh? Это",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43724,7 +43724,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ErrAIetc.iPhoneUmhmmНу",
+      "capitalize" : "errAIetc.iPhoneUmhmmНу",
       "close" : "errAIetc.iPhoneUmhmmНу",
       "closeEn" : "errAIetc.iPhoneUmhmmНу",
       "closeFr" : "errAIetc.iPhoneUmhmmНу",
@@ -43745,7 +43745,7 @@
       "lowerFirst" : "errAIetc.iPhoneUmhmmНу",
       "name" : false,
       "text" : "errAIetc.iPhoneUmhmmНу",
-      "tidy" : "ErrAIetc.iPhoneUmhmmНу",
+      "tidy" : "errAIetc.iPhoneUmhmmНу",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43755,7 +43755,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : " FIumbrellaда²Umum",
+      "capitalize" : " ﬁumbrellaда²Umum",
       "close" : " ﬁumbrellaда²Umum",
       "closeEn" : " ﬁumbrellaда²Umum",
       "closeFr" : " ﬁumbrellaда²Umum",
@@ -43776,7 +43776,7 @@
       "lowerFirst" : " ﬁumbrellaда²Umum",
       "name" : false,
       "text" : " ﬁumbrellaда²Umum",
-      "tidy" : "FIumbrellaда²Umum",
+      "tidy" : "ﬁumbrellaда²Umum",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43816,7 +43816,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "UMMⅫhmm\ndr.wentla]17:00даЭ👍🏽",
+      "capitalize" : "UMMⅫhmm\nDr.wentla]17:00даЭ👍🏽",
       "close" : "UMMⅫhmm\ndr.wentla]17:00даЭ👍🏽",
       "closeEn" : "UMMⅫhmm\ndr.wentla]17:00даЭ👍🏽",
       "closeFr" : "UMMⅫhmm\ndr.wentla]17:00даЭ👍🏽",
@@ -43837,7 +43837,7 @@
       "lowerFirst" : "uMMⅫhmm\ndr.wentla]17:00даЭ👍🏽",
       "name" : false,
       "text" : "UMMⅫhmm\ndr.wentla]17:00даЭ👍🏽",
-      "tidy" : "UMMⅫhmm dr.wentla]17:00даЭ👍🏽",
+      "tidy" : "UMMⅫhmm\nDr.wentla]17:00даЭ👍🏽",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -43902,7 +43902,7 @@
       "lowerFirst" : "…thatähistist istİ,ähthela",
       "name" : false,
       "text" : "…thatähistist istİ,ähthela",
-      "tidy" : "…Thatähistist istİ,ähthela",
+      "tidy" : "…Thatähistist istİ, ähthela",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -43947,7 +43947,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ErrHmmmLondonwent",
+      "capitalize" : "errHmmmLondonwent",
       "close" : "errHmmmLondonwent",
       "closeEn" : "errHmmmLondonwent",
       "closeFr" : "errHmmmLondonwent",
@@ -43968,7 +43968,7 @@
       "lowerFirst" : "errHmmmLondonwent",
       "name" : false,
       "text" : "errHmmmLondonwent",
-      "tidy" : "ErrHmmmLondonwent",
+      "tidy" : "errHmmmLondonwent",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -43977,7 +43977,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : ",ЭмI'mAhThenÖöhßhmm”ist",
+      "capitalize" : ",эмI'mAhThenÖöhßhmm”ist",
       "close" : ",эмI'mAhThenÖöhßhmm”ist",
       "closeEn" : ",эмI'mAhThenÖöhßhmm”ist",
       "closeFr" : ",эмI'mAhThenÖöhßhmm”ist",
@@ -43998,7 +43998,7 @@
       "lowerFirst" : ",эмI'mAhThenÖöhßhmm”ist",
       "name" : false,
       "text" : ",эмI'mAhThenÖöhßhmm”ist",
-      "tidy" : ",ЭмI'mAhThenÖöhßhmm”ist",
+      "tidy" : ", эмI'mAhThenÖöhßhmm”ist",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -44072,7 +44072,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÄhmUh²Э",
+      "capitalize" : "ähmUh²Э",
       "close" : "ähmUh²Э",
       "closeEn" : "ähmUh²Э",
       "closeFr" : "ähmUh²Э",
@@ -44093,7 +44093,7 @@
       "lowerFirst" : "ähmUh²Э",
       "name" : false,
       "text" : "ähmUh²Э",
-      "tidy" : "ÄhmUh²Э",
+      "tidy" : "ähmUh²Э",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -44159,7 +44159,7 @@
       "lowerFirst" : ",I'mм-мumwe?¿mhmäh",
       "name" : false,
       "text" : ",I'mм-мumwe?¿mhmäh",
-      "tidy" : ",I'mм-мumwe?¿mhmäh",
+      "tidy" : ", I'mм-мumwe?¿mhmäh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -44171,7 +44171,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "SSAh’'¿Mr.mhmandetc.Σ‘э-э",
+      "capitalize" : "ßAh’'¿Mr.mhmandetc.Σ‘э-э",
       "close" : "ßAh’'¿Mr.mhmandetc.Σ‘э-э",
       "closeEn" : "ßAh’'¿Mr.mhmandetc.Σ‘э-э",
       "closeFr" : "ßAh’'¿Mr.mhmandetc.Σ‘э-э",
@@ -44192,7 +44192,7 @@
       "lowerFirst" : "ßAh’'¿Mr.mhmandetc.Σ‘э-э",
       "name" : false,
       "text" : "ßAh’'¿Mr.mhmandetc.Σ‘э-э",
-      "tidy" : "SSAh’'¿Mr.mhmandetc.Σ‘э-э",
+      "tidy" : "ßAh’'¿Mr.mhmandetc.Σ‘э-э",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -44272,7 +44272,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÖöHmmmUMM17:00\"that",
+      "capitalize" : "ööHmmmUMM17:00\"that",
       "close" : "ööHmmmUMM17:00\"that",
       "closeEn" : "ööHmmmUMM17:00\"that",
       "closeFr" : "ööHmmmUMM17:00\"that",
@@ -44293,7 +44293,7 @@
       "lowerFirst" : "ööHmmmUMM17:00\"that",
       "name" : false,
       "text" : "ööHmmmUMM17:00\"that",
-      "tidy" : "ÖöHmmmUMM17:00\"that",
+      "tidy" : "ööHmmmUMM17:00\"that",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -44427,7 +44427,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "FI\nweͅ",
+      "capitalize" : "FI\nWeͅ",
       "close" : "ﬁ\nweͅ",
       "closeEn" : "ﬁ\nweͅ",
       "closeFr" : "ﬁ\nweͅ",
@@ -44448,7 +44448,7 @@
       "lowerFirst" : "ﬁ\nweͅ",
       "name" : false,
       "text" : "ﬁ\nweͅ",
-      "tidy" : "FI weͅ",
+      "tidy" : "FI\nWeͅ",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -44458,7 +44458,7 @@
     },
     {
       "canLower" : true,
-      "capitalize" : "Ⅻ\nı и«weööⒶͅ(",
+      "capitalize" : "Ⅻ\nI и«weööⒶͅ(",
       "close" : "Ⅻ\nı и«weööⒶͅ(",
       "closeEn" : "Ⅻ\nı и«weööⒶͅ(",
       "closeFr" : "Ⅻ\nı и«weööⒶͅ(",
@@ -44479,7 +44479,7 @@
       "lowerFirst" : "ⅻ\nı и«weööⒶͅ(",
       "name" : false,
       "text" : "Ⅻ\nı и«weööⒶͅ(",
-      "tidy" : "Ⅻ ı и«weööⒶͅ(",
+      "tidy" : "Ⅻ\nI и«weööⒶͅ(",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -44606,7 +44606,7 @@
       "lowerFirst" : " \r\nиß¿ahhdeэм",
       "name" : false,
       "text" : " \r\nиß¿ahhdeэм",
-      "tidy" : "Иß¿ahhdeэм",
+      "tidy" : "\nИß¿ahhdeэм",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -44648,7 +44648,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ToI'mumAnnamm\r\nм-м",
+      "capitalize" : "toI'mumAnnamm\r\nм-м",
       "close" : "toI'mumAnnamm\r\nм-м",
       "closeEn" : "toI'mumAnnamm\r\nм-м",
       "closeFr" : "toI'mumAnnamm\r\nм-м",
@@ -44659,17 +44659,17 @@
         "de" : "toI'mumAnnamm\r\nм-м",
         "en" : "toI'mumAnnamm\r\nм-м",
         "en,de" : "toI'mumAnnamm\r\nм-м",
-        "en,ru" : "ToI'mumAnnamm",
+        "en,ru" : "toI'mumAnnamm",
         "et,fi" : "toI'mumAnnamm\r\nм-м",
         "fi" : "toI'mumAnnamm\r\nм-м",
-        "ru" : "ToI'mumAnnamm"
+        "ru" : "toI'mumAnnamm"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "toI'mumAnnamm\r\nм-м",
       "name" : false,
       "text" : "toI'mumAnnamm\r\nм-м",
-      "tidy" : "ToI'mumAnnamm м-м",
+      "tidy" : "toI'mumAnnamm\nМ-м",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -44702,7 +44702,7 @@
       "lowerFirst" : "mäм-м -ErßHmmm\r\n¿ ",
       "name" : false,
       "text" : "mäм-м -ErßHmmm\r\n¿ ",
-      "tidy" : "Mäм-м -ErßHmmm ¿",
+      "tidy" : "Mäм-м -ErßHmmm\n¿",
       "trailing" : false,
       "wordCount" : 2,
       "words" : [
@@ -44713,7 +44713,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "WeⒶà2026:вthat",
+      "capitalize" : "weⒶà2026:вthat",
       "close" : "weⒶà2026:вthat",
       "closeEn" : "weⒶà2026:вthat",
       "closeFr" : "weⒶà2026:вthat",
@@ -44734,7 +44734,7 @@
       "lowerFirst" : "weⒶà2026:вthat",
       "name" : false,
       "text" : "weⒶà2026:вthat",
-      "tidy" : "WeⒶà2026:вthat",
+      "tidy" : "weⒶà2026:вthat",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -44806,7 +44806,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "Gogo¿ᾳ.:Hmmmah(,\nwe",
+      "capitalize" : "Gogo¿ᾳ.:Hmmmah(,\nWe",
       "close" : "gogo¿ᾳ.:Hmmmah(,\nwe",
       "closeEn" : "gogo¿ᾳ.:Hmmmah(,\nwe",
       "closeFr" : "gogo¿ᾳ.:Hmmmah(,\nwe",
@@ -44827,7 +44827,7 @@
       "lowerFirst" : "gogo¿ᾳ.:Hmmmah(,\nwe",
       "name" : false,
       "text" : "gogo¿ᾳ.:Hmmmah(,\nwe",
-      "tidy" : "Gogo¿ᾳ.:Hmmmah(, we",
+      "tidy" : "Gogo¿ᾳ.:Hmmmah(,\nWe",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -44890,7 +44890,7 @@
       "lowerFirst" : "mm-etc..  um( ",
       "name" : false,
       "text" : "mm-etc..  um( ",
-      "tidy" : "Mm-etc.. Um(",
+      "tidy" : "Mm-etc. Um(",
       "trailing" : false,
       "wordCount" : 2,
       "words" : [
@@ -44922,7 +44922,7 @@
       "lowerFirst" : "umbrella五(!Anna-5uh“",
       "name" : false,
       "text" : "umbrella五(!Anna-5uh“",
-      "tidy" : "Umbrella五(!Anna-5uh“",
+      "tidy" : "Umbrella五(! Anna-5uh“",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -44954,7 +44954,7 @@
       "lowerFirst" : " go5,ähmuhͅﬁhmmımmthat",
       "name" : false,
       "text" : " go5,ähmuhͅﬁhmmımmthat",
-      "tidy" : "Go5,ähmuhͅﬁhmmımmthat",
+      "tidy" : "Go5, ähmuhͅﬁhmmımmthat",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -45057,7 +45057,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "IAnna…mäэмÖöhàΣ",
+      "capitalize" : "ıAnna…mäэмÖöhàΣ",
       "close" : "ıAnna…mäэмÖöhàΣ",
       "closeEn" : "ıAnna…mäэмÖöhàΣ",
       "closeFr" : "ıAnna…mäэмÖöhàΣ",
@@ -45078,7 +45078,7 @@
       "lowerFirst" : "ıAnna…mäэмÖöhàΣ",
       "name" : false,
       "text" : "ıAnna…mäэмÖöhàΣ",
-      "tidy" : "IAnna…mäэмÖöhàΣ",
+      "tidy" : "ıAnna…mäэмÖöhàΣ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -45109,7 +45109,7 @@
       "lowerFirst" : "«Ah¡!ah¡Σööistdr.mhm«",
       "name" : false,
       "text" : "«Ah¡!ah¡Σööistdr.mhm«",
-      "tidy" : "«Ah¡!ah¡Σööistdr.mhm«",
+      "tidy" : "«Ah¡! Ah¡Σööistdr.mhm«",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -45121,7 +45121,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ИдаEr!”tomäMr. Etc.to",
+      "capitalize" : "идаEr!”tomäMr. Etc.to",
       "close" : "идаEr!”tomäMr. etc.to",
       "closeEn" : "идаEr!”tomäMr. etc.to",
       "closeFr" : "идаEr!”tomäMr. etc.to",
@@ -45142,7 +45142,7 @@
       "lowerFirst" : "идаEr!”tomäMr. etc.to",
       "name" : false,
       "text" : "идаEr!”tomäMr. etc.to",
-      "tidy" : "ИдаEr!”tomäMr. Etc.to",
+      "tidy" : "идаEr!”tomäMr. Etc.to",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -45367,7 +45367,7 @@
       "lowerFirst" : "?mä‘ :",
       "name" : false,
       "text" : "?mä‘ :",
-      "tidy" : "?Mä‘:",
+      "tidy" : "? Mä‘:",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -45376,7 +45376,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ΑΙİвErMr.e.g.]²öötheerm",
+      "capitalize" : "ᾳİвErMr.e.g.]²öötheerm",
       "close" : "ᾳİвErMr.e.g.]²öötheerm",
       "closeEn" : "ᾳİвErMr.e.g.]²öötheerm",
       "closeFr" : "ᾳİвErMr.e.g.]²öötheerm",
@@ -45397,7 +45397,7 @@
       "lowerFirst" : "ᾳİвErMr.e.g.]²öötheerm",
       "name" : false,
       "text" : "ᾳİвErMr.e.g.]²öötheerm",
-      "tidy" : "ΑΙİвErMr.e.g.]²öötheerm",
+      "tidy" : "ᾳİвErMr.e.g.]²öötheerm",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -45460,7 +45460,7 @@
       "lowerFirst" : "hmm»umAIEr 👍🏽?UMM",
       "name" : false,
       "text" : "hmm»umAIEr 👍🏽?UMM",
-      "tidy" : "Hmm»umAIEr 👍🏽?UMM",
+      "tidy" : "Hmm»umAIEr 👍🏽? UMM",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -45555,7 +45555,7 @@
       "lowerFirst" : ":[\t五’AnnaΣde ",
       "name" : false,
       "text" : ":[\t五’AnnaΣde ",
-      "tidy" : ":[ 五’AnnaΣde",
+      "tidy" : ":[五’AnnaΣde",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -45598,7 +45598,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "UhMr.‘;the",
+      "capitalize" : "uhMr.‘;the",
       "close" : "uhMr.‘;the",
       "closeEn" : "uhMr.‘;the",
       "closeFr" : "uhMr.‘;the",
@@ -45619,7 +45619,7 @@
       "lowerFirst" : "uhMr.‘;the",
       "name" : false,
       "text" : "uhMr.‘;the",
-      "tidy" : "UhMr.‘;the",
+      "tidy" : "uhMr.‘; the",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -45650,7 +45650,7 @@
       "lowerFirst" : "ͅ.«istﬁmm\r\n! ",
       "name" : false,
       "text" : "ͅ.«istﬁmm\r\n! ",
-      "tidy" : "Ι.«istﬁmm!",
+      "tidy" : "Ι.«istﬁmm\n!",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -45721,7 +45721,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "HmmßweähⒶ …¿AI",
+      "capitalize" : "hmmßweähⒶ …¿AI",
       "close" : "hmmßweähⒶ …¿AI",
       "closeEn" : "hmmßweähⒶ …¿AI",
       "closeFr" : "hmmßweähⒶ …¿AI",
@@ -45742,7 +45742,7 @@
       "lowerFirst" : "hmmßweähⒶ …¿AI",
       "name" : false,
       "text" : "hmmßweähⒶ …¿AI",
-      "tidy" : "HmmßweähⒶ …¿AI",
+      "tidy" : "hmmßweähⒶ …¿AI",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -45773,7 +45773,7 @@
       "lowerFirst" : "в²\n;-)5theэтоwentAnna",
       "name" : false,
       "text" : "в²\n;-)5theэтоwentAnna",
-      "tidy" : "В²;-)5theэтоwentAnna",
+      "tidy" : "В²\n;-)5theэтоwentAnna",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -45804,7 +45804,7 @@
       "lowerFirst" : ";erm17:00àthewewent",
       "name" : false,
       "text" : ";erm17:00àthewewent",
-      "tidy" : ";Erm17:00àthewewent",
+      "tidy" : "; Erm17:00àthewewent",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -45869,7 +45869,7 @@
       "lowerFirst" : ")Нуmhm\nᾳвЭ",
       "name" : false,
       "text" : ")Нуmhm\nᾳвЭ",
-      "tidy" : ")Нуmhm ᾳвЭ",
+      "tidy" : ")Нуmhm\nᾳвЭ",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -45974,7 +45974,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ǄıumbrellawentиНу",
+      "capitalize" : "ǅıumbrellawentиНу",
       "close" : "ǅıumbrellawentиНу",
       "closeEn" : "ǅıumbrellawentиНу",
       "closeFr" : "ǅıumbrellawentиНу",
@@ -45995,7 +45995,7 @@
       "lowerFirst" : "ǆıumbrellawentиНу",
       "name" : false,
       "text" : "ǅıumbrellawentиНу",
-      "tidy" : "ǄıumbrellawentиНу",
+      "tidy" : "ǅıumbrellawentиНу",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -46064,7 +46064,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ВǅEr\"mhmsoᾳ",
+      "capitalize" : "вǅEr\"mhmsoᾳ",
       "close" : "вǅEr\"mhmsoᾳ",
       "closeEn" : "вǅEr\"mhmsoᾳ",
       "closeFr" : "вǅEr\"mhmsoᾳ",
@@ -46085,7 +46085,7 @@
       "lowerFirst" : "вǅEr\"mhmsoᾳ",
       "name" : false,
       "text" : "вǅEr\"mhmsoᾳ",
-      "tidy" : "ВǅEr\"mhmsoᾳ",
+      "tidy" : "вǅEr\"mhmsoᾳ",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -46127,7 +46127,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ЭтоiPhoneНуtheǅ\n²и",
+      "capitalize" : "этоiPhoneНуtheǅ\n²и",
       "close" : "этоiPhoneНуtheǅ\n²и",
       "closeEn" : "этоiPhoneНуtheǅ\n²и",
       "closeFr" : "этоiPhoneНуtheǅ\n²и",
@@ -46148,7 +46148,7 @@
       "lowerFirst" : "этоiPhoneНуtheǅ\n²и",
       "name" : false,
       "text" : "этоiPhoneНуtheǅ\n²и",
-      "tidy" : "ЭтоiPhoneНуtheǅ ²и",
+      "tidy" : "этоiPhoneНуtheǅ\n²и",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -46179,7 +46179,7 @@
       "lowerFirst" : "'à?soчтоà’\r\nerr",
       "name" : false,
       "text" : "'à?soчтоà’\r\nerr",
-      "tidy" : "'À?soчтоà’ err",
+      "tidy" : "'À? Soчтоà’\nErr",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -46220,7 +46220,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ЭмmäAhthat)]",
+      "capitalize" : "эмmäAhthat)]",
       "close" : "эмmäAhthat)]",
       "closeEn" : "эмmäAhthat)]",
       "closeFr" : "эмmäAhthat)]",
@@ -46241,7 +46241,7 @@
       "lowerFirst" : "эмmäAhthat)]",
       "name" : false,
       "text" : "эмmäAhthat)]",
-      "tidy" : "ЭмmäAhthat)]",
+      "tidy" : "эмmäAhthat)]",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -46271,7 +46271,7 @@
       "lowerFirst" : "👍🏽’?ıtoвчтоmhm;)Uhwent",
       "name" : false,
       "text" : "👍🏽’?ıtoвчтоmhm;)Uhwent",
-      "tidy" : "👍🏽’?Itoвчтоmhm;)Uhwent",
+      "tidy" : "👍🏽’? Itoвчтоmhm;)Uhwent",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -46393,7 +46393,7 @@
       "lowerFirst" : "err»so[ laerré»)Hmmm",
       "name" : false,
       "text" : "err»so[ laerré»)Hmmm",
-      "tidy" : "Err»so[ laerré»)Hmmm",
+      "tidy" : "Err»so[laerré»)Hmmm",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -46457,7 +46457,7 @@
       "lowerFirst" : "ⅻ\"¿Uhhmm²ıİ\n",
       "name" : false,
       "text" : "Ⅻ\"¿Uhhmm²ıİ\n",
-      "tidy" : "Ⅻ\"¿Uhhmm²ıİ",
+      "tidy" : "Ⅻ\"¿Uhhmm²ıİ\n",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -46528,7 +46528,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "[)ДаiPhoneНу",
+      "capitalize" : "[)даiPhoneНу",
       "close" : "[)даiPhoneНу",
       "closeEn" : "[)даiPhoneНу",
       "closeFr" : "[)даiPhoneНу",
@@ -46549,7 +46549,7 @@
       "lowerFirst" : "[)даiPhoneНу",
       "name" : false,
       "text" : "[)даiPhoneНу",
-      "tidy" : "[)ДаiPhoneНу",
+      "tidy" : "[)даiPhoneНу",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -46579,7 +46579,7 @@
       "lowerFirst" : "\n¡’Umist¡",
       "name" : false,
       "text" : "\n¡’Umist¡",
-      "tidy" : "¡’Umist¡",
+      "tidy" : "\n¡’Umist¡",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -46588,7 +46588,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "\t‘Uh\nэмde‘Annaм-м‘",
+      "capitalize" : "\t‘Uh\nЭмde‘Annaм-м‘",
       "close" : "\t‘uh\nэмde‘Annaм-м‘",
       "closeEn" : "\t‘uh\nэмde‘Annaм-м‘",
       "closeFr" : "\t‘uh\nэмde‘Annaм-м‘",
@@ -46609,7 +46609,7 @@
       "lowerFirst" : "\t‘uh\nэмde‘Annaм-м‘",
       "name" : false,
       "text" : "\t‘uh\nэмde‘Annaм-м‘",
-      "tidy" : "‘Uh эмde‘Annaм-м‘",
+      "tidy" : "‘Uh\nЭмde‘Annaм-м‘",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -46621,7 +46621,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ErThen ““  mhmerUmum“",
+      "capitalize" : "erThen ““  mhmerUmum“",
       "close" : "erThen ““  mhmerUmum“",
       "closeEn" : "erThen ““  mhmerUmum“",
       "closeFr" : "erThen ““  mhmerUmum“",
@@ -46642,7 +46642,7 @@
       "lowerFirst" : "erThen ““  mhmerUmum“",
       "name" : false,
       "text" : "erThen ““  mhmerUmum“",
-      "tidy" : "ErThen ““ mhmerUmum“",
+      "tidy" : "erThen ““mhmerUmum“",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -46704,7 +46704,7 @@
       "lowerFirst" : "sodr.это’Mr.Э went,м-мe.g.ah",
       "name" : false,
       "text" : "sodr.это’Mr.Э went,м-мe.g.ah",
-      "tidy" : "Sodr.это’Mr.Э went,м-мe.g.ah",
+      "tidy" : "Sodr.это’Mr.Э went, м-мe.g.ah",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -46783,7 +46783,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : " Эмİ²mm",
+      "capitalize" : " эмİ²mm",
       "close" : " эмİ²mm",
       "closeEn" : " эмİ²mm",
       "closeFr" : " эмİ²mm",
@@ -46804,7 +46804,7 @@
       "lowerFirst" : " эмİ²mm",
       "name" : false,
       "text" : " эмİ²mm",
-      "tidy" : "Эмİ²mm",
+      "tidy" : "эмİ²mm",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -46866,7 +46866,7 @@
       "lowerFirst" : "\nEr\twent\nчтоUMM",
       "name" : false,
       "text" : "\nEr\twent\nчтоUMM",
-      "tidy" : "Er went чтоUMM",
+      "tidy" : "\nEr went\nчтоUMM",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -46931,7 +46931,7 @@
       "lowerFirst" : "dr.Uhthat\r\n”e.g.Thenist:ähAImm",
       "name" : false,
       "text" : "dr.Uhthat\r\n”e.g.Thenist:ähAImm",
-      "tidy" : "Dr.Uhthat ”e.g.Thenist:ähAImm",
+      "tidy" : "Dr.Uhthat\n”E.g.Thenist:ähAImm",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -46996,7 +46996,7 @@
       "lowerFirst" : "!да.[«AI\"hmm",
       "name" : false,
       "text" : "!да.[«AI\"hmm",
-      "tidy" : "!Да.[«AI\"hmm",
+      "tidy" : "! Да.[«AI\"hmm",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -47134,7 +47134,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "UmbrellaI'm  ͅ",
+      "capitalize" : "umbrellaI'm  ͅ",
       "close" : "umbrellaI'm  ͅ",
       "closeEn" : "umbrellaI'm  ͅ",
       "closeFr" : "umbrellaI'm  ͅ",
@@ -47155,7 +47155,7 @@
       "lowerFirst" : "umbrellaI'm  ͅ",
       "name" : false,
       "text" : "umbrellaI'm  ͅ",
-      "tidy" : "UmbrellaI'm ͅ",
+      "tidy" : "umbrellaI'm ͅ",
       "trailing" : false,
       "wordCount" : 1,
       "words" : [
@@ -47348,7 +47348,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ЭтоiPhone.um:ThenﬁᾳÖöh",
+      "capitalize" : "этоiPhone.um:ThenﬁᾳÖöh",
       "close" : "этоiPhone.um:ThenﬁᾳÖöh",
       "closeEn" : "этоiPhone.um:ThenﬁᾳÖöh",
       "closeFr" : "этоiPhone.um:ThenﬁᾳÖöh",
@@ -47357,19 +47357,19 @@
       "ending" : "midSentence",
       "fillers" : {
         "de" : "этоiPhone.um:ThenﬁᾳÖöh",
-        "en" : "ЭтоiPhone.:ThenﬁᾳÖöh",
+        "en" : "этоiPhone.:ThenﬁᾳÖöh",
         "en,de" : "этоiPhone.um:ThenﬁᾳÖöh",
-        "en,ru" : "ЭтоiPhone.:ThenﬁᾳÖöh",
-        "et,fi" : "ЭтоiPhone.:ThenﬁᾳÖöh",
-        "fi" : "ЭтоiPhone.:ThenﬁᾳÖöh",
-        "ru" : "ЭтоiPhone.:ThenﬁᾳÖöh"
+        "en,ru" : "этоiPhone.:ThenﬁᾳÖöh",
+        "et,fi" : "этоiPhone.:ThenﬁᾳÖöh",
+        "fi" : "этоiPhone.:ThenﬁᾳÖöh",
+        "ru" : "этоiPhone.:ThenﬁᾳÖöh"
       },
       "greek" : false,
       "latin" : false,
       "lowerFirst" : "этоiPhone.um:ThenﬁᾳÖöh",
       "name" : false,
       "text" : "этоiPhone.um:ThenﬁᾳÖöh",
-      "tidy" : "ЭтоiPhone.um:ThenﬁᾳÖöh",
+      "tidy" : "этоiPhone.um:ThenﬁᾳÖöh",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -47431,7 +47431,7 @@
       "lowerFirst" : "²\r\n…toErAhэмЭHmmm«",
       "name" : false,
       "text" : "²\r\n…toErAhэмЭHmmm«",
-      "tidy" : "² …toErAhэмЭHmmm«",
+      "tidy" : "²\n…toErAhэмЭHmmm«",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -47470,7 +47470,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ErUMMgoв¡äh\r\nчтоThenhmmAnna",
+      "capitalize" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
       "close" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
       "closeEn" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
       "closeFr" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
@@ -47478,9 +47478,9 @@
       "cyrillic" : false,
       "ending" : "midSentence",
       "fillers" : {
-        "de" : "ErUMMgoв¡\r\nчтоThenhmmAnna",
+        "de" : "erUMMgoв¡\r\nчтоThenhmmAnna",
         "en" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
-        "en,de" : "ErUMMgoв¡\r\nчтоThenhmmAnna",
+        "en,de" : "erUMMgoв¡\r\nчтоThenhmmAnna",
         "en,ru" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
         "et,fi" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
         "fi" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
@@ -47491,7 +47491,7 @@
       "lowerFirst" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
       "name" : false,
       "text" : "erUMMgoв¡äh\r\nчтоThenhmmAnna",
-      "tidy" : "ErUMMgoв¡äh чтоThenhmmAnna",
+      "tidy" : "erUMMgoв¡äh\nчтоThenhmmAnna",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -47625,7 +47625,7 @@
     },
     {
       "canLower" : true,
-      "capitalize" : "Thenǅum[«\r\nIwent\nto:ı",
+      "capitalize" : "Thenǅum[«\r\nIwent\nTo:ı",
       "close" : "Thenǅum[«\r\nIwent\nto:ı",
       "closeEn" : "Thenǅum[«\r\nIwent\nto:ı",
       "closeFr" : "Thenǅum[«\r\nIwent\nto:ı",
@@ -47646,7 +47646,7 @@
       "lowerFirst" : "thenǅum[«\r\nIwent\nto:ı",
       "name" : false,
       "text" : "Thenǅum[«\r\nIwent\nto:ı",
-      "tidy" : "Thenǅum[« Iwent to:ı",
+      "tidy" : "Thenǅum[«\nIwent\nTo:ı",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [
@@ -47658,7 +47658,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ЧтоistdeerrdeÖöhLondonah'é",
+      "capitalize" : "чтоistdeerrdeÖöhLondonah'é",
       "close" : "чтоistdeerrdeÖöhLondonah'é",
       "closeEn" : "чтоistdeerrdeÖöhLondonah'é",
       "closeFr" : "чтоistdeerrdeÖöhLondonah'é",
@@ -47679,7 +47679,7 @@
       "lowerFirst" : "чтоistdeerrdeÖöhLondonah'é",
       "name" : false,
       "text" : "чтоistdeerrdeÖöhLondonah'é",
-      "tidy" : "ЧтоistdeerrdeÖöhLondonah'é",
+      "tidy" : "чтоistdeerrdeÖöhLondonah'é",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -47710,7 +47710,7 @@
       "lowerFirst" : ",Σи  Erм-м ",
       "name" : false,
       "text" : ",Σи  Erм-м ",
-      "tidy" : ",Σи Erм-м",
+      "tidy" : ", Σи Erм-м",
       "trailing" : false,
       "wordCount" : 2,
       "words" : [
@@ -47730,12 +47730,12 @@
       "ending" : "midSentence",
       "fillers" : {
         "de" : "Er¡этоͅ2026ähmmhmahweΣwe",
-        "en" : "¡Этоͅ2026ähmmhmahweΣwe",
+        "en" : "¡этоͅ2026ähmmhmahweΣwe",
         "en,de" : "Er¡этоͅ2026ähmmhmahweΣwe",
-        "en,ru" : "¡Этоͅ2026ähmmhmahweΣwe",
-        "et,fi" : "¡Этоͅ2026ähmmhmahweΣwe",
-        "fi" : "¡Этоͅ2026ähmmhmahweΣwe",
-        "ru" : "¡Этоͅ2026ähmmhmahweΣwe"
+        "en,ru" : "¡этоͅ2026ähmmhmahweΣwe",
+        "et,fi" : "¡этоͅ2026ähmmhmahweΣwe",
+        "fi" : "¡этоͅ2026ähmmhmahweΣwe",
+        "ru" : "¡этоͅ2026ähmmhmahweΣwe"
       },
       "greek" : false,
       "latin" : false,
@@ -47774,7 +47774,7 @@
       "lowerFirst" : "\nI'mUMM -НуEr",
       "name" : false,
       "text" : "\nI'mUMM -НуEr",
-      "tidy" : "I'mUMM -НуEr",
+      "tidy" : "\nI'mUMM -НуEr",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -47869,7 +47869,7 @@
       "lowerFirst" : "dr.“iPhone\r\nİetc.Uhermhmmerm?",
       "name" : false,
       "text" : "dr.“iPhone\r\nİetc.Uhermhmmerm?",
-      "tidy" : "Dr.“iPhone İetc.Uhermhmmerm?",
+      "tidy" : "Dr.“iPhone\nİetc.Uhermhmmerm?",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -48070,7 +48070,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "«WentHmmm,Erчтоᾳ э-эимм",
+      "capitalize" : "«wentHmmm,Erчтоᾳ э-эимм",
       "close" : "«wentHmmm,Erчтоᾳ э-эимм",
       "closeEn" : "«wentHmmm,Erчтоᾳ э-эимм",
       "closeFr" : "«wentHmmm,Erчтоᾳ э-эимм",
@@ -48091,7 +48091,7 @@
       "lowerFirst" : "«wentHmmm,Erчтоᾳ э-эимм",
       "name" : false,
       "text" : "«wentHmmm,Erчтоᾳ э-эимм",
-      "tidy" : "«WentHmmm,Erчтоᾳ э-эимм",
+      "tidy" : "«wentHmmm, Erчтоᾳ э-эимм",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -48137,7 +48137,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "ÖöıI'mчтоmä5эмм-м",
+      "capitalize" : "ööıI'mчтоmä5эмм-м",
       "close" : "ööıI'mчтоmä5эмм-м",
       "closeEn" : "ööıI'mчтоmä5эмм-м",
       "closeFr" : "ööıI'mчтоmä5эмм-м",
@@ -48158,7 +48158,7 @@
       "lowerFirst" : "ööıI'mчтоmä5эмм-м",
       "name" : false,
       "text" : "ööıI'mчтоmä5эмм-м",
-      "tidy" : "ÖöıI'mчтоmä5эмм-м",
+      "tidy" : "ööıI'mчтоmä5эмм-м",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -48202,7 +48202,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "MhmiPhoneм-мdr.Londonde!",
+      "capitalize" : "mhmiPhoneм-мdr.Londonde!",
       "close" : "mhmiPhoneм-мdr.Londonde!",
       "closeEn" : "mhmiPhoneм-мdr.Londonde!",
       "closeFr" : "mhmiPhoneм-мdr.Londonde!",
@@ -48223,7 +48223,7 @@
       "lowerFirst" : "mhmiPhoneм-мdr.Londonde!",
       "name" : false,
       "text" : "mhmiPhoneм-мdr.Londonde!",
-      "tidy" : "MhmiPhoneм-мdr.Londonde!",
+      "tidy" : "mhmiPhoneм-мdr.Londonde!",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -48255,7 +48255,7 @@
       "lowerFirst" : "…AIᾳla2026\r\nmhm",
       "name" : false,
       "text" : "…AIᾳla2026\r\nmhm",
-      "tidy" : "…AIᾳla2026 mhm",
+      "tidy" : "…AIᾳla2026\nMhm",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -48412,7 +48412,7 @@
       "lowerFirst" : "‘\r\n(hmmähm‘даHmmm¿”go",
       "name" : false,
       "text" : "‘\r\n(hmmähm‘даHmmm¿”go",
-      "tidy" : "‘ (Hmmähm‘даHmmm¿”go",
+      "tidy" : "‘\n(Hmmähm‘даHmmm¿”go",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -48444,7 +48444,7 @@
       "lowerFirst" : "dr.[weэмэм\nAnnaÖöh,àist.",
       "name" : false,
       "text" : "dr.[weэмэм\nAnnaÖöh,àist.",
-      "tidy" : "Dr.[weэмэм AnnaÖöh,àist.",
+      "tidy" : "Dr.[weэмэм\nAnnaÖöh, àist.",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -48569,7 +48569,7 @@
       "lowerFirst" : ";ıмм ¿theвǅİ:",
       "name" : false,
       "text" : ";ıмм ¿theвǅİ:",
-      "tidy" : ";Iмм ¿theвǅİ:",
+      "tidy" : "; Iмм ¿theвǅİ:",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -48632,7 +48632,7 @@
       "lowerFirst" : "\nThenetc.»umbrellaНуда",
       "name" : false,
       "text" : "\nThenetc.»umbrellaНуда",
-      "tidy" : "Thenetc.»umbrellaНуда",
+      "tidy" : "\nThenetc.»umbrellaНуда",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -48642,7 +48642,7 @@
     },
     {
       "canLower" : false,
-      "capitalize" : "UhͅэмÖöhэмм-м",
+      "capitalize" : "uhͅэмÖöhэмм-м",
       "close" : "uhͅэмÖöhэмм-м",
       "closeEn" : "uhͅэмÖöhэмм-м",
       "closeFr" : "uhͅэмÖöhэмм-м",
@@ -48663,7 +48663,7 @@
       "lowerFirst" : "uhͅэмÖöhэмм-м",
       "name" : false,
       "text" : "uhͅэмÖöhэмм-м",
-      "tidy" : "UhͅэмÖöhэмм-м",
+      "tidy" : "uhͅэмÖöhэмм-м",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -48724,7 +48724,7 @@
       "lowerFirst" : "(¡Erist\nΣᾳ”",
       "name" : false,
       "text" : "(¡Erist\nΣᾳ”",
-      "tidy" : "(¡Erist Σᾳ”",
+      "tidy" : "(¡Erist\nΣᾳ”",
       "trailing" : true,
       "wordCount" : 2,
       "words" : [
@@ -48755,7 +48755,7 @@
       "lowerFirst" : "à\r\nНуgoэ-эähAh !Ⅻ ",
       "name" : false,
       "text" : "à\r\nНуgoэ-эähAh !Ⅻ ",
-      "tidy" : "À Нуgoэ-эähAh!Ⅻ",
+      "tidy" : "À\nНуgoэ-эähAh !Ⅻ",
       "trailing" : false,
       "wordCount" : 3,
       "words" : [
@@ -48787,7 +48787,7 @@
       "lowerFirst" : "i̇LondonHmmmßàͅ,go",
       "name" : false,
       "text" : "İLondonHmmmßàͅ,go",
-      "tidy" : "İLondonHmmmßàͅ,go",
+      "tidy" : "İLondonHmmmßàͅ, go",
       "trailing" : true,
       "wordCount" : 1,
       "words" : [
@@ -48911,7 +48911,7 @@
       "lowerFirst" : "uh\r\nUm umum",
       "name" : false,
       "text" : "uh\r\nUm umum",
-      "tidy" : "Uh Um umum",
+      "tidy" : "Uh\nUm umum",
       "trailing" : true,
       "wordCount" : 3,
       "words" : [

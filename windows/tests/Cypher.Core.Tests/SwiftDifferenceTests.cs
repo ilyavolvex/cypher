@@ -109,6 +109,10 @@ public class SwiftDifferenceTests
         Assert.Equal("στην Οδός", Replacements.Apply("στην οδός", [new DictionaryEntry("Οδός", "ΟΔΌΣ")]));
         // Deseret (outside the BMP) has case; .NET folds no surrogate pair.
         Assert.Equal("\U00010428x", Replacements.Apply("\U00010400X", [new DictionaryEntry("\U00010428x", "\U00010400X")]));
+        // The same folding in a case-insensitive backreference: ICU's "\1" finds "ς" after "σ"
+        // (answers from the compiled Swift Stutters).
+        Assert.Equal("\u03A3 test", Stutters.Remove("\u03A3 \u03C3 \u03C2 test", En));
+        Assert.Equal("\u03A3\u0391\u03A3 plan", Stutters.Remove("\u03A3\u0391\u03A3 \u03C3\u03B1\u03C2 plan", En));
     }
 
     [Fact]

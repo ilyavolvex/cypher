@@ -283,21 +283,34 @@ public actor Transcriber {
         return try await manager.transcribe(samples, decoderState: &state, language: language)
     }
 
-    /// Sets the words to boost. Each entry's written form is the term and its heard form an alias.
-    /// The CTC model is fetched on first use; an empty list turns boosting off.
-    public func setBoostedWords(_ entries: [DictionaryEntry]) async {
-        let terms = entries.compactMap { entry -> CustomVocabularyTerm? in
+    /// The boosting terms for the dictionary: each written form of 3 or more characters, with its
+    /// heard aliases.
+    static func vocabulary(for entries: [DictionaryEntry]) -> [CustomVocabularyTerm] {
+        entries.compactMap { entry -> CustomVocabularyTerm? in
             let written = entry.written.trimmingCharacters(in: .whitespacesAndNewlines)
             guard written.count >= 3 else { return nil }
-            let heard = entry.heard.trimmingCharacters(in: .whitespacesAndNewlines)
-            return CustomVocabularyTerm(text: written, aliases: heard.isEmpty ? nil : [heard])
+            let aliases = entry.heardAliases
+            return CustomVocabularyTerm(text: written, aliases: aliases.isEmpty ? nil : aliases)
         }
-        guard terms.map(\.text) != boostedTerms.map(\.text) || terms.map(\.aliases) != boostedTerms.map(\.aliases) else { return }
+    }
+
+    /// Terms and aliases both count: a changed alias alone must rebuild the session.
+    static func sameVocabulary(_ a: [CustomVocabularyTerm], _ b: [CustomVocabularyTerm]) -> Bool {
+        a.map(\.text) == b.map(\.text) && a.map(\.aliases) == b.map(\.aliases)
+    }
+
+    /// Sets the words to boost. Each entry's written form is the term and its heard aliases (the
+    /// comma separated pieces of "Heard as") are its aliases.
+    /// The CTC model is fetched on first use; an empty list turns boosting off.
+    public func setBoostedWords(_ entries: [DictionaryEntry]) async {
+        let terms = Self.vocabulary(for: entries)
+        guard !Self.sameVocabulary(terms, boostedTerms) else { return }
         boostedTerms = terms
         guard !terms.isEmpty else { boosting = nil; return }
         do {
             if ctcModels == nil { ctcModels = try await CtcModels.downloadAndLoad() }
-            guard let ctcModels, terms.map(\.text) == boostedTerms.map(\.text) else { return }
+            // A newer call may have changed the words while the model loaded; that call builds.
+            guard let ctcModels, Self.sameVocabulary(terms, boostedTerms) else { return }
             // Strict thresholds: in dictation most listed words are not in any given sentence, and
             // a wrong replacement of a correctly heard word costs more than a missed one.
             boosting = try await VocabularyBoostingSession(

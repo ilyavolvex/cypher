@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/SentenceEndTests.swift, case for case.
+// Ported from mac/Tests/DictationCoreTests/SentenceEndTests.swift, case for case.
 // Test list, written before the code (Mac):
 // - a finished statement of 4 or more words ending on a letter gets one "."
 // - the same in Cyrillic and Greek, and ending on a digit
@@ -12,6 +12,11 @@
 // - a take released mid-thought, ending on an article, conjunction, preposition or possessive
 //   of its language, gets no period (en, ru and the other listed languages); a word that is
 //   only open in another language still gets one when the language is known
+// - the open endings of Finnish, Polish, Italian, Portuguese, Dutch, Swedish and Czech
+// - line breaks: text ending in a line break is unchanged; with several lines only the last
+//   one is judged (a short last line gets no period, a long one does); a leading break stays
+// - language not decided: only the candidate languages' open endings count, so English last
+//   words that are open in Dutch or Swedish still close with English + Finnish selected
 
 using static Cypher.Core.DictationLanguage;
 
@@ -56,6 +61,13 @@ public class SentenceEndTests
         { "And then he wrote \"", "And then he wrote \"" },
         { "", "" },
         { "...", "..." },
+        // Line breaks.
+        { "We will ship it on Friday\n", "We will ship it on Friday\n" },
+        { "\n\n", "\n\n" },
+        { "We will ship it on Friday\nThanks", "We will ship it on Friday\nThanks" },
+        { "Hello\nWe will ship it on Friday", "Hello\nWe will ship it on Friday." },
+        { "\nWe will ship it on Friday", "\nWe will ship it on Friday." },
+        { "Dear Anna,\n\nBest regards", "Dear Anna,\n\nBest regards" },
     };
 
     [Theory, MemberData(nameof(Rows))]
@@ -82,5 +94,39 @@ public class SentenceEndTests
         Assert.Equal("Мы отправим это завтра.", SentenceEnd.Close("Мы отправим это завтра", Russian));
         // "de" leaves a French sentence open, not an English one.
         Assert.Equal("We met the team of Rene de.", SentenceEnd.Close("We met the team of Rene de", English));
+    }
+
+    public static TheoryData<string, DictationLanguage[], string> CandidateRows => new()
+    {
+        { "Please close the door", [English, Finnish], "Please close the door." },
+        { "I am glad that we met", [English, Finnish], "I am glad that we met." },
+        { "That is what I want to do", [English, Finnish], "That is what I want to do." },
+        { "I think the game is over", [English, Finnish], "I think the game is over." },
+        { "We will send it to the", [English, Finnish], "We will send it to the" },
+        { "Ik zag gisteren de man en de", [Dutch], "Ik zag gisteren de man en de" },
+    };
+
+    [Theory, MemberData(nameof(CandidateRows))]
+    public void UndecidedLanguageUsesCandidates(string text, DictationLanguage[] candidates, string expected) =>
+        Assert.Equal(expected, SentenceEnd.Close(text, null, candidates));
+
+    public static TheoryData<string, DictationLanguage> OpenRows => new()
+    {
+        { "Mä soitan sille huomenna ja", Finnish },
+        { "Zadzwonię do niego jutro i", Polish },
+        { "Lo chiamo io domani perché", Italian },
+        { "Vou ligar para ele amanhã com", Portuguese },
+        { "Ik bel hem morgen omdat", Dutch },
+        { "Jag ringer honom imorgon eftersom", Swedish },
+        { "Zavolám mu zítra ráno protože", Czech },
+    };
+
+    [Theory, MemberData(nameof(OpenRows))]
+    public void MoreLanguagesStayOpen(string text, DictationLanguage language)
+    {
+        Assert.Equal(text, SentenceEnd.Close(text, language));
+        // The same take finished one word earlier is a statement and closes.
+        var finished = text[..text.LastIndexOf(' ')];
+        Assert.Equal(finished + ".", SentenceEnd.Close(finished, language));
     }
 }

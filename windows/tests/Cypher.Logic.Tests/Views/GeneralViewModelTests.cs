@@ -36,8 +36,10 @@ public class GeneralViewModelTests : IDisposable
     public void RowsCarryTheMacWords()
     {
         Assert.Equal("Hold the key and speak, let go to paste. Double-tap to keep recording, tap again to stop. Escape cancels.", _vm.ShortcutLine);
-        Assert.Equal("Remove “uh” and “um”", _vm.FillersTitle);
-        Assert.Equal("Hesitation sounds are left out of the text. Your words stay as spoken.", _vm.FillersDetail);
+        Assert.Equal("Remove fillers and repeats", _vm.FillersTitle);
+        Assert.Equal("Drops hesitation sounds and accidental repeated words like “I I”. Your phrasing stays as spoken.", _vm.FillersDetail);
+        Assert.Equal("Remove verbal fillers", _vm.VerbalFillersTitle);
+        Assert.Equal("Drops punctuated crutches like “you know”, “I mean” and “, like,”.", _vm.VerbalFillersDetail);
         Assert.Equal("Open at login", _vm.StartAtLoginTitle);
         Assert.Equal("Speak any of them. Each dictation is written in the language Cypher hears.", _vm.LanguageLine);
         Assert.Equal(["Right Ctrl"], _vm.Recorder.Keycaps);
@@ -248,6 +250,16 @@ public class GeneralViewModelTests : IDisposable
         Assert.False(_stores.Settings.RemoveFillers);
         Assert.False(_stores.Settings.PlaySounds);
         Assert.Equal("Speech by NVIDIA Parakeet (CC BY 4.0) via ONNX Runtime.", _vm.Attribution);
+    }
+
+    [Fact]
+    public void VerbalFillersSwitchIsOffByDefaultAndPersists()
+    {
+        Assert.False(_vm.RemoveVerbalFillers);
+        _vm.RemoveVerbalFillers = true;
+        Assert.True(_stores.Settings.RemoveVerbalFillers);
+        Assert.True(_vm.RemoveVerbalFillers);
+        Assert.True(_vm.RemoveFillers); // its own key: the fillers switch is untouched
     }
 
     [Fact]

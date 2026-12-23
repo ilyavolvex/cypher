@@ -5,7 +5,7 @@
 # The Mac sources are only read: they are compiled into a temporary folder.
 set -e
 here="$(cd "$(dirname "$0")" && pwd)"
-mac="$here/../../../dictation-own/Sources/DictationCore"
+mac="$here/../../../mac/Sources/DictationCore"
 repo="$here/../.."
 work="$(mktemp -d)"
 swiftc -swift-version 5 -O "$mac"/*.swift "$here/main.swift" -o "$work/reference"

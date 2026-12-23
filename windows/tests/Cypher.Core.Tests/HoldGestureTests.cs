@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/HoldGestureTests.swift, case for case.
+// Ported from mac/Tests/DictationCoreTests/HoldGestureTests.swift, case for case.
 // Test list, written before the code (Mac):
 // - key down starts, key up finishes with the held duration
 // - auto-repeat key downs while held do nothing

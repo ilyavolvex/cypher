@@ -54,9 +54,14 @@ struct GeneralPane: View {
                         LanguagePicker(selection: $settings.languages)
                     }
                     RowDivider()
-                    SettingRow(title: "Remove \u{201C}uh\u{201D} and \u{201C}um\u{201D}",
-                               detail: "Hesitation sounds are left out of the text. Your words stay as spoken.") {
-                        Toggle("Remove \u{201C}uh\u{201D} and \u{201C}um\u{201D}", isOn: $settings.removeFillers)
+                    SettingRow(title: "Remove fillers and repeats",
+                               detail: "Drops hesitation sounds and accidental repeated words like \u{201C}I I\u{201D}. Your phrasing stays as spoken.") {
+                        Toggle("Remove fillers and repeats", isOn: $settings.removeFillers)
+                    }
+                    RowDivider()
+                    SettingRow(title: "Remove verbal fillers",
+                               detail: "Drops punctuated crutches like \u{201C}you know\u{201D}, \u{201C}I mean\u{201D} and \u{201C}, like,\u{201D}.") {
+                        Toggle("Remove verbal fillers", isOn: $settings.removeVerbalFillers)
                     }
                     RowDivider()
                     SettingRow(title: "Show text while speaking",

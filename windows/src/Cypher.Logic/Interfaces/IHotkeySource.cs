@@ -13,6 +13,12 @@ public enum HotkeyEvent
     Escape,
     /// <summary>Another key or modifier went down during a hold: a chord or a brushed key.</summary>
     OtherKey,
+    /// <summary>
+    /// Another key went down after a release of the shortcut and before its next press, so the
+    /// release no longer counts as a clean tap. Reported at most once per release, never swallowed.
+    /// Mac: <c>HotkeyMonitor.Event.keyBetween</c>.
+    /// </summary>
+    KeyBetween,
 }
 
 /// <summary>
@@ -31,7 +37,7 @@ public interface IHotkeySource
     /// <summary>The hold shortcut (Mac: <c>hotkey</c>). Setting it takes effect with the next key event.</summary>
     Shortcut Shortcut { get; set; }
 
-    /// <summary>Raised for each press, release, Escape and chord key, on the controller's thread.</summary>
+    /// <summary>Raised for each press, release, Escape, chord key and key between taps, on the controller's thread.</summary>
     event Action<HotkeyEvent>? Event;
 
     /// <summary>Installs the hook. False when Windows refused it. Calling it again while running returns true.</summary>

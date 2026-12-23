@@ -7,7 +7,8 @@ namespace Cypher.Logic.Views;
 /// <summary>
 /// Words and names to spell a certain way. Mac counterpart: <c>DictionaryPane.swift</c>. A new
 /// word is typed in the bar at the top and added with Enter; rows edit in place; hover or the
-/// context menu deletes. A word already in the list is not added twice: its row lights up.
+/// context menu deletes. A word already in the list is not added twice: a new "Heard as" is
+/// added to its row, and the row lights up.
 /// </summary>
 public sealed class DictionaryViewModel : Observable
 {
@@ -51,7 +52,7 @@ public sealed class DictionaryViewModel : Observable
     /// What the second column is for, said once under the table (DictionaryPane.swift:89). Says
     /// what an entry without it does on Windows: no word boosting, only the capitals are fixed.
     /// </summary>
-    public string Note => "Without “Heard as”, Cypher only fixes the capital letters. Fill it in when Cypher keeps writing a word the same wrong way.";
+    public string Note => "Without “Heard as”, Cypher only fixes the capital letters. Fill it in when Cypher keeps writing a word the same wrong way, separated by commas for several.";
 
     public Command Add { get; }
 
@@ -83,11 +84,21 @@ public sealed class DictionaryViewModel : Observable
     {
         var written = NewWritten.Trim();
         if (written.Length == 0) return;
-        // The same word twice would only make two rows fight over one spelling: show the one
-        // that is there and keep what was typed, so the user sees why nothing was added.
+        // The same word twice would only make two rows fight over one spelling. New "Heard as"
+        // aliases go into the row that is there; with nothing new, that row is shown and what was
+        // typed is kept, so the user sees why nothing was added.
         if (Rows.FirstOrDefault(r => string.Equals(r.Stored.Written, written, StringComparison.OrdinalIgnoreCase)) is { } existing)
         {
+            if (existing.Stored.AddingAliases(NewHeard) is not { } merged)
+            {
+                Flash(existing);
+                return;
+            }
+            existing.Merge(merged);
+            NewWritten = "";
+            NewHeard = "";
             Flash(existing);
+            FocusWritten?.Invoke();
             return;
         }
         var entry = new DictionaryEntry(written, NewHeard.Trim());
@@ -180,6 +191,17 @@ public sealed class DictionaryRow : Observable
     public string DeleteAutomationName => $"Delete {Stored.Written}";
     public string WrittenAutomationName => "Written as";
     public string HeardAutomationName => $"Heard as, for {Stored.Written}";
+
+    /// <summary>
+    /// The add bar appended aliases to this word (DictionaryViewModel.AddWord): saved and shown
+    /// at once, whatever is half typed in the row's own written field.
+    /// </summary>
+    internal void Merge(DictionaryEntry entry)
+    {
+        Stored = entry;
+        _update(entry);
+        Set(ref _heard, entry.Heard, nameof(Heard));
+    }
 
     /// <summary>The written field lost the keyboard.</summary>
     public void LeaveWritten()

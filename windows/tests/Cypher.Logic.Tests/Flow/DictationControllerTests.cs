@@ -229,6 +229,34 @@ public class DictationControllerTests
         Assert.Equal(expected, rig.Paster.Pasted[0]);
     }
 
+    [Theory]
+    [InlineData(true, "So I think this works. ")]
+    [InlineData(false, "So, you know, I think this works. ")]
+    public void VerbalFillersFollowTheSettingAndRepeatsGo(bool verbal, string expected)
+    {
+        using var rig = new FlowRig();
+        rig.Settings.RemoveVerbalFillers = verbal;
+        rig.Dictate("so, you know, I I think this works");
+        Assert.Equal(expected, rig.Paster.Pasted[0]);
+    }
+
+    [Fact]
+    public void SpokenLineBreakAndTheFullStopJudgeTheLastLine()
+    {
+        using var rig = new FlowRig();
+        rig.Dictate("Hi John, new line, thanks for the quick update");
+        Assert.Equal("Hi John,\nThanks for the quick update. ", rig.Paster.Pasted[0]);
+    }
+
+    [Fact]
+    public void DictionaryAliasesAllApply()
+    {
+        using var rig = new FlowRig();
+        rig.Dictionary.Add(new DictionaryEntry("Claude Code", "cloud code, clot quote, clot cot"));
+        rig.Dictate("clot quote, clot cot is open on my laptop");
+        Assert.Equal("Claude Code is open on my laptop. ", rig.Paster.Pasted[0]);
+    }
+
     [Fact]
     public void DictionaryReplacementsApply()
     {

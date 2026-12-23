@@ -1,5 +1,3 @@
-using System.Text.RegularExpressions;
-
 namespace Cypher.Core;
 
 /// <summary>
@@ -27,6 +25,11 @@ public static class Fillers
     /// <summary>Hesitation spellings the engine writes in Latin text, whatever the language.</summary>
     internal static readonly string[] Latin = [Uh, Um, Uhm, Er, Erm, Hmm, Mm, Mhm];
     internal static readonly string[] Cyrillic = ["э+(?:-э+)*", "э+м+", "м{2,}", "м+-м+"];
+    // A stretched or hyphenated Cyrillic "е". A single "е" and the word "ем" ("я ем", I eat) never
+    // match: only these two spellings are used, and only for Ukrainian.
+    internal const string CyrillicE = "е{2,}", CyrillicEHyphen = "е+(?:-е+)+";
+    // Spanish and Italian "eh". Also a German word ("anyway"), see RealWords.
+    internal const string Eh = "e+h+";
 
     /// <summary>The hesitation sounds of one language, before real words of other languages are taken out.</summary>
     internal static List<string> Own(DictationLanguage language)
@@ -38,6 +41,13 @@ public static class Fillers
         {
             case DictationLanguage.Finnish: list.AddRange([FinnishOo, "ö+h+", "ö+m+"]); break;
             case DictationLanguage.German: list.AddRange(["ä+h+", "ä+h+m+", "ö+h+m+"]); break;
+            case DictationLanguage.French: list.AddRange(["e+u+h+", "e+u+h+m+", "h+e+u+"]); break;
+            case DictationLanguage.Spanish: list.Add(Eh); break;
+            case DictationLanguage.Italian: list.AddRange(["e+h+m+", Eh]); break;
+            case DictationLanguage.Polish: list.AddRange(["y{2,}", "e{2,}"]); break;
+            case DictationLanguage.Ukrainian: list.AddRange([CyrillicEHyphen, CyrillicE]); break;
+            // A single "ε" is left alone: it is also an interjection said on purpose.
+            case DictationLanguage.Greek: list.AddRange(["ε{2,}", "ε+(?:-ε+)+", "ε+μ+", "μ{2,}"]); break;
         }
         return list;
     }
@@ -45,12 +55,13 @@ public static class Fillers
     /// <summary>Fillers that are real, common words in a language.</summary>
     internal static string[] RealWords(DictationLanguage language) => language switch
     {
-        DictationLanguage.German => [Um, Er],                       // "um" around, at; "er" he
+        DictationLanguage.German => [Um, Er, Eh],                   // "um" around, at; "er" he; "eh" anyway
         DictationLanguage.Dutch => [Er],                            // there
         DictationLanguage.Danish or DictationLanguage.Swedish => [Er], // is, are / you, your
         DictationLanguage.Portuguese => [Um],                       // a, one
         DictationLanguage.Czech or DictationLanguage.Slovak or DictationLanguage.Slovenian or DictationLanguage.Croatian => [Um], // mind
         DictationLanguage.Estonian => [FinnishOo],                  // "öö" is night
+        DictationLanguage.Russian => [CyrillicE],                   // "ее" is "её" (her) written without the dots
         _ => [],
     };
 
@@ -90,9 +101,6 @@ public static class Fillers
 
     private static string Word(string core) => NothingBefore + "(?:" + IcuRegex.Caseless(core) + ")" + NothingAfter;
 
-    /// <summary>Case-insensitive as on the Mac, and never by the current culture (Turkish i).</summary>
-    private const RegexOptions Options = IcuRegex.Options;
-
     /// <summary>Removes the fillers of <paramref name="languages"/>, the languages the take may be in (see <see cref="Candidates"/>).</summary>
     public static string Remove(string text, IReadOnlyList<DictationLanguage> languages)
     {
@@ -100,9 +108,9 @@ public static class Fillers
         if (patterns.Count == 0) return text;
         var filler = Word(string.Join("|", patterns));
         var fillerOrAh = Word(string.Join("|", [.. patterns, Ah]));
-        if (!Regex.IsMatch(text, filler, Options)
-            && !Regex.IsMatch(text, ",\\s*" + Word(Ah) + "\\s*,", Options)
-            && !Regex.IsMatch(text, "(?:^|[.!?]\\s+)" + Word(Ah) + "\\s*,", Options))
+        if (!RegexCache.Contains(text, filler, caseInsensitive: true)
+            && !RegexCache.Contains(text, ",\\s*" + Word(Ah) + "\\s*,", caseInsensitive: true)
+            && !RegexCache.Contains(text, "(?:^|[.!?]\\s+)" + Word(Ah) + "\\s*,", caseInsensitive: true))
             return text;
 
         var run = fillerOrAh + "(?:\\s*,?\\s*" + fillerOrAh + ")*";
@@ -119,8 +127,83 @@ public static class Fillers
         s = Replace(s, "(^|[.!?]\\s+)" + pureRun + "\\s*,?\\s*", "$1");
         // Any other filler, mid or end of sentence ("ah" stays here: it may be a real word).
         s = Replace(s, "\\s*" + filler, "");
+        return Tidy(s);
+    }
 
-        // Tidy what the removal left behind.
+    /// <summary>
+    /// Verbal fillers per language: phrases that are filler only when commas set them apart.
+    /// Longest first, so "ну типа" goes whole before "типа" is tried.
+    /// </summary>
+    internal static string[] Verbal(DictationLanguage language) => language switch
+    {
+        DictationLanguage.English => ["you\\s+know", "I\\s+mean", "basically", "like"],
+        DictationLanguage.Russian => ["ну\\s+короче", "ну\\s+типа", "в\\s+общем", "как\\s+бы", "короче", "знаешь", "типа"],
+        DictationLanguage.Finnish => ["niin\\s+kuin", "tavallaan", "silleen", "niinku", "tota"],
+        _ => [],
+    };
+
+    /// <summary>
+    /// Conjunctions that may stand before a verbal filler set apart by commas ("and, you know,
+    /// then"); the filler and both commas go, so no stray comma is left after the conjunction.
+    /// </summary>
+    internal static string[] Conjunctions(DictationLanguage language) => language switch
+    {
+        DictationLanguage.English => ["and", "but", "or", "so", "because", "then"],
+        DictationLanguage.Russian => ["и", "а", "но", "или"],
+        DictationLanguage.Finnish => ["ja", "mutta", "tai", "eli"],
+        _ => [],
+    };
+
+    /// <summary>
+    /// Removes verbal fillers ("you know", "I mean", "like", "типа", "niinku") of
+    /// <paramref name="languages"/>, the languages the take may be in, but only where punctuation
+    /// marks them as filler:
+    /// - between commas: "It is, you know, fine." -> "It is, fine."; after a conjunction the comma
+    ///   goes too: "and, you know, then" -> "and then"
+    /// - opening a sentence with a comma after it and more words following: "I mean, it works."
+    /// - closing a sentence after a comma: "It works, you know." -> "It works."
+    /// A bare word is never touched: "I like apples" and "looks like a bug" stay as they are.
+    /// Quoted text is never touched. Text without a match comes back code unit for code unit.
+    /// </summary>
+    public static string RemoveVerbal(string text, IReadOnlyList<DictationLanguage> languages)
+    {
+        var seen = new HashSet<string>();
+        var phrases = languages.SelectMany(Verbal).Where(seen.Add).ToList();
+        if (phrases.Count == 0) return text;
+        var joins = languages.SelectMany(Conjunctions).ToList();
+        var phrase = "(?:" + IcuRegex.Caseless(string.Join("|", phrases)) + ")";
+        var run = phrase + "(?:\\s*,\\s*" + phrase + ")*";
+        var between = ",\\s*" + run + "\\s*,";
+        var opener = "(^|[.!?]\\s+)" + run + "\\s*,\\s*(?=" + IcuRegex.LetterOrDigit("") + ")";
+        var closer = ",\\s*" + run + "(?=[.!?]|$)";
+        // Each part between quotations is cleaned on its own. A part after a quotation gets a
+        // stand-in for it in front, so its comma, space and lower case are not taken for the
+        // start of the text; the spaces before the next quotation are put back after the tidying.
+        const string standIn = "\"Q\"";
+        var before = "";
+        return TextTidy.OutsideQuotedRuns(text, part =>
+        {
+            var s = before + part;
+            int start = before.Length;
+            before = standIn;
+            if (!new[] { between, opener, closer }.Any(p => RegexCache.Contains(s, p, caseInsensitive: true))) return part;
+
+            if (joins.Count > 0)
+            {
+                var join = "(?<!" + IcuRegex.LetterOrDigit("") + ")(" + IcuRegex.Caseless(string.Join("|", joins)) + ")";
+                s = Replace(s, join + "\\s*" + between + "\\s*", "$1 ");
+            }
+            s = Replace(s, between, ",");
+            s = Replace(s, opener, "$1");
+            s = Replace(s, closer, "");
+            return Tidy(s)[start..] + Replace(part, "(?s)^.*[^\\p{Zs}\\t]", "");
+        });
+    }
+
+    /// <summary>Tidies what a removal left behind and capitalises sentence starts again.</summary>
+    private static string Tidy(string text)
+    {
+        var s = text;
         s = Replace(s, "\\s+([,.;:!?])", "$1");          // "go ." -> "go."
         s = Replace(s, ",(?:\\s*,)+", ",");               // ", ," -> ","
         s = Replace(s, ",\\s*([.!?])", "$1");             // "go, ." -> "go."
@@ -132,5 +215,5 @@ public static class Fillers
         return TextTidy.CapitalizeSentences(s);
     }
 
-    private static string Replace(string s, string pattern, string replacement) => Regex.Replace(s, pattern, replacement, Options);
+    private static string Replace(string s, string pattern, string replacement) => RegexCache.Replace(s, pattern, replacement, caseInsensitive: true);
 }

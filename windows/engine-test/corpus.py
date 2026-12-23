@@ -1,6 +1,6 @@
 """The English/Russian spoken corpus, copied from the Mac app's engine tests.
 
-Source: dictation-own/Tests/EngineTests/LanguageCorpus.swift (sentences, voices, rates, groups).
+Source: mac/Tests/EngineTests/LanguageCorpus.swift (sentences, voices, rates, groups).
 Audio is made with the macOS `say` command exactly as EngineTests.speak does it:
 `say -v <voice> -r <rate> -o <file> --data-format=LEF32@16000 <text>` (16 kHz mono float WAV).
 """

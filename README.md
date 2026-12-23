@@ -7,6 +7,10 @@
 <p align="center">Press a key, talk, and Cypher types what you say into any app.<br>
 Free and open source speech to text for Mac and Windows. The speech recognition runs on your own computer.</p>
 
+<p align="center">
+  <img src="docs/demo.gif" width="900" alt="Cypher on a Mac: the pill at the bottom of the screen listens, the words show up while speaking, and the sentence 'Computer, make me rich and famous, make no mistakes.' lands in the text box">
+</p>
+
 ## Download
 
 - **Mac:** [Cypher for Mac](https://github.com/ilyavolvex/cypher/releases/latest), the file `Cypher-<version>.zip`
@@ -80,12 +84,19 @@ Cypher is listening.
 - **Escape** cancels a recording.
 - A recording stops by itself after 10 minutes and is pasted as if you had let go.
 - If no app could take the text, open the menu and choose **Copy Last Dictation**.
+- Pause, say "new line" or "new paragraph", and pause again to break the text there. In Russian,
+  say "новая строка" or "новый абзац".
+
+Cypher leaves out "uh" and "um" and turns an accidental "I I think" into "I think". One switch
+turns this off. If you also want phrases like "you know" and "I mean" gone, turn on
+**Remove verbal fillers** in Settings. It works in English, Russian and Finnish.
 
 Settings open from the menu with **Settings…**. There you can pick another key or key
 combination, tick the languages you speak (25 European languages), turn on
 **Show text while speaking**, choose a microphone and turn on **Open at login**. The
-**Dictionary** tab keeps names and terms spelled your way, and **History** keeps a searchable
-list of what you dictated, stored on your computer.
+**Dictionary** tab keeps names and terms spelled your way. When Cypher keeps writing a word wrong,
+put the wrong spellings under **Heard as**, separated by commas. **History** keeps a searchable list
+of what you dictated, stored on your computer.
 
 ## Privacy
 

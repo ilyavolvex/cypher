@@ -131,6 +131,19 @@ struct JoinerTests {
         #expect(Joiner.decide(context: .known(before: "We met"), app: "a", now: 0, last: nil, activity: .none, text: ", and left").trailingSpace)
     }
 
+    /// A take that is only a spoken "new line" or "new paragraph" pastes the break alone.
+    @Test func lineBreakTakePastesExactly() {
+        for text in ["\n", "\n\n"] {
+            for before in ["Hello there.", "We met", "We met ", ""] {
+                let d = Joiner.decide(context: .known(before: before), app: "a", now: 0, last: nil, activity: .none, text: text)
+                #expect(Joiner.apply(d, to: text) == text, "after \(before.debugDescription)")
+            }
+            let fallback = Joiner.decide(context: .unknown, app: "a", now: 10, last: Joiner.LastPaste(app: "a", time: 5, text: "We met. "),
+                                         activity: .none, text: text)
+            #expect(Joiner.apply(fallback, to: text) == text)
+        }
+    }
+
     @Test func noTrailingSpaceAfterALineBreak() {
         #expect(!Joiner.decide(context: .known(before: ""), app: "a", now: 0, last: nil, activity: .none, text: "List:\n").trailingSpace)
     }

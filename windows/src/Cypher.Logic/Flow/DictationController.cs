@@ -246,8 +246,16 @@ public sealed class DictationController
         StatusChanged?.Invoke();
     }
 
-    /// <summary>Stops reacting to the shortcut while the recorder in Settings listens for a new one.</summary>
-    public void PauseHotkey(bool paused) => _hotkeys.IsPaused = paused;
+    /// <summary>
+    /// Stops reacting to the shortcut while the recorder in Settings listens for a new one. A
+    /// locked take is finished and transcribed first: with the shortcut paused nothing could stop
+    /// it but Escape or the cap (Mac: <c>pauseHotkey</c>).
+    /// </summary>
+    public void PauseHotkey(bool paused)
+    {
+        if (paused && _locked) StopLocked();
+        _hotkeys.IsPaused = paused;
+    }
 
     /// <summary>Null is Automatic: the system default input, whatever it is.</summary>
     public void SetMicrophone(string? id, string? name)
@@ -320,6 +328,9 @@ public sealed class DictationController
                 }
                 action = _gesture.Escape();
                 break;
+            case HotkeyEvent.KeyBetween:
+                _doubleTap.KeyBetween();
+                return;
             default:
                 _doubleTap.OtherKey();
                 if (_locked)
@@ -565,15 +576,15 @@ public sealed class DictationController
     }
 
     /// <summary>
-    /// The cheap, stable part of the text rules on the preview: fillers, tidy and the dictionary.
-    /// The whole is tidied together, so the tentative part does not get a capital of its own;
-    /// the settled part is the start of it.
+    /// The cheap, stable part of the text rules on the preview: the same TextPipeline as the
+    /// pasted text, without the final full stop and the join. The whole is tidied together, so
+    /// the tentative part does not get a capital of its own; the settled part is the start of it.
     /// </summary>
     private (string Settled, string Tentative) PreviewRules(string settled, string tentative, IReadOnlyList<DictationLanguage> languages)
     {
-        var fillerLanguages = Fillers.Candidates(languages, null);
+        var candidates = Fillers.Candidates(languages, null);
         string Rules(string text) =>
-            Replacements.Apply(TextTidy.Apply(_settings.RemoveFillers ? Fillers.Remove(text, fillerLanguages) : text), _dictionary.Entries);
+            TextPipeline.Apply(text, candidates, _settings.RemoveFillers, _settings.RemoveVerbalFillers, _dictionary.Entries);
         var settledOut = Rules(settled);
         var whole = Rules(settled.Length == 0 ? tentative : tentative.Length == 0 ? settled : settled + " " + tentative);
         var tentativeOut = whole.StartsWith(settledOut, StringComparison.Ordinal) ? whole[settledOut.Length..].TrimStart() : Rules(tentative);
@@ -793,15 +804,15 @@ public sealed class DictationController
             var raw = result.Text;
             var chosen = Describe(result);
             if (result.Decision is { } decided && raw.Length > 0) _lastLanguage = (decided.Language, _clock.WallNow);
-            // Fillers of the languages this take may be in; a filler that is a word in one of them stays.
-            var fillerLanguages = Fillers.Candidates(languages, result.Decision?.Language);
-            var spoken = _settings.RemoveFillers ? Fillers.Remove(raw, fillerLanguages) : raw;
-            var tidy = Replacements.Apply(TextTidy.Apply(spoken), _dictionary.Entries);
+            // The text rules for the languages this take may be in; a filler that is a word in one
+            // of them stays. The live preview runs the same pipeline.
+            var candidates = Fillers.Candidates(languages, result.Decision?.Language);
+            var tidy = TextPipeline.Apply(raw, candidates, _settings.RemoveFillers, _settings.RemoveVerbalFillers, _dictionary.Entries);
             var read = await ReadWithin(probe, FocusReading.Limit);
             // Last: a finished statement the engine left open gets its full stop (see SentenceEnd).
             // Not in a terminal, where a dictation is usually a command.
             var language = result.Decision?.Language ?? (languages.Count == 1 ? languages[0] : null);
-            var text = read.IsTerminal ? tidy : SentenceEnd.Close(tidy, language);
+            var text = read.IsTerminal ? tidy : SentenceEnd.Close(tidy, language, candidates);
             if (text.Length == 0) return chosen + "nothing to paste";
             // Join the text around the cursor: a space after earlier words, no forced capital in
             // the middle of a sentence, and one space after the dictation to go on typing.

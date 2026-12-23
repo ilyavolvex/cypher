@@ -13,10 +13,14 @@
 //   its trailing space), while a real paste uses the text with it
 // - a clipboard marked concealed (a password manager's secret) is not restored: it is left empty
 // - the timing log keeps only the newest lines
+// - secure input held by a background app, left stale, or on while a plain field is focused does
+//   not count as secure input for the paste: the user's clipboard comes back; a password context
+//   (a password field, the front app holding it) still keeps the transcript
 
 import AppKit
 import Foundation
 import Testing
+import DictationCore
 @testable import DictationApp
 
 @MainActor
@@ -137,6 +141,33 @@ struct PasterTests {
         _ = paster.paste("dictated text")
         await paster.finishRestore()
         #expect(board.string(forType: .string) == nil)
+        board.releaseGlobally()
+    }
+
+    private func reading(_ verdict: SecureInput.Verdict) -> SecureInputCheck.Reading {
+        let facts = SecureInput.Facts(flagOn: verdict != .off, focus: .unreadable, holderPID: 42, holderRunning: true,
+                                      holderName: "Terminal", holderLineage: [42], holderInFrontBundle: false, frontmostPID: 7)
+        return SecureInputCheck.Reading(verdict: verdict, facts: facts, focusedRole: nil)
+    }
+
+    @Test func onlyAPasswordContextKeepsTheTranscript() {
+        for verdict in [SecureInput.Verdict.off, .focusedNotSecure, .stale, .backgroundApp] {
+            #expect(!reading(verdict).keepsTranscriptOnClipboard, "\(verdict)")
+        }
+        for verdict in [SecureInput.Verdict.secureField, .noHolder, .systemAuthentication, .frontmostUnknown, .frontmostApp] {
+            #expect(reading(verdict).keepsTranscriptOnClipboard, "\(verdict)")
+        }
+    }
+
+    @Test func backgroundSecureInputRestoresTheClipboard() async {
+        let (paster, board, keys) = make()
+        let background = reading(.backgroundApp)
+        #expect(background.facts.flagOn)
+        #expect(paster.paste("dictated text", secureInputOn: background.keepsTranscriptOnClipboard) == .pasted)
+        #expect(keys.pastes == 1)
+        #expect(paster.hasPendingRestore)
+        await paster.finishRestore()
+        #expect(board.string(forType: .string) == "user clipboard")
         board.releaseGlobally()
     }
 

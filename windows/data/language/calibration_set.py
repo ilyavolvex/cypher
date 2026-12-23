@@ -1,6 +1,6 @@
 """Builds the calibration word set for comparing the shipped word lists with the macOS spell checker.
 
-Run: python3 -I calibration_set.py <dictation-own dir> <engine-test dir> <tatoeba dir> > calibration-v1.tsv
+Run: python3 -I calibration_set.py <mac dir> <engine-test dir> <tatoeba dir> > calibration-v1.tsv
 Columns: set, sentence id, language whose checker judges it, word.
 Sets: corpus (the Mac language corpus sentences), wrong (decodes held to the wrong alphabet,
 from engine-test/run-v1.log), tatoeba (2000 random word tokens per language from Tatoeba

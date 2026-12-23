@@ -26,6 +26,11 @@ namespace Cypher.Logic.Tests.Flow;
 //   paused nothing reaches the flow and the lock holds; AltGr typing while locked on Right Ctrl
 //   does not stop; Right Alt as the shortcut on an AltGr layout locks and a chord with it does
 //   not stop; a normal-key shortcut (F5) locks with every down and up swallowed
+// 1.2 (Mac parity):
+// - a key between the taps (inside the 400 ms gap) means no lock, through the flow and through
+//   the real matcher (modifier-only and normal-key shortcuts); the letter reaches the app
+// - pausing the hotkey (the shortcut recorder) during a lock finishes, transcribes and pastes
+//   the take first, then nothing reaches the flow
 public class HandsFreeLockTests
 {
     private const string Sentence = "This is a test of dictation";
@@ -288,6 +293,60 @@ public class HandsFreeLockTests
     }
 
     [Fact]
+    public void KeyBetweenTheTapsMeansNoLock()
+    {
+        using var rig = new FlowRig();
+        Press(rig, 100);
+        rig.Ms(100);
+        rig.KeyBetween();
+        rig.Ms(100);
+        Press(rig, 100);
+        Assert.False(rig.Controller.IsLocked);
+        Assert.False(rig.Controller.IsRecording);
+        Assert.False(rig.Hotkeys.IsLocked);
+    }
+
+    [Fact]
+    public void KeyBetweenWithNoTapPendingChangesNothing()
+    {
+        using var rig = new FlowRig();
+        rig.KeyBetween();
+        DoubleTap(rig);
+        Assert.True(rig.Controller.IsLocked);
+        // During the lock it is ignored too: the take goes on.
+        rig.KeyBetween();
+        Assert.True(rig.Controller.IsRecording);
+    }
+
+    [Fact]
+    public void PauseHotkeyDuringTheLockFinishesAndPastes()
+    {
+        using var rig = new FlowRig();
+        rig.Transcriber.NextText = Sentence;
+        DoubleTap(rig);
+        rig.Ms(2000);
+        rig.Controller.PauseHotkey(true);
+        rig.Ms(100);
+        Assert.False(rig.Controller.IsLocked);
+        Assert.False(rig.Controller.IsRecording);
+        Assert.False(rig.Hotkeys.IsLocked);
+        Assert.True(rig.Hotkeys.IsPaused);
+        Assert.Equal([$"{Sentence}. "], rig.Paster.Pasted);
+        Assert.Contains("2400 transcribe", rig.Script);
+    }
+
+    [Fact]
+    public void PauseHotkeyWithNoLockOnlyPauses()
+    {
+        using var rig = new FlowRig();
+        rig.Controller.PauseHotkey(true);
+        Assert.True(rig.Hotkeys.IsPaused);
+        Assert.Empty(rig.Script);
+        rig.Controller.PauseHotkey(false);
+        Assert.False(rig.Hotkeys.IsPaused);
+    }
+
+    [Fact]
     public void MicrophoneBlockedLocksNothing()
     {
         using var rig = new FlowRig();
@@ -376,20 +435,60 @@ public class HandsFreeLockMatcherTests
     }
 
     [Fact]
-    public void PausedHotkeyLetsNothingThroughAndTheLockHolds()
+    public void PausedHotkeyFinishesTheLockThenLetsNothingThrough()
     {
         var r = new MatcherRig(Shortcut.RightCtrl);
         using var _ = r.Rig;
+        r.Rig.Transcriber.NextText = "Hello there";
         DoubleTap(r, RCtrl);
+        r.Rig.Ms(1000);
         r.Rig.Controller.PauseHotkey(true);
+        r.Rig.Ms(100);
+        Assert.Single(r.Rig.Paster.Pasted);
+        Assert.False(r.Rig.Controller.IsLocked);
+        Assert.False(r.Matcher.Locked);
+        // The recorder listens: the shortcut starts nothing and Escape belongs to Settings.
         Press(r, RCtrl(), RCtrl(up: true), 60);
         Assert.False(r.Key(Esc()).Swallow);
         r.Key(Esc(up: true));
-        Assert.True(r.Rig.Controller.IsLocked);
-        Assert.True(r.Rig.Controller.IsRecording);
-        r.Rig.Controller.PauseHotkey(false);
-        Assert.True(r.Key(Esc()).Swallow);
         Assert.False(r.Rig.Controller.IsRecording);
+        r.Rig.Controller.PauseHotkey(false);
+        Assert.False(r.Matcher.IsPaused);
+    }
+
+    [Fact]
+    public void LetterBetweenTheTapsMeansNoLock()
+    {
+        var r = new MatcherRig(Shortcut.RightCtrl);
+        using var _ = r.Rig;
+        Press(r, RCtrl(), RCtrl(up: true), 100);
+        r.Rig.Ms(100);
+        var between = r.Key(Letter('A'));
+        Assert.Equal(HotkeyEvent.KeyBetween, between.Event);
+        Assert.False(between.Swallow);
+        r.Key(Letter('A', up: true));
+        r.Rig.Ms(100);
+        Press(r, RCtrl(), RCtrl(up: true), 100);
+        Assert.False(r.Rig.Controller.IsLocked);
+        Assert.False(r.Rig.Controller.IsRecording);
+        // A clean double-tap right after still locks.
+        r.Rig.Ms(500);
+        DoubleTap(r, RCtrl);
+        Assert.True(r.Rig.Controller.IsLocked);
+    }
+
+    [Fact]
+    public void LetterBetweenTheTapsOfANormalKeyShortcutMeansNoLock()
+    {
+        var r = new MatcherRig(new Shortcut(0x74));
+        using var _ = r.Rig;
+        Press(r, F5(), F5(up: true), 100);
+        r.Rig.Ms(100);
+        Assert.Equal(HotkeyEvent.KeyBetween, r.Key(Letter('A')).Event);
+        r.Key(Letter('A', up: true));
+        r.Rig.Ms(100);
+        Press(r, F5(), F5(up: true), 100);
+        Assert.False(r.Rig.Controller.IsLocked);
     }
 
     [Fact]

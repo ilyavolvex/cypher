@@ -91,12 +91,20 @@ public sealed class GeneralViewModel : Observable
     /// <summary>The face takes no click while its list is open, so the click that closes the list does not reopen it.</summary>
     public bool LanguagesClosed => _languages is null;
 
-    public string FillersTitle => "Remove “uh” and “um”";
-    public string FillersDetail => "Hesitation sounds are left out of the text. Your words stay as spoken.";
+    public string FillersTitle => "Remove fillers and repeats";
+    public string FillersDetail => "Drops hesitation sounds and accidental repeated words like “I I”. Your phrasing stays as spoken.";
     public bool RemoveFillers
     {
         get => _settings.RemoveFillers;
         set { _settings.RemoveFillers = value; Raise(nameof(RemoveFillers)); }
+    }
+
+    public string VerbalFillersTitle => "Remove verbal fillers";
+    public string VerbalFillersDetail => "Drops punctuated crutches like “you know”, “I mean” and “, like,”.";
+    public bool RemoveVerbalFillers
+    {
+        get => _settings.RemoveVerbalFillers;
+        set { _settings.RemoveVerbalFillers = value; Raise(nameof(RemoveVerbalFillers)); }
     }
 
     public string LiveTextTitle => "Show text while speaking";

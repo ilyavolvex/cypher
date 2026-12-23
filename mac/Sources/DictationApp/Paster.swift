@@ -66,8 +66,9 @@ final class Paster {
 
     /// `clipboardText` is what stays on the clipboard when the paste is impossible, if it differs
     /// from what would have been pasted (the dictation without its trailing space).
-    /// `secureInputOn`: the system's secure input flag at this take, whoever holds it. The paste
-    /// is attempted either way; see `keepTranscriptUnderSecureInput` for what happens after.
+    /// `secureInputOn`: this take is in a password context (`SecureInputCheck.Reading.
+    /// keepsTranscriptOnClipboard`), not merely the system flag, which a background app can hold.
+    /// The paste is attempted either way; see `keepTranscriptUnderSecureInput` for what happens after.
     func paste(_ text: String, clipboardText: String? = nil, secureInputOn: Bool = false) -> Outcome {
         if let blocker = blocker() {
             // The user has to paste by hand, so the transcript must stay on the clipboard: a later

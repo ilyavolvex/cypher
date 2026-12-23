@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// One dictionary word: how it should be written, and optionally how the engine tends to hear it.
 public struct DictionaryEntry: Codable, Identifiable, Hashable, Sendable {
@@ -13,19 +14,58 @@ public struct DictionaryEntry: Codable, Identifiable, Hashable, Sendable {
         self.written = written
         self.heard = heard
     }
+
+    /// The ways the engine mishears the word: `heard` split on commas, each piece trimmed, empty
+    /// pieces dropped, and a piece that repeats an earlier one (ignoring case) left out. The
+    /// stored `heard` stays one string, so the dictionary file keeps its format.
+    public var heardAliases: [String] {
+        var seen = Set<String>()
+        var aliases: [String] = []
+        for piece in heard.split(separator: ",") {
+            let alias = piece.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !alias.isEmpty, seen.insert(alias.lowercased()).inserted else { continue }
+            aliases.append(alias)
+        }
+        return aliases
+    }
+
+    /// This entry with the aliases of `newHeard` (comma separated) added after its own, or nil
+    /// when `newHeard` brings no alias the entry does not already have. Used when a word that is
+    /// already in the list is added again with a new "Heard as".
+    public func addingAliases(_ newHeard: String) -> DictionaryEntry? {
+        let current = heardAliases
+        let known = Set(current.map { $0.lowercased() })
+        let added = DictionaryEntry(written: written, heard: newHeard).heardAliases.filter { !known.contains($0.lowercased()) }
+        guard !added.isEmpty else { return nil }
+        return DictionaryEntry(id: id, written: written, heard: (current + added).joined(separator: ", "))
+    }
 }
 
 /// Applies dictionary entries to a finished transcript.
 public enum Replacements {
-    /// Replaces every whole-word, case-insensitive match of an entry's heard phrase (and of its
-    /// written form, so casing gets normalised) with the written form. Longer phrases go first so
-    /// "Maria Lindqvist" is not split by a shorter "Maria" entry.
+    /// The last dictionary pattern and its compiled form. The same dictionary gives the same
+    /// pattern on every dictation and preview tick; an edited one replaces it, so old patterns
+    /// do not pile up as they would in RegexCache.
+    private static let last = Mutex<(pattern: String, regex: NSRegularExpression)?>(nil)
+
+    private static func compiled(_ pattern: String) -> NSRegularExpression? {
+        last.withLock { slot in
+            if let slot, slot.pattern == pattern { return slot.regex }
+            guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return nil }
+            slot = (pattern, regex)
+            return regex
+        }
+    }
+
+    /// Replaces every whole-word, case-insensitive match of each of an entry's heard aliases (and
+    /// of its written form, so casing gets normalised) with the written form. Longer phrases go
+    /// first so "Maria Lindqvist" is not split by a shorter "Maria" entry.
     public static func apply(to text: String, entries: [DictionaryEntry]) -> String {
         var rules: [(pattern: String, written: String)] = []
         for entry in entries {
             let written = entry.written.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !written.isEmpty else { continue }
-            for phrase in [entry.heard, written] {
+            for phrase in entry.heardAliases + [written] {
                 let words = phrase.split(whereSeparator: \.isWhitespace).map(String.init)
                 guard !words.isEmpty else { continue }
                 rules.append((words.map(NSRegularExpression.escapedPattern(for:)).joined(separator: "\\s+"), written))
@@ -39,7 +79,8 @@ public enum Replacements {
         let alternatives = rules.map { "(" + $0.pattern + ")" }.joined(separator: "|")
         // Letters and digits on either side mean we are inside another word.
         let pattern = "(?<![\\p{L}\\p{N}])(?:" + alternatives + ")(?![\\p{L}\\p{N}])"
-        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return text }
+        // Built from the user's words: without a usable pattern the text stays as it is.
+        guard let regex = compiled(pattern) else { return text }
 
         let source = text as NSString
         var result = ""

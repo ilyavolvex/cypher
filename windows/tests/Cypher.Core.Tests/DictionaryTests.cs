@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/DictionaryTests.swift, case for case.
+// Ported from mac/Tests/DictationCoreTests/DictionaryTests.swift, case for case.
 // Test list, written before the code (Mac):
 // - a heard phrase is replaced by its written form
 // - matching ignores case
@@ -10,6 +10,11 @@
 // - regex characters in entries are treated literally
 // - blank entries are ignored
 // - text without matches comes back unchanged
+// - "Heard as" holds several aliases separated by commas: each is replaced, pieces are trimmed,
+//   empty pieces dropped, repeats (ignoring case) dropped
+// - adding aliases to an entry appends only new ones and keeps id and written; nothing new is nil
+// - the compiled pattern is kept for one dictionary at a time: changed entries take effect at once,
+//   and going back to earlier entries works too
 
 namespace Cypher.Core.Tests;
 
@@ -58,6 +63,45 @@ public class DictionaryTests
     [Fact]
     public void BlankEntriesIgnored() =>
         Assert.Equal("nothing here", Replacements.Apply("nothing here", [Entry("  ", heard: "nothing"), Entry("", heard: "")]));
+
+    [Fact]
+    public void HeardAliasesSplitTrimAndDeduplicate()
+    {
+        Assert.Equal(["cloud code", "clot quote", "clot cot"], Entry("Claude Code", heard: "cloud code, clot quote ,clot cot").HeardAliases());
+        Assert.Equal(["a", "b"], Entry("X", heard: " a ,, ,A, b ").HeardAliases());
+        Assert.Equal([], Entry("X", heard: "").HeardAliases());
+        Assert.Equal([], Entry("X", heard: " , ").HeardAliases());
+    }
+
+    [Fact]
+    public void EveryAliasIsReplaced()
+    {
+        DictionaryEntry[] entries = [Entry("Claude Code", heard: "cloud code, clot quote, clot cot")];
+        Assert.Equal("I use Claude Code and Claude Code and Claude Code and Claude Code",
+                     Replacements.Apply("I use cloud code and clot quote and clot cot and claude code", entries));
+    }
+
+    [Fact]
+    public void AddingAliases()
+    {
+        var baseEntry = Entry("Claude Code", heard: "cloud code");
+        var merged = baseEntry.AddingAliases("clot quote, Cloud Code, clot cot");
+        Assert.Equal("cloud code, clot quote, clot cot", merged?.Heard);
+        Assert.Equal(baseEntry.Id, merged?.Id);
+        Assert.Equal("Claude Code", merged?.Written);
+        Assert.Null(baseEntry.AddingAliases("CLOUD CODE"));
+        Assert.Null(baseEntry.AddingAliases("  "));
+        Assert.Equal("cloud code", Entry("Claude Code").AddingAliases("cloud code")?.Heard);
+    }
+
+    [Fact]
+    public void ChangedEntriesReplaceTheCachedPattern()
+    {
+        DictionaryEntry[] a = [Entry("Acme Labs", heard: "acme")], b = [Entry("Johan", heard: "yohan")];
+        Assert.Equal("Acme Labs and yohan", Replacements.Apply("acme and yohan", a));
+        Assert.Equal("acme and Johan", Replacements.Apply("acme and yohan", b));
+        Assert.Equal("Acme Labs and yohan", Replacements.Apply("acme and yohan", a));
+    }
 
     [Fact]
     public void UnchangedWithoutMatches()

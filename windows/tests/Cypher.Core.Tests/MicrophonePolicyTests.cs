@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/MicrophonePolicyTests.swift, case for case.
+// Ported from mac/Tests/DictationCoreTests/MicrophonePolicyTests.swift, case for case.
 // Test list, written before the code (Mac):
 // Device choice (table: user choice, connected devices, system default -> device used)
 // - Automatic follows the system default, also when that default is Bluetooth (AirPods)

@@ -1,7 +1,7 @@
 namespace Cypher.Logic.Views;
 
 // Every number and colour of the Settings and first-run windows, copied from the Mac app
-// (dictation-own/Sources/DictationApp). Each value names the Swift file and line it came from.
+// (mac/Sources/DictationApp). Each value names the Swift file and line it came from.
 // The WPF views (Cypher.Win/Views) and the PNG preview (tools/WindowPreview) both read these and
 // nothing else, so the two renderings cannot drift apart. Sizes are Mac points, used 1:1 as WPF
 // device independent pixels (both are 1/72 inch at 100 percent scale on their platform's model).

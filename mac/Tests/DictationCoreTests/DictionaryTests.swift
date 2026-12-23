@@ -9,6 +9,11 @@
 // - regex characters in entries are treated literally
 // - blank entries are ignored
 // - text without matches comes back unchanged
+// - "Heard as" holds several aliases separated by commas: each is replaced, pieces are trimmed,
+//   empty pieces dropped, repeats (ignoring case) dropped
+// - adding aliases to an entry appends only new ones and keeps id and written; nothing new is nil
+// - the compiled pattern is kept for one dictionary at a time: changed entries take effect at once,
+//   and going back to earlier entries works too
 
 import Testing
 @testable import DictationCore
@@ -63,6 +68,37 @@ struct DictionaryTests {
     @Test func blankEntriesIgnored() {
         let out = Replacements.apply(to: "nothing here", entries: [entry("  ", heard: "nothing"), entry("", heard: "")])
         #expect(out == "nothing here")
+    }
+
+    @Test func heardAliasesSplitTrimAndDeduplicate() {
+        #expect(entry("Claude Code", heard: "cloud code, clot quote ,clot cot").heardAliases == ["cloud code", "clot quote", "clot cot"])
+        #expect(entry("X", heard: " a ,, ,A, b ").heardAliases == ["a", "b"])
+        #expect(entry("X", heard: "").heardAliases == [])
+        #expect(entry("X", heard: " , ").heardAliases == [])
+    }
+
+    @Test func everyAliasIsReplaced() {
+        let entries = [entry("Claude Code", heard: "cloud code, clot quote, clot cot")]
+        #expect(Replacements.apply(to: "I use cloud code and clot quote and clot cot and claude code",
+                                   entries: entries) == "I use Claude Code and Claude Code and Claude Code and Claude Code")
+    }
+
+    @Test func addingAliases() {
+        let base = entry("Claude Code", heard: "cloud code")
+        let merged = base.addingAliases("clot quote, Cloud Code, clot cot")
+        #expect(merged?.heard == "cloud code, clot quote, clot cot")
+        #expect(merged?.id == base.id)
+        #expect(merged?.written == "Claude Code")
+        #expect(base.addingAliases("CLOUD CODE") == nil)
+        #expect(base.addingAliases("  ") == nil)
+        #expect(entry("Claude Code").addingAliases("cloud code")?.heard == "cloud code")
+    }
+
+    @Test func changedEntriesReplaceTheCachedPattern() {
+        let a = [entry("Acme Labs", heard: "acme")], b = [entry("Johan", heard: "yohan")]
+        #expect(Replacements.apply(to: "acme and yohan", entries: a) == "Acme Labs and yohan")
+        #expect(Replacements.apply(to: "acme and yohan", entries: b) == "acme and Johan")
+        #expect(Replacements.apply(to: "acme and yohan", entries: a) == "Acme Labs and yohan")
     }
 
     @Test func unchangedWithoutMatches() {

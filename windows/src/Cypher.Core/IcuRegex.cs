@@ -63,7 +63,77 @@ internal static class IcuRegex
     /// A letter, a digit (what ICU's case-insensitive [\p{L}\p{N}] holds) or one of
     /// <paramref name="others"/>, as one regex atom that also matches surrogate pairs.
     /// </summary>
-    public static string LetterOrDigit(string others) => "(?:[\\p{L}\\p{N}\u0345" + others + "]|" + AstralLetterOrDigit + ")";
+    /// <paramref name="bmpOnly"/> leaves the surrogate pairs out: exact for text without any, and
+    /// far faster, since the pair alternation is long.
+    public static string LetterOrDigit(string others, bool bmpOnly = false) =>
+        bmpOnly ? "[\\p{L}\\p{N}\u0345" + others + "]" : "(?:[\\p{L}\\p{N}\u0345" + others + "]|" + AstralLetterOrDigit + ")";
+
+    /// <summary>
+    /// A letter (what ICU's case-insensitive [\p{L}] holds, so U+0345 too) or one of
+    /// <paramref name="others"/>, as one regex atom that also matches surrogate pairs (unless
+    /// <paramref name="bmpOnly"/>, see <see cref="LetterOrDigit"/>).
+    /// </summary>
+    public static string Letter(string others, bool bmpOnly = false) =>
+        bmpOnly ? "[\\p{L}\u0345" + others + "]" : "(?:[\\p{L}\u0345" + others + "]|" + AstralLetter + ")";
+
+    /// <summary><see cref="LetterOrDigit"/> for a case-sensitive pattern, where ICU's \p{L} has no U+0345.</summary>
+    public static string LetterOrDigitExact(string others) => "(?:[\\p{L}\\p{N}" + others + "]|" + AstralLetterOrDigit + ")";
+
+    /// <summary><see cref="Letter"/> for a case-sensitive pattern, where ICU's \p{L} has no U+0345.</summary>
+    public static string LetterExact(string others) => "(?:[\\p{L}" + others + "]|" + AstralLetter + ")";
+
+    /// <summary>
+    /// <paramref name="text"/> with every BMP letter that ICU matches caselessly beyond .NET
+    /// (the <see cref="Caseless"/> table: "ς" and "σ", "ſ" and "s", the Kelvin sign and "k")
+    /// replaced by one member of its group, code unit for code unit. A case-insensitive
+    /// backreference ("\1") compares by ICU's folding on the Mac; .NET compares chars by its own
+    /// narrower table, so a pattern with one runs on this text and cuts its results from the
+    /// original, whose indices are the same.
+    /// </summary>
+    public static string FoldForBackreference(string text)
+    {
+        var chars = text.ToCharArray();
+        bool changed = false;
+        for (int i = 0; i < chars.Length; i++)
+        {
+            if (!BackreferenceFold.TryGetValue(chars[i], out var folded)) continue;
+            chars[i] = folded;
+            changed = true;
+        }
+        return changed ? new string(chars) : text;
+    }
+
+    private static readonly Dictionary<char, char> BackreferenceFold = BuildBackreferenceFold();
+
+    private static Dictionary<char, char> BuildBackreferenceFold()
+    {
+        // Groups of BMP scalars that ICU treats as one letter, joined over the table's pairs.
+        var group = new Dictionary<int, int>();
+        int Find(int x) { while (group.TryGetValue(x, out var p) && p != x) x = p; return x; }
+        var t = SwiftCharacterTables.IcuCaseless;
+        for (int i = 0; i < t.Length;)
+        {
+            int scalar = t[i], count = t[i + 1];
+            for (int k = 0; k < count; k++)
+            {
+                int other = t[i + 2 + k];
+                if (scalar > 0xFFFF || other > 0xFFFF) continue;
+                group.TryAdd(scalar, scalar);
+                group.TryAdd(other, other);
+                int a = Find(scalar), b = Find(other);
+                if (a != b) group[Math.Max(a, b)] = Math.Min(a, b);
+            }
+            i += 2 + count;
+        }
+        // Each member maps to the lower case of its group's root, so the folded text stays letters.
+        var map = new Dictionary<char, char>();
+        foreach (var scalar in group.Keys)
+        {
+            char root = char.ToLowerInvariant((char)Find(scalar));
+            if (root != scalar) map[(char)scalar] = root;
+        }
+        return map;
+    }
 
     private static int ClassEnd(string pattern, int start)
     {
@@ -96,9 +166,10 @@ internal static class IcuRegex
     /// the low surrogates that complete a letter or digit; runs of high surrogates with the same
     /// class share one entry.
     /// </summary>
-    private static readonly string AstralLetterOrDigit = BuildAstral();
+    private static readonly string AstralLetterOrDigit = BuildAstral(IsLetterOrDigit);
+    private static readonly string AstralLetter = BuildAstral(IsLetter);
 
-    private static string BuildAstral()
+    private static string BuildAstral(Func<int, bool> include)
     {
         var byHigh = new List<(char High, string Lows)>();
         for (int high = 0xD800; high <= 0xDBFF; high++)
@@ -107,7 +178,7 @@ internal static class IcuRegex
             int runStart = -1;
             for (int low = 0xDC00; low <= 0xE000; low++)
             {
-                bool hit = low < 0xE000 && IsLetterOrDigit(char.ConvertToUtf32((char)high, (char)low));
+                bool hit = low < 0xE000 && include(char.ConvertToUtf32((char)high, (char)low));
                 if (hit && runStart < 0) runStart = low;
                 if (!hit && runStart >= 0)
                 {
@@ -128,6 +199,8 @@ internal static class IcuRegex
         }
         return string.Join("|", parts);
     }
+
+    private static bool IsLetter(int scalar) => Rune.GetUnicodeCategory(new Rune(scalar)) <= UnicodeCategory.OtherLetter;
 
     private static bool IsLetterOrDigit(int scalar)
     {

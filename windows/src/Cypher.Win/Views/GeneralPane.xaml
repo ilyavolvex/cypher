@@ -168,6 +168,17 @@
                             </StackPanel>
                         </DockPanel>
 
+                        <!-- Verbal fillers (v1.2): "you know", "I mean" where commas set them apart. Off by default. -->
+                        <Border Style="{StaticResource RowDivider}" />
+                        <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">
+                            <ToggleButton DockPanel.Dock="Right" Style="{StaticResource InkToggle}" IsChecked="{Binding RemoveVerbalFillers}" VerticalAlignment="Center"
+                                          Margin="{x:Static v:Res.RowControlGap}" AutomationProperties.Name="{Binding VerbalFillersTitle}" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding VerbalFillersTitle}" Style="{x:Static v:Res.RowTitleText}" />
+                                <TextBlock Text="{Binding VerbalFillersDetail}" Style="{x:Static v:Res.RowDetailText}" Margin="{x:Static v:Res.RowTextGap}" />
+                            </StackPanel>
+                        </DockPanel>
+
                         <!-- Live text (v1.1): the words of the take above the pill while speaking. -->
                         <Border Style="{StaticResource RowDivider}" />
                         <DockPanel MinHeight="{x:Static v:Res.RowContentMinHeight}" Margin="{x:Static v:Res.RowPadding}">

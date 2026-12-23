@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/LanguageChoiceTests.swift, case for case.
+// Ported from mac/Tests/DictationCoreTests/LanguageChoiceTests.swift, case for case.
 // Test list, written before the code (Mac):
 // Choosing the language
 // - English speech: the Latin decode is confident and real words, the Cyrillic one is not: English

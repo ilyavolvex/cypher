@@ -56,21 +56,21 @@ final class LivePreview {
     }
 }
 
-/// The cheap text rules the preview applies, read once when the take starts: the same hesitation
-/// sounds, tidying and dictionary pairs as the pasted text, without the language choice and
-/// word boosting, which would cost several decodes per tick.
+/// The cheap text rules the preview applies, read once when the take starts: the same text
+/// pipeline as the pasted text (TextPipeline), without the language choice and word boosting,
+/// which would cost several decodes per tick, and without the final full stop and join.
 struct PreviewRules: Sendable {
     /// The alphabet every preview decode is held to: the selected one when there is one, else
     /// the language of the last dictation with text, else none (the model picks freely).
     var hint: DictationLanguage?
     var removeFillers: Bool
+    var removeVerbalFillers: Bool
     var languages: [DictationLanguage]
     var entries: [DictionaryEntry]
 
     func apply(_ text: String) -> String {
-        let spoken = removeFillers
-            ? Fillers.remove(from: text, languages: Fillers.candidates(selection: languages, decided: hint)) : text
-        return Replacements.apply(to: TextTidy.apply(spoken), entries: entries)
+        TextPipeline.apply(text, languages: Fillers.candidates(selection: languages, decided: hint),
+                           removeFillers: removeFillers, removeVerbalFillers: removeVerbalFillers, entries: entries)
     }
 }
 

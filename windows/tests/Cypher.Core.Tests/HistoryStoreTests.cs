@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/HistoryStoreTests.swift, case for case.
+// Ported from mac/Tests/DictationCoreTests/HistoryStoreTests.swift, case for case.
 // Test list, written before the code (Mac):
 // - a new store on a missing file is empty
 // - added items come back newest first

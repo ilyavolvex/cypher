@@ -15,6 +15,8 @@ namespace Cypher.Logic.Tests.Flow;
 //   length (the expected schedule, a third of the time busy); mixed lengths follow tick by tick
 // - audio of a skipped tick is not lost: every sample reaches the preview once, in order, and
 //   the tick after a skip gets the audio since the skipped one
+// - v1.2: the words run through the same TextPipeline as the paste (repeats, verbal fillers
+//   when switched on) and get no final full stop
 // - LivePacing.NextStart itself: one second at most, twice the tick's length after it ends
 // - a tick that finishes after the take ended updates nothing
 // - a preview that fails or skips (null) shows nothing new and the take goes on
@@ -185,6 +187,24 @@ public class LiveTextFlowTests
         Assert.Single(rig.Paster.Pasted);
     }
 
+    [Theory]
+    [InlineData(true, "update [So I think it works|the take]")]
+    [InlineData(false, "update [So, you know, I think it works|the take]")]
+    public void PreviewRunsTheTextPipeline(bool verbal, string expected)
+    {
+        var view = new FakeView();
+        // Four words and no period: the full stop stays a paste-only step.
+        var preview = new ScriptedPreview { Text = ("so, you know, I I think it works", "the take") };
+        using var rig = Rig(view, preview);
+        rig.Settings.RemoveVerbalFillers = verbal;
+        rig.Down();
+        rig.Flow();
+        rig.Ms(1200);
+        Assert.Equal(expected, view.Log[1]);
+        rig.Up();
+        rig.Ms(100);
+    }
+
     [Fact]
     public void NoPreviewNoView()
     {
@@ -226,9 +246,11 @@ public class LiveTextFlowTests
             if (Hold is { Task.IsCompleted: false } hold) return await hold.Task;
             if (Seconds.Length > 0) await clock.Delay(TimeSpan.FromSeconds(Seconds[Math.Min(tick, Seconds.Length) - 1]));
             if (Skip.Contains(tick)) return null;
-            return ("so uh this is.", "the take");
+            return Text;
         }
 
         public ManualClock? Clock;
+        /// <summary>What every tick returns: settled and tentative words.</summary>
+        public (string, string) Text = ("so uh this is.", "the take");
     }
 }

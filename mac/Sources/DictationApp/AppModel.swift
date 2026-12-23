@@ -547,7 +547,8 @@ package final class AppModel {
         // alphabet: the only one selected, else the language of the last dictation with text,
         // else none (the model picks the alphabet freely).
         let hint = alphabets.count == 1 ? alphabets[0] : lastLanguage.map { $0.language }.flatMap { alphabets.contains($0) ? $0 : nil }
-        let rules = PreviewRules(hint: hint, removeFillers: settings.removeFillers, languages: settings.languages,
+        let rules = PreviewRules(hint: hint, removeFillers: settings.removeFillers,
+                                 removeVerbalFillers: settings.removeVerbalFillers, languages: settings.languages,
                                  entries: dictionary.entries)
         let live = preview ?? LivePreview()
         preview = live
@@ -662,14 +663,15 @@ package final class AppModel {
             let raw = result.text
             let chosen = Self.describe(result)
             if let decision = result.decision, !raw.isEmpty { lastLanguage = (decision.language, Date()) }
-            // Fillers of the languages this take may be in; a filler that is a word in one of them stays.
-            let fillerLanguages = Fillers.candidates(selection: languages, decided: result.decision?.language)
-            let spoken = settings.removeFillers ? Fillers.remove(from: raw, languages: fillerLanguages) : raw
-            let tidy = Replacements.apply(to: TextTidy.apply(spoken), entries: dictionary.entries)
+            // The text rules for the languages this take may be in; a filler that is a word in one
+            // of them stays. The live preview runs the same pipeline.
+            let candidates = Fillers.candidates(selection: languages, decided: result.decision?.language)
+            let tidy = TextPipeline.apply(raw, languages: candidates, removeFillers: settings.removeFillers,
+                                          removeVerbalFillers: settings.removeVerbalFillers, entries: dictionary.entries)
             // Last: a finished statement the engine left open gets its full stop (see SentenceEnd).
             // Not in a terminal, where a dictation is usually a command.
             let language = result.decision?.language ?? (languages.count == 1 ? languages.first : nil)
-            let text = probe.isTerminal ? tidy : SentenceEnd.close(tidy, language: language)
+            let text = probe.isTerminal ? tidy : SentenceEnd.close(tidy, language: language, candidates: candidates)
             guard !text.isEmpty else { return (chosen + "nothing to paste", !secureNow()) }
             // Join the text around the cursor: a space after earlier words, no forced capital in
             // the middle of a sentence, and one space after the dictation to go on typing.
@@ -690,7 +692,7 @@ package final class AppModel {
             // History and the kept audio; the paste is attempted whatever it says.
             let secureReading = SecureInputCheck.read(focus: probe.focus, role: probe.focusedRole)
             let secure = secureReading.verdict.isPasswordContext
-            let outcome = paster.paste(pasted, clipboardText: joined, secureInputOn: secureReading.facts.flagOn)
+            let outcome = paster.paste(pasted, clipboardText: joined, secureInputOn: secureReading.keepsTranscriptOnClipboard)
             if secureReading.facts.flagOn { TimingLog.note(secureReading.logNote(pasteAttempted: outcome == .pasted)) }
             switch outcome {
             case .pasted:

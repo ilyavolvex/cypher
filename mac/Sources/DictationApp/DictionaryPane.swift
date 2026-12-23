@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Words and names to spell a certain way. A new word is typed in the bar at the top and added
 /// with Return; rows edit in place; hover or right-click to delete. A word that is already in
-/// the list is not added twice: its row lights up instead.
+/// the list is not added twice: a new "Heard as" is added to its row, and the row lights up.
 struct DictionaryPane: View {
     let model: AppModel
     @Binding var scrolled: Bool
@@ -86,7 +86,7 @@ struct DictionaryPane: View {
                     }
                     // What the second column is for, said once under the table, where a short
                     // list would otherwise end in nothing.
-                    Text("\u{201C}Heard as\u{201D} is optional. Fill it in when \(AppInfo.name) keeps writing a word the same wrong way.")
+                    Text("\u{201C}Heard as\u{201D} is optional. Fill it in when \(AppInfo.name) keeps writing a word the same wrong way, separated by commas for several.")
                         .font(.system(size: 12))
                         .foregroundStyle(Ink.tertiary)
                         .lineSpacing(1.5)
@@ -109,10 +109,19 @@ struct DictionaryPane: View {
     private func add() {
         let written = newWritten.trimmingCharacters(in: .whitespaces)
         guard !written.isEmpty else { return }
-        // The same word twice would only make two rows fight over one spelling: show the one
-        // that is there and keep what was typed, so the user sees why nothing was added.
+        // The same word twice would only make two rows fight over one spelling. New "Heard as"
+        // aliases go into the row that is there; with nothing new, that row is shown and what was
+        // typed is kept, so the user sees why nothing was added.
         if let existing = model.dictionary.entries.first(where: { $0.written.compare(written, options: .caseInsensitive) == .orderedSame }) {
+            guard let merged = existing.addingAliases(newHeard) else {
+                flash(existing.id)
+                return
+            }
+            model.updateWord(merged)
+            newWritten = ""
+            newHeard = ""
             flash(existing.id)
+            focus = .written
             return
         }
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) {
@@ -188,6 +197,11 @@ struct DictionaryRow: View {
         }
         .onChange(of: written) { save() }
         .onChange(of: heard) { save() }
+        // The add bar can append aliases to this word; show them without waiting for a redraw
+        // from scratch. Saving the same value again is a no-op in the store.
+        .onChange(of: entry.heard) { _, stored in
+            if heard.trimmingCharacters(in: .whitespaces) != stored { heard = stored }
+        }
         .contextMenu {
             Button("Delete", role: .destructive, action: delete)
         }

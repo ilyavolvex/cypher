@@ -1,7 +1,7 @@
 # Engine test: does Parakeet v3 pick English or Russian by itself?
 
 Parakeet TDT 0.6B v3 int8 through sherpa-onnx (Python), greedy search, no language control,
-on the Mac app's spoken corpus (`dictation-own/Tests/EngineTests/LanguageCorpus.swift`,
+on the Mac app's spoken corpus (`mac/Tests/EngineTests/LanguageCorpus.swift`,
 tuning set plus held-out set, audio made with `say` at 16 kHz).
 
 Setup once:

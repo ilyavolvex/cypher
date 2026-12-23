@@ -15,8 +15,11 @@ package final class Settings {
     /// The chosen microphone's name as it was when picked, so the window can still say which
     /// one it is while it is unplugged. nil for Automatic and for a choice made by an older build.
     var microphoneName: String? { didSet { defaults.set(microphoneName, forKey: "microphoneName") } }
-    /// Drop hesitation sounds such as "uh" and "um" from the text.
+    /// Drop hesitation sounds such as "uh" and "um", and accidental repeats ("I I"), from the text.
+    /// The key keeps its first name so the choice survives the update.
     var removeFillers: Bool { didSet { defaults.set(removeFillers, forKey: "removeFillers") } }
+    /// Drop verbal fillers ("you know", "I mean") where commas set them apart. Off by default.
+    var removeVerbalFillers: Bool { didSet { defaults.set(removeVerbalFillers, forKey: "removeVerbalFillers") } }
     /// Show the words above the pill while speaking (display only; the pasted text is the same
     /// either way). Off by default: with it off no preview work runs at all.
     var showLiveText: Bool { didSet { defaults.set(showLiveText, forKey: "showLiveText") } }
@@ -41,6 +44,7 @@ package final class Settings {
         microphoneUID = defaults.string(forKey: "microphoneUID")
         microphoneName = defaults.string(forKey: "microphoneName")
         removeFillers = defaults.object(forKey: "removeFillers") as? Bool ?? true
+        removeVerbalFillers = defaults.bool(forKey: "removeVerbalFillers")
         showLiveText = defaults.bool(forKey: "showLiveText")
         globeKeySkipped = defaults.bool(forKey: "globeKeySkipped")
         fnKeySeen = defaults.bool(forKey: "fnKeySeen")

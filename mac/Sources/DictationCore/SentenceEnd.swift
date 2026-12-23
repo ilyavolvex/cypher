@@ -23,29 +23,39 @@ public enum SentenceEnd {
     /// short dictation is deliberately no exception: "Dr. Smith" would look like two sentences.
     public static let minimumWords = 4
 
-    /// `language` is the language the take was decided to be in; nil checks the last word
-    /// against the lists of every language.
-    public static func close(_ text: String, language: DictationLanguage? = nil) -> String {
-        let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    /// `language` is the language the take was decided to be in. When it is nil, the last word is
+    /// checked against the lists of `candidates` (the languages the take may be in), and only
+    /// without candidates against every list: an English take must not lose its period because
+    /// "door" or "over" leaves a sentence open in a language the user does not speak.
+    ///
+    /// A text ending in a line break (a spoken "new line" at the end) is left exactly as it is.
+    /// With several lines only the last one is judged, so a short last line gets no period.
+    public static func close(_ text: String, language: DictationLanguage? = nil, candidates: [DictationLanguage] = []) -> String {
+        // Spaces and tabs at the ends go, line breaks are kept.
+        let body = RegexCache.replace(text, "^[ \\t]+|[ \\t]+$", "")
+        guard !body.hasSuffix("\n") else { return text }
+        let line = body.split(separator: "\n", omittingEmptySubsequences: false).last.map(String.init) ?? body
         // The last character that is not a closing quote or bracket decides.
-        guard let last = body.reversed().first(where: { !Joiner.closers.contains($0) }),
+        guard let last = line.reversed().first(where: { !Joiner.closers.contains($0) }),
               last.isLetter || last.isNumber else { return text }
-        guard wordCount(body) >= minimumWords else { return text }
-        guard !endsOpen(body, language: language) else { return text }
+        guard wordCount(line) >= minimumWords else { return text }
+        guard !endsOpen(line, language: language, candidates: candidates) else { return text }
         // Behind closing quotes and brackets: "(see the file)." and «так». keep the closer inside
         // the sentence, which is the rule in Russian and the common one for brackets in English.
         return body + "."
     }
 
     /// Whether the last word leaves the sentence open.
-    static func endsOpen(_ text: String, language: DictationLanguage?) -> Bool {
+    static func endsOpen(_ text: String, language: DictationLanguage?, candidates: [DictationLanguage]) -> Bool {
         guard let run = text.split(whereSeparator: \.isWhitespace).last else { return false }
         let word = run.trimmingCharacters(in: .punctuationCharacters).lowercased()
         if let language { return openEndings[language]?.contains(word) ?? false }
+        if !candidates.isEmpty { return candidates.contains { openEndings[$0]?.contains(word) ?? false } }
         return openEndings.values.contains { $0.contains(word) }
     }
 
     /// Words a statement does not end on, for the languages people most often dictate in here.
+    /// (The brief listed Dutch "of" twice; it is in the set once.)
     /// Left out on purpose: words that also end sentences often enough, such as English "on",
     /// "in", "so", "then", German separable prefixes ("auf", "an", "mit") and Russian "как".
     static let openEndings: [DictationLanguage: Set<String>] = [
@@ -64,6 +74,19 @@ public enum SentenceEnd {
                   "notre", "votre"],
         .spanish: ["el", "la", "los", "las", "un", "una", "unos", "unas", "y", "e", "o", "u", "pero", "que", "porque",
                    "si", "de", "del", "a", "al", "con", "para", "por", "en", "mi", "tu", "su", "mis", "tus", "sus"],
+        .finnish: ["ja", "tai", "mutta", "että", "koska", "jos", "kun", "vaikka", "eli", "sekä", "vai", "kuin", "joka", "mikä"],
+        .polish: ["i", "a", "ale", "lub", "albo", "że", "żeby", "bo", "ponieważ", "jeśli", "gdy", "nie", "w", "na", "z", "do",
+                  "od", "dla", "po", "o", "za", "przed", "przez", "bez", "nad", "pod", "między"],
+        .italian: ["il", "lo", "la", "i", "gli", "le", "un", "uno", "una", "e", "o", "ma", "che", "perché", "se", "di", "a",
+                   "da", "in", "con", "su", "per", "tra", "fra", "del", "della", "dei", "delle", "al", "alla", "nel", "nella"],
+        .portuguese: ["o", "a", "os", "as", "um", "uma", "uns", "umas", "e", "ou", "mas", "que", "porque", "se", "de", "do",
+                      "da", "dos", "das", "em", "no", "na", "com", "para", "por", "meu", "minha", "seu", "sua", "nosso", "nossa"],
+        .dutch: ["de", "het", "een", "en", "of", "maar", "want", "omdat", "dat", "als", "van", "in", "op", "met", "voor",
+                 "naar", "bij", "uit", "over", "door", "onder", "tussen", "mijn", "jouw", "ons", "hun"],
+        .swedish: ["en", "ett", "och", "eller", "men", "att", "för", "om", "när", "eftersom", "av", "i", "på", "med", "till",
+                   "från", "hos", "under", "över", "mellan", "min", "mitt", "din", "ditt", "vår", "vårt"],
+        .czech: ["a", "i", "ale", "nebo", "že", "aby", "protože", "když", "pokud", "jestli", "ne", "v", "ve", "na", "s", "se",
+                 "z", "ze", "k", "ke", "do", "od", "pro", "po", "o", "za", "u", "při", "bez", "přes", "nad", "pod", "před", "mezi"],
     ]
 
     /// Whitespace-separated runs that hold at least one letter or digit ("I'll" is one word).

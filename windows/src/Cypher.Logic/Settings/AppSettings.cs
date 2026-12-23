@@ -75,11 +75,21 @@ public sealed class AppSettings
         set => Write("microphoneName", value);
     }
 
-    /// <summary>Drop hesitation sounds such as "uh" and "um" from the text.</summary>
+    /// <summary>
+    /// Drop hesitation sounds such as "uh" and "um", and accidental repeats ("I I"), from the
+    /// text. The key keeps its first name so the choice survives the update.
+    /// </summary>
     public bool RemoveFillers
     {
         get => Read<bool?>("removeFillers") ?? true;
         set => Write("removeFillers", value);
+    }
+
+    /// <summary>Drop verbal fillers ("you know", "I mean") where commas set them apart. Off by default.</summary>
+    public bool RemoveVerbalFillers
+    {
+        get => Read<bool?>("removeVerbalFillers") ?? false;
+        set => Write("removeVerbalFillers", value);
     }
 
     /// <summary>

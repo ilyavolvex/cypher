@@ -9,7 +9,7 @@
 
 APP_NAME     := Cypher
 BUNDLE_ID    := ai.volvex.cypher
-VERSION      := 1.1
+VERSION      := 1.2
 SIGN_NAME    := Cypher Signing
 
 NEXT_BUILD   := $(shell n=1; while [ -e builds/build-$$(printf %02d $$n) ]; do n=$$((n+1)); done; printf build-%02d $$n)
@@ -49,7 +49,12 @@ define assemble
 	@# Only the one pair the app plays (made by scripts/build_sounds.py); the older click files in
 	@# Resources/Sounds are not shipped.
 	cp Resources/Sounds/start.wav Resources/Sounds/stop.wav "$(1)/$(APP_NAME).app/Contents/Resources/"
-	@# App icon (AppIcon.icns, CFBundleIconFile) and the menu bar glyph, finished art from Resources/Icons.
+	@# App icon and menu bar glyph, finished art from Resources/Icons. Assets.car (CFBundleIconName) is
+	@# the same icon in Apple's layered format: with only AppIcon.icns, macOS 27 puts a light plate
+	@# behind the 16 px icon in Finder lists. After editing Resources/AppIcon.icon, recompile it with
+	@#   xcrun actool Resources/AppIcon.icon --compile <temp dir> --app-icon AppIcon --platform macosx
+	@#     --minimum-deployment-target 15.0 --output-partial-info-plist <temp dir>/partial.plist
+	@# and copy only Assets.car here; the app itself still loads our AppIcon.icns.
 	cp Resources/Icons/* "$(1)/$(APP_NAME).app/Contents/Resources/"
 	@# The binary links FluidAudio (Apache-2.0), whose licence must travel with it.
 	cp LICENSE THIRD-PARTY-NOTICES.md "$(1)/$(APP_NAME).app/Contents/Resources/"

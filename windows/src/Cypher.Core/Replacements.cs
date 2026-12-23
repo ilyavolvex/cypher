@@ -13,15 +13,74 @@ public sealed record DictionaryEntry(
 {
     [JsonPropertyName("id"), JsonPropertyOrder(1), JsonRequired]
     public Guid Id { get; init; } = Guid.NewGuid();
+
+    /// <summary>
+    /// The ways the engine mishears the word: <see cref="Heard"/> split on commas, each piece
+    /// trimmed, empty pieces dropped, and a piece that repeats an earlier one (ignoring case) left
+    /// out. The stored <see cref="Heard"/> stays one string, so the dictionary file keeps its format.
+    /// </summary>
+    public IReadOnlyList<string> HeardAliases()
+    {
+        var seen = new HashSet<string>(SwiftText.CanonicalComparer);
+        var aliases = new List<string>();
+        foreach (var piece in Heard.Split(','))
+        {
+            // string.Trim removes exactly Foundation's whitespacesAndNewlines.
+            var alias = piece.Trim();
+            if (alias.Length == 0 || !seen.Add(SwiftText.Lowercased(alias))) continue;
+            aliases.Add(alias);
+        }
+        return aliases;
+    }
+
+    /// <summary>
+    /// This entry with the aliases of <paramref name="newHeard"/> (comma separated) added after its
+    /// own, or null when <paramref name="newHeard"/> brings no alias the entry does not already have.
+    /// Used when a word that is already in the list is added again with a new "Heard as".
+    /// </summary>
+    public DictionaryEntry? AddingAliases(string newHeard)
+    {
+        var current = HeardAliases();
+        var known = new HashSet<string>(current.Select(SwiftText.Lowercased), SwiftText.CanonicalComparer);
+        var added = new DictionaryEntry(Written, newHeard).HeardAliases().Where(a => !known.Contains(SwiftText.Lowercased(a))).ToList();
+        if (added.Count == 0) return null;
+        return this with { Heard = string.Join(", ", current.Concat(added)) };
+    }
 }
 
 /// <summary>Applies dictionary entries to a finished transcript.</summary>
 public static class Replacements
 {
     /// <summary>
-    /// Replaces every whole-word, case-insensitive match of an entry's heard phrase (and of its
-    /// written form, so casing gets normalised) with the written form. Longer phrases go first so
-    /// "Maria Lindqvist" is not split by a shorter "Maria" entry.
+    /// The last dictionary pattern and its compiled form. The same dictionary gives the same
+    /// pattern on every dictation and preview tick; an edited one replaces it, so old patterns
+    /// do not pile up as they would in <see cref="RegexCache"/>.
+    /// </summary>
+    private static (string Pattern, Regex Regex)? _last;
+    private static readonly Lock LastLock = new();
+
+    private static Regex? Compiled(string pattern)
+    {
+        lock (LastLock)
+        {
+            if (_last is { } last && last.Pattern == pattern) return last.Regex;
+            try
+            {
+                var regex = new Regex(pattern, IcuRegex.Options);
+                _last = (pattern, regex);
+                return regex;
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Replaces every whole-word, case-insensitive match of each of an entry's heard aliases (and
+    /// of its written form, so casing gets normalised) with the written form. Longer phrases go
+    /// first so "Maria Lindqvist" is not split by a shorter "Maria" entry.
     /// </summary>
     public static string Apply(string text, IEnumerable<DictionaryEntry> entries)
     {
@@ -30,7 +89,7 @@ public static class Replacements
         {
             var written = entry.Written.Trim();
             if (written.Length == 0) continue;
-            foreach (var phrase in new[] { entry.Heard, written })
+            foreach (var phrase in entry.HeardAliases().Append(written))
             {
                 var words = SwiftText.Split(phrase, SwiftText.IsWhitespace);
                 if (words.Count == 0) continue;
@@ -47,9 +106,8 @@ public static class Replacements
         // Letters and digits on either side mean we are inside another word.
         var edge = IcuRegex.LetterOrDigit("");
         var pattern = "(?<!" + edge + ")(?:" + alternatives + ")(?!" + edge + ")";
-        Regex regex;
-        try { regex = new Regex(pattern, IcuRegex.Options); }
-        catch (ArgumentException) { return text; }
+        // Built from the user's words: without a usable pattern the text stays as it is.
+        if (Compiled(pattern) is not { } regex) return text;
 
         var result = new StringBuilder();
         int cursor = 0;

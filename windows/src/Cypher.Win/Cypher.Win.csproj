@@ -10,7 +10,7 @@
     <!-- Identity. Version is the single source: the release script reads it with
          `dotnet msbuild src/Cypher.Win/Cypher.Win.csproj -getProperty:Version`. Title becomes the
          exe's FileDescription, the name Task Manager shows. Icon built by tools/IconBuild. -->
-    <Version>1.1.1</Version>
+    <Version>1.2.0</Version>
     <FileVersion>$(Version).0</FileVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>Volvex AI Oy</Company>

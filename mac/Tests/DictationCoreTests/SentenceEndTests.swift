@@ -11,6 +11,11 @@
 // - a take released mid-thought, ending on an article, conjunction, preposition or possessive
 //   of its language, gets no period (en, ru and the other listed languages); a word that is
 //   only open in another language still gets one when the language is known
+// - the open endings of Finnish, Polish, Italian, Portuguese, Dutch, Swedish and Czech
+// - line breaks: text ending in a line break is unchanged; with several lines only the last
+//   one is judged (a short last line gets no period, a long one does); a leading break stays
+// - language not decided: only the candidate languages' open endings count, so English last
+//   words that are open in Dutch or Swedish still close with English + Finnish selected
 
 import Testing
 @testable import DictationCore
@@ -58,6 +63,13 @@ struct SentenceEndTests {
         Row(input: "And then he wrote \"", output: "And then he wrote \""),
         Row(input: "", output: ""),
         Row(input: "...", output: "..."),
+        // Line breaks.
+        Row(input: "We will ship it on Friday\n", output: "We will ship it on Friday\n"),
+        Row(input: "\n\n", output: "\n\n"),
+        Row(input: "We will ship it on Friday\nThanks", output: "We will ship it on Friday\nThanks"),
+        Row(input: "Hello\nWe will ship it on Friday", output: "Hello\nWe will ship it on Friday."),
+        Row(input: "\nWe will ship it on Friday", output: "\nWe will ship it on Friday."),
+        Row(input: "Dear Anna,\n\nBest regards", output: "Dear Anna,\n\nBest regards"),
     ]
 
     @Test(arguments: rows) func close(_ row: Row) {
@@ -82,5 +94,37 @@ struct SentenceEndTests {
         #expect(SentenceEnd.close("Мы отправим это завтра", language: .russian) == "Мы отправим это завтра.")
         // "de" leaves a French sentence open, not an English one.
         #expect(SentenceEnd.close("We met the team of Rene de", language: .english) == "We met the team of Rene de.")
+    }
+
+    static let candidateRows: [(String, [DictationLanguage], String)] = [
+        ("Please close the door", [.english, .finnish], "Please close the door."),
+        ("I am glad that we met", [.english, .finnish], "I am glad that we met."),
+        ("That is what I want to do", [.english, .finnish], "That is what I want to do."),
+        ("I think the game is over", [.english, .finnish], "I think the game is over."),
+        ("We will send it to the", [.english, .finnish], "We will send it to the"),
+        ("Ik zag gisteren de man en de", [.dutch], "Ik zag gisteren de man en de"),
+    ]
+
+    @Test(arguments: candidateRows)
+    func undecidedLanguageUsesCandidates(_ text: String, _ candidates: [DictationLanguage], _ expected: String) {
+        #expect(SentenceEnd.close(text, language: nil, candidates: candidates) == expected)
+    }
+
+    static let openRows: [(String, DictationLanguage)] = [
+        ("Mä soitan sille huomenna ja", .finnish),
+        ("Zadzwonię do niego jutro i", .polish),
+        ("Lo chiamo io domani perché", .italian),
+        ("Vou ligar para ele amanhã com", .portuguese),
+        ("Ik bel hem morgen omdat", .dutch),
+        ("Jag ringer honom imorgon eftersom", .swedish),
+        ("Zavolám mu zítra ráno protože", .czech),
+    ]
+
+    @Test(arguments: openRows)
+    func moreLanguagesStayOpen(_ text: String, _ language: DictationLanguage) {
+        #expect(SentenceEnd.close(text, language: language) == text)
+        // The same take finished one word earlier is a statement and closes.
+        let finished = String(text[..<text.lastIndex(of: " ")!])
+        #expect(SentenceEnd.close(finished, language: language) == finished + ".")
     }
 }

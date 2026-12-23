@@ -63,6 +63,7 @@ internal sealed class FlowRig : IDisposable
     public void Up() { Hotkeys.IsHolding = false; Hotkeys.Raise(HotkeyEvent.Up); }
     public void Escape() { Hotkeys.IsHolding = false; Hotkeys.Raise(HotkeyEvent.Escape); }
     public void OtherKey() => Hotkeys.Raise(HotkeyEvent.OtherKey);
+    public void KeyBetween() => Hotkeys.Raise(HotkeyEvent.KeyBetween);
     public void Flow() => Recorder.RaiseFlowing(Recorder.LastSession);
 
     /// <summary>The usual dictation: press, audio at 30 ms, hold, release, let everything finish.</summary>

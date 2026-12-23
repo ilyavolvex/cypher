@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/DictationLanguageTests.swift, case for case.
+// Ported from mac/Tests/DictationCoreTests/DictationLanguageTests.swift, case for case.
 // Test list, written before the code (Mac):
 // - English is first in the picker; the rest are sorted by name; every language appears once
 // - every language has a plain English name, and no two share a name or a code

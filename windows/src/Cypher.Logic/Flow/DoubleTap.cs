@@ -2,13 +2,13 @@ namespace Cypher.Logic.Flow;
 
 /// <summary>
 /// Spots the double-tap that locks a take hands free: a clean tap of the shortcut, then a second
-/// press soon after that is released quickly too. No Mac counterpart (the Mac app has only the
-/// hold). Kept beside <see cref="Core.HoldGesture"/> rather than in it, because HoldGesture is a
+/// press soon after that is released quickly too. Mac counterpart: the tap half of
+/// <c>TakeGesture</c>. Kept beside <see cref="Core.HoldGesture"/> rather than in it, because HoldGesture is a
 /// line-for-line port of the Mac and the hold must behave exactly as before.
 /// </summary>
 /// <remarks>
-/// Times are <see cref="Interfaces.IClock.Now"/> seconds. Only key events of the shortcut and
-/// "another key went down" reach this; the flow decides what a lock means.
+/// Times are <see cref="Interfaces.IClock.Now"/> seconds. Only key events of the shortcut,
+/// "another key went down" and "a key between taps" reach this; the flow decides what a lock means.
 /// </remarks>
 public sealed class DoubleTap
 {
@@ -37,6 +37,12 @@ public sealed class DoubleTap
 
     /// <summary>Another key went down: the current press is no longer a clean tap.</summary>
     public void OtherKey() => _clean = false;
+
+    /// <summary>
+    /// Another key went down after a tap's release and before the next press: the next press
+    /// cannot be the second of a double-tap. Mac: <c>TakeGesture.keyBetween</c>.
+    /// </summary>
+    public void KeyBetween() => _tapUpAt = null;
 
     /// <summary>True when this release completes a double-tap: the take should lock.</summary>
     public bool Up(double now)

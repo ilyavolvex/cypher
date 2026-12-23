@@ -254,6 +254,8 @@ internal static class Screens
             q.RowDivider(colX, colW, yy); yy += LogicGrid.Hairline;
             yy += Row(q, colX, colW, yy, vm.FillersTitle, vm.FillersDetail, Controls.ToggleWidth, Controls.ToggleHeight, (cx, cy) => q.Toggle(cx, cy, vm.RemoveFillers));
             q.RowDivider(colX, colW, yy); yy += LogicGrid.Hairline;
+            yy += Row(q, colX, colW, yy, vm.VerbalFillersTitle, vm.VerbalFillersDetail, Controls.ToggleWidth, Controls.ToggleHeight, (cx, cy) => q.Toggle(cx, cy, vm.RemoveVerbalFillers));
+            q.RowDivider(colX, colW, yy); yy += LogicGrid.Hairline;
             yy += Row(q, colX, colW, yy, vm.LiveTextTitle, vm.LiveTextDetail, Controls.ToggleWidth, Controls.ToggleHeight, (cx, cy) => q.Toggle(cx, cy, vm.LiveText));
             return yy - cardTop;
         }

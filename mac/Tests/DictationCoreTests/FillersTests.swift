@@ -12,6 +12,16 @@
 // - several languages of one alphabet selected (the take's language is not known): only fillers
 //   that are no real word in any of them go
 // - which languages a take may be in, from the selection and the language choice
+// - v1.2 hesitation sounds: French "euh", "euhm", "heu"; Spanish and Italian "eh", Italian "ehm";
+//   Polish "yy", "ee"; Ukrainian "е-е", "ее"; Greek "εε", "ε-ε", "εμ", "μμ"
+// - never stripped: "я ем" (I eat) in Russian and Ukrainian, Russian "ее" (her), a single
+//   Greek "ε", Bulgarian "е", German "eh" (anyway), also when combined with a language whose
+//   sound it is
+// - every language's sounds checked against a table of real short words of all 25 languages
+// - verbal fillers (opt in): between commas, after a conjunction, opening and closing a
+//   sentence, English, Russian and Finnish; bare "like" and prose never touched; "Like," alone
+//   kept; only the candidate languages' phrases; text without a match byte identical
+// - verbal fillers inside quotation marks stay (straight, curly, guillemets); one outside still goes
 
 import Testing
 @testable import DictationCore
@@ -75,6 +85,29 @@ struct FillersTests {
         ("Like, you know, niinku, whatever.", en, "Like, you know, niinku, whatever."),
         ("Ну, это да.", [.russian], "Ну, это да."),
         ("To err is human. Hmmph.", en, "To err is human. Hmmph."),
+        // v1.2 languages
+        ("Euh, je pense que oui.", [.french], "Je pense que oui."),
+        ("C'est, euhm, bien.", [.french], "C'est, bien."),
+        ("Heu, d'accord.", [.french], "D'accord."),
+        ("Eh, creo que sí.", [.spanish], "Creo que sí."),
+        ("Ehm, penso di sì.", [.italian], "Penso di sì."),
+        ("Yy, myślę, że tak.", [.polish], "Myślę, że tak."),
+        ("To jest, eee, dobre.", [.polish], "To jest, dobre."),
+        ("Е-е, я думаю, що так.", [.ukrainian], "Я думаю, що так."),
+        ("Це, еее, добре.", [.ukrainian], "Це, добре."),
+        ("Εε, νομίζω ναι.", [.greek], "Νομίζω ναι."),
+        ("Ε-ε, ναι.", [.greek], "Ναι."),
+        ("Είναι, εμ, καλό.", [.greek], "Είναι, καλό."),
+        ("Μμ, ναι.", [.greek], "Ναι."),
+        // Real words that look like the new sounds
+        ("Я ем суп.", [.russian], "Я ем суп."),
+        ("Я ем суп.", [.ukrainian], "Я ем суп."),
+        ("Я ем суп.", [.russian, .ukrainian], "Я ем суп."),
+        ("Я видел ее вчера.", [.russian, .ukrainian], "Я видел ее вчера."),
+        ("Ε, τι λες;", [.greek], "Ε, τι λες;"),
+        ("Това е добре.", [.bulgarian, .ukrainian], "Това е добре."),
+        ("Das ist eh klar.", [.german, .spanish], "Das ist eh klar."),
+        ("Eh, creo que sí.", [.german, .spanish], "Eh, creo que sí."),
         // No fillers: byte identical, even with odd spacing
         ("Hello  there ,odd spacing", en, "Hello  there ,odd spacing"),
         ("Really?! Yes.", en, "Really?! Yes."),
@@ -87,6 +120,90 @@ struct FillersTests {
 
     @Test func otherPunctuationKeptWhenFillersPresent() {
         #expect(Fillers.remove(from: "Really?! Um, yes.", languages: Self.en) == "Really?! Yes.")
+    }
+
+    /// Short real words of each language that look like a hesitation sound somewhere. None may be
+    /// removed when its language is a candidate, whichever other language is selected with it.
+    static let realWords: [(DictationLanguage, String)] = [
+        (.german, "er"), (.german, "um"), (.german, "eh"),
+        (.portuguese, "um"), (.dutch, "er"), (.danish, "er"), (.swedish, "er"),
+        (.czech, "um"), (.slovak, "um"), (.slovenian, "um"), (.croatian, "um"),
+        (.estonian, "öö"),
+        (.russian, "ем"), (.russian, "ее"), (.ukrainian, "ем"), (.ukrainian, "є"), (.bulgarian, "е"),
+        (.greek, "ε"), (.greek, "με"),
+    ]
+
+    @Test func realWordsSurviveEveryLanguagePair() {
+        for (language, word) in Self.realWords {
+            for other in DictationLanguage.allCases {
+                let text = "x \(word) y"
+                #expect(Fillers.remove(from: text, languages: [language, other]) == text, "\(word) (\(language)) with \(other)")
+            }
+        }
+    }
+
+    /// No language lists a sound that is a real word in that same language.
+    @Test func noLanguageRemovesItsOwnRealWords() {
+        for language in DictationLanguage.allCases {
+            #expect(Fillers.removable(for: [language]).allSatisfy { !Fillers.realWords(language).contains($0) }, "\(language)")
+        }
+    }
+
+    static let verbalCases: [(String, [DictationLanguage], String)] = [
+        ("It is, you know, fine.", en, "It is, fine."),
+        ("And, you know, then we left.", en, "And then we left."),
+        ("We went, and, you know, then we left.", en, "We went, and then we left."),
+        ("So, like, we shipped it.", en, "So we shipped it."),
+        ("We tried, so, like, we left.", en, "We tried, so we left."),
+        ("We tried, but, I mean, it failed.", en, "We tried, but it failed."),
+        ("I mean, it works.", en, "It works."),
+        ("You know, I mean, it works.", en, "It works."),
+        ("It works, you know.", en, "It works."),
+        ("It was big, like.", en, "It was big."),
+        ("Basically, we ship.", en, "We ship."),
+        ("We ship. Like, today.", en, "We ship. Today."),
+        ("Is it done, you know?", en, "Is it done?"),
+        // Never touched
+        ("I like apples.", en, "I like apples."),
+        ("It looks like a bug.", en, "It looks like a bug."),
+        ("Do it like a normal hold.", en, "Do it like a normal hold."),
+        ("Like a normal hold.", en, "Like a normal hold."),
+        ("Like,", en, "Like,"),
+        ("You know the answer.", en, "You know the answer."),
+        ("I mean it.", en, "I mean it."),
+        ("Do you know, or not?", en, "Do you know, or not?"),
+        ("It is, you know, fine.", [.russian], "It is, you know, fine."),
+        // Russian
+        ("Типа, я не знаю.", [.russian], "Я не знаю."),
+        ("Это, короче, сложно.", [.russian], "Это, сложно."),
+        ("И, как бы, потом ушли.", [.russian], "И потом ушли."),
+        ("В общем, всё готово.", [.russian], "Всё готово."),
+        ("Ну типа, всё.", [.russian], "Всё."),
+        ("Ну короче, всё готово.", [.russian], "Всё готово."),
+        ("Всё готово, знаешь.", [.russian], "Всё готово."),
+        ("Я знаешь кого видел.", [.russian], "Я знаешь кого видел."),
+        // Finnish
+        ("Niinku, mä en tiedä.", [.finnish], "Mä en tiedä."),
+        ("Se on, tota, hyvä.", [.finnish], "Se on, hyvä."),
+        ("Ja, niin kuin, sitten lähdettiin.", [.finnish], "Ja sitten lähdettiin."),
+        ("Se on hyvä, silleen.", [.finnish], "Se on hyvä."),
+        ("Tavallaan, se toimii.", [.finnish], "Se toimii."),
+        // Quoted text is never touched, and the text around it keeps its spaces, marks and case
+        ("He said \"It is, you know, fine.\"", en, "He said \"It is, you know, fine.\""),
+        ("He said \u{201C}It is, you know, fine.\u{201D}", en, "He said \u{201C}It is, you know, fine.\u{201D}"),
+        ("He said \u{00AB}It is, you know, fine.\u{00BB}", en, "He said \u{00AB}It is, you know, fine.\u{00BB}"),
+        ("You know, he said \"It is, you know, fine.\" and left.", en, "He said \"It is, you know, fine.\" and left."),
+        ("He said, you know, \"I mean, it works.\"", en, "He said, \"I mean, it works.\""),
+        ("\"I mean, it works\", he said, you know.", en, "\"I mean, it works\", he said."),
+        ("\"It works\", you know.", en, "\"It works\"."),
+        ("\"One\", you know, \"two\".", en, "\"One\", \"two\"."),
+        // No match: byte identical
+        ("Hello  there ,odd spacing", en, "Hello  there ,odd spacing"),
+    ]
+
+    @Test(arguments: verbalCases)
+    func verbal(_ input: String, _ languages: [DictationLanguage], _ expected: String) {
+        #expect(Fillers.removeVerbal(from: input, languages: languages) == expected)
     }
 
     @Test func candidateLanguages() {

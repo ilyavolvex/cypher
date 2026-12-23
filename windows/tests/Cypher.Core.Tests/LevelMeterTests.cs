@@ -1,4 +1,4 @@
-// Ported from dictation-own/Tests/DictationCoreTests/LevelMeterTests.swift, case for case, with
+// Ported from mac/Tests/DictationCoreTests/LevelMeterTests.swift, case for case, with
 // the same synthetic audio (same generator, same seeds, same sounds).
 // Test list, written before the code (Mac):
 // - RMS converts to decibels, silence clamps to a finite floor
